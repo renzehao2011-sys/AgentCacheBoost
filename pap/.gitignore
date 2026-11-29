@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+app.db
+inbox.html
+demo_ws/
+step_ws/
+attr_ws/
+ab_codes/
+.agent/
+*.log

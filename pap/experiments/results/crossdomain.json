@@ -1,0 +1,100 @@
+{
+  "rows": [
+    {
+      "system": "v_lean 686B",
+      "task": "T1_pct",
+      "code": true,
+      "pass": true,
+      "why": "4 passed in 0.02s",
+      "out": 2287
+    },
+    {
+      "system": "v_lean 686B",
+      "task": "T2_threshold",
+      "code": true,
+      "pass": false,
+      "why": "1 error in 0.32s",
+      "out": 801
+    },
+    {
+      "system": "v_lean 686B",
+      "task": "T3_cap",
+      "code": false,
+      "pass": false,
+      "why": "无可应用代码",
+      "out": 1246
+    },
+    {
+      "system": "v_lean 686B",
+      "task": "T4_limit3",
+      "code": false,
+      "pass": false,
+      "why": "无可应用代码",
+      "out": 602
+    },
+    {
+      "system": "v_lean 686B",
+      "task": "T5_sort",
+      "code": true,
+      "pass": true,
+      "why": "2 passed in 0.01s",
+      "out": 2706
+    },
+    {
+      "system": "v_lean 686B",
+      "task": "T6_tuple",
+      "code": false,
+      "pass": false,
+      "why": "无可应用代码",
+      "out": 335
+    },
+    {
+      "system": "v_simple 2100B",
+      "task": "T1_pct",
+      "code": false,
+      "pass": false,
+      "why": "无可应用代码",
+      "out": 4024
+    },
+    {
+      "system": "v_simple 2100B",
+      "task": "T2_threshold",
+      "code": false,
+      "pass": false,
+      "why": "无可应用代码",
+      "out": 785
+    },
+    {
+      "system": "v_simple 2100B",
+      "task": "T3_cap",
+      "code": false,
+      "pass": false,
+      "why": "无可应用代码",
+      "out": 5000
+    },
+    {
+      "system": "v_simple 2100B",
+      "task": "T4_limit3",
+      "code": false,
+      "pass": false,
+      "why": "无可应用代码",
+      "out": 728
+    },
+    {
+      "system": "v_simple 2100B",
+      "task": "T5_sort",
+      "code": false,
+      "pass": false,
+      "why": "无可应用代码",
+      "out": 3845
+    },
+    {
+      "system": "v_simple 2100B",
+      "task": "T6_tuple",
+      "code": false,
+      "pass": false,
+      "why": "无可应用代码",
+      "out": 501
+    }
+  ]
+}

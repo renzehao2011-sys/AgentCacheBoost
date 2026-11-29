@@ -1,0 +1,460 @@
+{
+  "model": "deepseek-flash",
+  "stat": {
+    "L0_原文": {
+      "ctx": 886,
+      "pass": 17,
+      "n": 18,
+      "out": 1816.0,
+      "code": 903.5
+    },
+    "L1_删注释": {
+      "ctx": 755,
+      "pass": 15,
+      "n": 18,
+      "out": 1519.5,
+      "code": 759.0
+    },
+    "L2_只代码": {
+      "ctx": 526,
+      "pass": 17,
+      "n": 18,
+      "out": 898.5,
+      "code": 531.0
+    }
+  },
+  "rows": [
+    {
+      "level": "L0_原文",
+      "task": "T1_pct",
+      "run": 1,
+      "tokens_out": 3811,
+      "pass": true,
+      "code_chars": 720
+    },
+    {
+      "level": "L0_原文",
+      "task": "T1_pct",
+      "run": 2,
+      "tokens_out": 5000,
+      "pass": false,
+      "code_chars": 0
+    },
+    {
+      "level": "L0_原文",
+      "task": "T1_pct",
+      "run": 3,
+      "tokens_out": 1761,
+      "pass": true,
+      "code_chars": 1144
+    },
+    {
+      "level": "L0_原文",
+      "task": "T2_threshold",
+      "run": 1,
+      "tokens_out": 680,
+      "pass": true,
+      "code_chars": 886
+    },
+    {
+      "level": "L0_原文",
+      "task": "T2_threshold",
+      "run": 2,
+      "tokens_out": 782,
+      "pass": true,
+      "code_chars": 882
+    },
+    {
+      "level": "L0_原文",
+      "task": "T2_threshold",
+      "run": 3,
+      "tokens_out": 903,
+      "pass": true,
+      "code_chars": 885
+    },
+    {
+      "level": "L0_原文",
+      "task": "T3_cap",
+      "run": 1,
+      "tokens_out": 1871,
+      "pass": true,
+      "code_chars": 885
+    },
+    {
+      "level": "L0_原文",
+      "task": "T3_cap",
+      "run": 2,
+      "tokens_out": 2236,
+      "pass": true,
+      "code_chars": 997
+    },
+    {
+      "level": "L0_原文",
+      "task": "T3_cap",
+      "run": 3,
+      "tokens_out": 2100,
+      "pass": true,
+      "code_chars": 1010
+    },
+    {
+      "level": "L0_原文",
+      "task": "T4_limit3",
+      "run": 1,
+      "tokens_out": 585,
+      "pass": true,
+      "code_chars": 925
+    },
+    {
+      "level": "L0_原文",
+      "task": "T4_limit3",
+      "run": 2,
+      "tokens_out": 546,
+      "pass": true,
+      "code_chars": 934
+    },
+    {
+      "level": "L0_原文",
+      "task": "T4_limit3",
+      "run": 3,
+      "tokens_out": 505,
+      "pass": true,
+      "code_chars": 921
+    },
+    {
+      "level": "L0_原文",
+      "task": "T5_sort",
+      "run": 1,
+      "tokens_out": 1423,
+      "pass": true,
+      "code_chars": 623
+    },
+    {
+      "level": "L0_原文",
+      "task": "T5_sort",
+      "run": 2,
+      "tokens_out": 1740,
+      "pass": true,
+      "code_chars": 750
+    },
+    {
+      "level": "L0_原文",
+      "task": "T5_sort",
+      "run": 3,
+      "tokens_out": 2650,
+      "pass": true,
+      "code_chars": 723
+    },
+    {
+      "level": "L0_原文",
+      "task": "T6_tuple",
+      "run": 1,
+      "tokens_out": 3997,
+      "pass": true,
+      "code_chars": 1230
+    },
+    {
+      "level": "L0_原文",
+      "task": "T6_tuple",
+      "run": 2,
+      "tokens_out": 2073,
+      "pass": true,
+      "code_chars": 1158
+    },
+    {
+      "level": "L0_原文",
+      "task": "T6_tuple",
+      "run": 3,
+      "tokens_out": 2666,
+      "pass": true,
+      "code_chars": 1059
+    },
+    {
+      "level": "L1_删注释",
+      "task": "T1_pct",
+      "run": 1,
+      "tokens_out": 5000,
+      "pass": false,
+      "code_chars": 0
+    },
+    {
+      "level": "L1_删注释",
+      "task": "T1_pct",
+      "run": 2,
+      "tokens_out": 5000,
+      "pass": false,
+      "code_chars": 0
+    },
+    {
+      "level": "L1_删注释",
+      "task": "T1_pct",
+      "run": 3,
+      "tokens_out": 5000,
+      "pass": false,
+      "code_chars": 0
+    },
+    {
+      "level": "L1_删注释",
+      "task": "T2_threshold",
+      "run": 1,
+      "tokens_out": 463,
+      "pass": true,
+      "code_chars": 756
+    },
+    {
+      "level": "L1_删注释",
+      "task": "T2_threshold",
+      "run": 2,
+      "tokens_out": 742,
+      "pass": true,
+      "code_chars": 742
+    },
+    {
+      "level": "L1_删注释",
+      "task": "T2_threshold",
+      "run": 3,
+      "tokens_out": 948,
+      "pass": true,
+      "code_chars": 764
+    },
+    {
+      "level": "L1_删注释",
+      "task": "T3_cap",
+      "run": 1,
+      "tokens_out": 2598,
+      "pass": true,
+      "code_chars": 841
+    },
+    {
+      "level": "L1_删注释",
+      "task": "T3_cap",
+      "run": 2,
+      "tokens_out": 1719,
+      "pass": true,
+      "code_chars": 827
+    },
+    {
+      "level": "L1_删注释",
+      "task": "T3_cap",
+      "run": 3,
+      "tokens_out": 1719,
+      "pass": true,
+      "code_chars": 877
+    },
+    {
+      "level": "L1_删注释",
+      "task": "T4_limit3",
+      "run": 1,
+      "tokens_out": 711,
+      "pass": true,
+      "code_chars": 762
+    },
+    {
+      "level": "L1_删注释",
+      "task": "T4_limit3",
+      "run": 2,
+      "tokens_out": 454,
+      "pass": true,
+      "code_chars": 759
+    },
+    {
+      "level": "L1_删注释",
+      "task": "T4_limit3",
+      "run": 3,
+      "tokens_out": 364,
+      "pass": true,
+      "code_chars": 759
+    },
+    {
+      "level": "L1_删注释",
+      "task": "T5_sort",
+      "run": 1,
+      "tokens_out": 1251,
+      "pass": true,
+      "code_chars": 654
+    },
+    {
+      "level": "L1_删注释",
+      "task": "T5_sort",
+      "run": 2,
+      "tokens_out": 2034,
+      "pass": true,
+      "code_chars": 648
+    },
+    {
+      "level": "L1_删注释",
+      "task": "T5_sort",
+      "run": 3,
+      "tokens_out": 1320,
+      "pass": true,
+      "code_chars": 656
+    },
+    {
+      "level": "L1_删注释",
+      "task": "T6_tuple",
+      "run": 1,
+      "tokens_out": 2207,
+      "pass": true,
+      "code_chars": 938
+    },
+    {
+      "level": "L1_删注释",
+      "task": "T6_tuple",
+      "run": 2,
+      "tokens_out": 559,
+      "pass": true,
+      "code_chars": 898
+    },
+    {
+      "level": "L1_删注释",
+      "task": "T6_tuple",
+      "run": 3,
+      "tokens_out": 1875,
+      "pass": true,
+      "code_chars": 966
+    },
+    {
+      "level": "L2_只代码",
+      "task": "T1_pct",
+      "run": 1,
+      "tokens_out": 3082,
+      "pass": true,
+      "code_chars": 546
+    },
+    {
+      "level": "L2_只代码",
+      "task": "T1_pct",
+      "run": 2,
+      "tokens_out": 3350,
+      "pass": true,
+      "code_chars": 479
+    },
+    {
+      "level": "L2_只代码",
+      "task": "T1_pct",
+      "run": 3,
+      "tokens_out": 5000,
+      "pass": false,
+      "code_chars": 0
+    },
+    {
+      "level": "L2_只代码",
+      "task": "T2_threshold",
+      "run": 1,
+      "tokens_out": 368,
+      "pass": true,
+      "code_chars": 528
+    },
+    {
+      "level": "L2_只代码",
+      "task": "T2_threshold",
+      "run": 2,
+      "tokens_out": 641,
+      "pass": true,
+      "code_chars": 527
+    },
+    {
+      "level": "L2_只代码",
+      "task": "T2_threshold",
+      "run": 3,
+      "tokens_out": 432,
+      "pass": true,
+      "code_chars": 527
+    },
+    {
+      "level": "L2_只代码",
+      "task": "T3_cap",
+      "run": 1,
+      "tokens_out": 3068,
+      "pass": true,
+      "code_chars": 597
+    },
+    {
+      "level": "L2_只代码",
+      "task": "T3_cap",
+      "run": 2,
+      "tokens_out": 2212,
+      "pass": true,
+      "code_chars": 597
+    },
+    {
+      "level": "L2_只代码",
+      "task": "T3_cap",
+      "run": 3,
+      "tokens_out": 1213,
+      "pass": true,
+      "code_chars": 579
+    },
+    {
+      "level": "L2_只代码",
+      "task": "T4_limit3",
+      "run": 1,
+      "tokens_out": 353,
+      "pass": true,
+      "code_chars": 532
+    },
+    {
+      "level": "L2_只代码",
+      "task": "T4_limit3",
+      "run": 2,
+      "tokens_out": 320,
+      "pass": true,
+      "code_chars": 531
+    },
+    {
+      "level": "L2_只代码",
+      "task": "T4_limit3",
+      "run": 3,
+      "tokens_out": 374,
+      "pass": true,
+      "code_chars": 531
+    },
+    {
+      "level": "L2_只代码",
+      "task": "T5_sort",
+      "run": 1,
+      "tokens_out": 463,
+      "pass": true,
+      "code_chars": 425
+    },
+    {
+      "level": "L2_只代码",
+      "task": "T5_sort",
+      "run": 2,
+      "tokens_out": 1126,
+      "pass": true,
+      "code_chars": 425
+    },
+    {
+      "level": "L2_只代码",
+      "task": "T5_sort",
+      "run": 3,
+      "tokens_out": 671,
+      "pass": true,
+      "code_chars": 429
+    },
+    {
+      "level": "L2_只代码",
+      "task": "T6_tuple",
+      "run": 1,
+      "tokens_out": 1487,
+      "pass": true,
+      "code_chars": 693
+    },
+    {
+      "level": "L2_只代码",
+      "task": "T6_tuple",
+      "run": 2,
+      "tokens_out": 1758,
+      "pass": true,
+      "code_chars": 654
+    },
+    {
+      "level": "L2_只代码",
+      "task": "T6_tuple",
+      "run": 3,
+      "tokens_out": 543,
+      "pass": true,
+      "code_chars": 654
+    }
+  ]
+}

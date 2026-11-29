@@ -1,0 +1,63 @@
+[
+  {
+    "run": 1,
+    "verify": "PASS(1.000)",
+    "seq": [
+      {
+        "src/coupon.py": "2feb1ea477b1"
+      },
+      {
+        "src/coupon.py": "2feb1ea477b1"
+      }
+    ],
+    "kinds": [
+      "observe",
+      "observe",
+      "mutate",
+      "mutate",
+      "mutate",
+      "mutate"
+    ]
+  },
+  {
+    "run": 2,
+    "verify": "PASS(1.000)",
+    "seq": [
+      {
+        "src/coupon.py": "2feb1ea477b1"
+      },
+      {
+        "src/coupon.py": "2feb1ea477b1"
+      }
+    ],
+    "kinds": [
+      "observe",
+      "observe",
+      "mutate",
+      "unsupported",
+      "mutate",
+      "mutate",
+      "mutate"
+    ]
+  },
+  {
+    "run": 3,
+    "verify": "PASS(1.000)",
+    "seq": [
+      {
+        "src/coupon.py": "2feb1ea477b1"
+      },
+      {
+        "src/coupon.py": "2feb1ea477b1"
+      }
+    ],
+    "kinds": [
+      "observe",
+      "observe",
+      "mutate",
+      "empty",
+      "mutate",
+      "mutate"
+    ]
+  }
+]

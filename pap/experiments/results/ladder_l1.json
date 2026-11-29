@@ -1,0 +1,91 @@
+[
+  {
+    "detail": false,
+    "run": 1,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "mutate"
+    ],
+    "aborted": "",
+    "vevidence": [
+      "3 passed in 0.01s"
+    ],
+    "pass": true
+  },
+  {
+    "detail": false,
+    "run": 2,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "mutate"
+    ],
+    "aborted": "",
+    "vevidence": [
+      "3 passed in 0.01s"
+    ],
+    "pass": true
+  },
+  {
+    "detail": false,
+    "run": 3,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "mutate"
+    ],
+    "aborted": "",
+    "vevidence": [
+      "3 passed in 0.01s"
+    ],
+    "pass": true
+  },
+  {
+    "detail": false,
+    "run": 4,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "mutate"
+    ],
+    "aborted": "",
+    "vevidence": [
+      "3 passed in 0.02s"
+    ],
+    "pass": true
+  },
+  {
+    "detail": false,
+    "run": 5,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "fmt_error",
+      "empty",
+      "mutate",
+      "observe",
+      "mutate",
+      "observe",
+      "mutate"
+    ],
+    "aborted": "",
+    "vevidence": [
+      "3 passed in 0.02s"
+    ],
+    "pass": true
+  },
+  {
+    "detail": false,
+    "run": 6,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "mutate"
+    ],
+    "aborted": "",
+    "vevidence": [
+      "3 passed in 0.01s"
+    ],
+    "pass": true
+  }
+]

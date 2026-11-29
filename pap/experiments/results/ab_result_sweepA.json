@@ -1,0 +1,54 @@
+{
+  "model": "deepseek-flash",
+  "mode": "A",
+  "sweep": [
+    {
+      "budget": 1600,
+      "tasks": 3,
+      "pass": 0,
+      "code": 0,
+      "trunc": 6,
+      "reasoning": [
+        1600,
+        1600,
+        1600,
+        1600,
+        1600,
+        1600
+      ],
+      "in": 6413,
+      "out": 9600,
+      "cost": 0.019514920000000005,
+      "whys": [
+        "T1_pct:无可应用代码",
+        "T2_threshold:无可应用代码",
+        "T3_cap:无可应用代码"
+      ],
+      "reasoning_med": 1600
+    },
+    {
+      "budget": 5000,
+      "tasks": 3,
+      "pass": 0,
+      "code": 0,
+      "trunc": 6,
+      "reasoning": [
+        4513,
+        5000,
+        4354,
+        4039,
+        3914,
+        5000
+      ],
+      "in": 6413,
+      "out": 30000,
+      "cost": 0.06031492,
+      "whys": [
+        "T1_pct:无可应用代码",
+        "T2_threshold:无可应用代码",
+        "T3_cap:无可应用代码"
+      ],
+      "reasoning_med": 4513
+    }
+  ]
+}

@@ -1,0 +1,377 @@
+"""runner.py —— 把「模型 + 执行体 + 信封」真正串成闭环（协议 §3 那条线）。
+
+之前 `need: observe` 只写进了协议文本，执行体没有对应实现 —— 模型想看一眼现状时
+没有合法出口，只能去输出 <tool_call>，把动作通道当汇报通道。这个文件补上那个出口。
+
+一轮的形状：
+    user(任务 + mandate + obs) → 模型 → 信封
+      ├ need: observe <path>  → 执行体跑 observe，结果进下一轮 obs（不消耗 mut 步）
+      ├ mut: <path> set <json> 或代码块 → act(默认 dry_run) → verify
+      └ 其它 / 空 → 计入空转，连续 3 次 abort
+
+执行体一律不接受 tool_call：抓到就当格式错误，按 quirks 的 retry_on_format_error 重试一次，
+重试仍带 tool_call 就判 FAIL(E_ACTION_CHANNEL)。这样「谁来动文件」始终由协议决定。
+"""
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import build_system as bs
+import envelope as E
+import executor
+
+OBS_RE = re.compile(r"^\s*-\s*need:\s*observe\s+(\S+)\s*$", re.M)
+MUT_SET_RE = re.compile(r"^\s*-\s*mut:\s*(\S+?)#(\S+)\s+set\s+(\{.*\})\s*$", re.M)
+# .py 的函数替换不写 set {}：源码来自 NOTE 后的代码块，pointer 就是函数名
+# 不要求行尾：模型常顺手写成 `- mut: src/x.py#/func set {...}`（照搬配置文件的格式），
+# 那也应当认，源码取 NOTE 后的代码块，`set {...}` 无视。
+PY_MUT_RE = re.compile(r"^\s*-\s*mut:\s*(\S+\.py)#(/[\w.]+)", re.M)
+ACTION_CHANNEL_RE = re.compile(r"<tool_call>|\"name\"\s*:\s*\"(observe|act|verify)\"")
+
+
+@dataclass
+class Turn:
+    n: int
+    kind: str                 # observe | mutate | empty | fmt_error
+    verify: str = ""
+    detail: str = ""
+    obs: dict = field(default_factory=dict)
+    applied: bool = False
+
+
+@dataclass
+class Result:
+    turns: list[Turn] = field(default_factory=list)
+    verify: str = "FAIL(E_NO_RUN)"
+    obs_rounds: int = 0
+    fmt_errors: int = 0
+    aborted: str = ""
+    # 每轮实际写盘的代码，按轮次顺序保留 —— 复盘「模型到底改了什么」只能靠它，
+    # 光看 turns 的类型（mutate/empty）看不到内容。
+    mutations: list[dict] = field(default_factory=list)
+
+    @property
+    def ok(self) -> bool:
+        return self.verify.startswith("PASS")
+
+    def line(self) -> str:
+        kinds = ",".join(t.kind for t in self.turns) or "-"
+        return (f"turns={len(self.turns)} [{kinds}] obs_rounds={self.obs_rounds} "
+                f"fmt_err={self.fmt_errors} verify={self.verify}"
+                + (f" abort={self.aborted}" if self.aborted else ""))
+
+
+def parse_need(text: str) -> list[str]:
+    env = _safe_env(text)
+    if env:
+        return [m.group(1) for m in OBS_RE.finditer("\n".join(env.delta))]
+    return [m.group(1) for m in OBS_RE.finditer(text)]
+
+
+def parse_mut_set(text: str) -> list[tuple[str, str, dict]]:
+    env = _safe_env(text)
+    body = "\n".join(env.delta) if env else text
+    out = []
+    for m in PY_MUT_RE.finditer(body):
+        out.append((m.group(1), m.group(2), {}))
+    for m in MUT_SET_RE.finditer(body):
+        try:
+            out.append((m.group(1), m.group(2), json.loads(m.group(3))))
+        except json.JSONDecodeError:
+            continue
+    return out
+
+
+def extract_code(text: str) -> str:
+    blocks = re.findall(r"^```(?:\w+)?[ \t]*\n(.*?)^```", text, re.S | re.M)
+    good = [b for b in blocks if re.search(r"^(def |class )", b, re.M)]
+    return max(good, key=len) if good else ""
+
+
+def _safe_env(text: str) -> E.Envelope | None:
+    try:
+        return E.parse(text)
+    except Exception:
+        return None
+
+
+def has_action_channel(text: str) -> bool:
+    """模型绕过信封直接调工具：协议不允许，执行体不执行。"""
+    return bool(ACTION_CHANNEL_RE.search(text)) and _safe_env(text) is None
+
+
+def invalid_envelope(text: str) -> str:
+    """信封格式违规的原因；空串表示没问题。
+
+    E_EMPTY_OK：s=ok 但 DELTA 与 artifacts 都空。模型被封掉 tool_call 后会退化成这种
+    「合规的空转」——字面全部合规，但什么都没做。比 tool_call 更隐蔽，必须单独拦。
+    """
+    if has_action_channel(text):
+        return "E_ACTION_CHANNEL"
+    env = _safe_env(text)
+    if env is None:
+        return "E_UNPARSABLE"
+    if env.s == "ok" and not env.delta and not env.artifacts:
+        return "E_EMPTY_OK"
+    return ""
+
+
+def set_json_pointer(path: Path, pointer: str, value) -> None:
+    """极简 JSON pointer set：只支持对象路径 /a/b/c，够 ui.json 这类配置用。"""
+    data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    keys = [k for k in pointer.strip("/").split("/") if k]
+    cur = data
+    for k in keys[:-1]:
+        cur = cur.setdefault(k, {})
+    cur[keys[-1]] = value
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def drive(*, root: str | Path, task: str, ir: dict, mandate: dict, slot: str,
+          call, test_path: str, model: str = "deepseek-flash", max_turns: int = 6,
+          budget: int = 5000, dry_run: bool = False) -> Result:
+    """跑一轮完整闭环。call(system, user, max_tokens) -> {"text": ...} 由调用方注入（便于离线测）。"""
+    root = Path(root)
+    worker = executor.Worker(root, mandate)
+    system = bs.build_system(slot).decode("utf-8")
+    quirk = E.quirk(model)
+    retries = int(quirk.get("retry_on_format_error", 1))
+    res = Result()
+    obs_ctx: dict = {}
+    expand: dict = {}          # target -> 展开正文，每轮只保留最新一次
+    last_verify: dict = {}
+    empty_streak = 0
+    used_retry = 0
+
+    for n in range(1, max_turns + 1):
+        ctx = {k: v for k, v in obs_ctx.items() if k != "__same__"}
+        ctx_delta: dict = {}
+        if ctx:
+            ctx_delta["obs"] = ctx
+        if last_verify:
+            ctx_delta["verify"] = last_verify      # 上一轮测挂了什么，比「你错了」有用
+        if expand:
+            ctx_delta["delta"] = list(expand)      # 展开正文放段尾，不占 obs 的位置
+        user = bs.build_user({**ir, "task": task}, ctx_delta or None)
+        # 超大文件禁止整份重写：模型写不完全部（185 行实测输出被预算截断，函数直接丢）。
+        # 这条住 user，不进 system —— system 段字节锁定的红线不动。
+        big = [(t_, v_.get("lines", 0)) for t_, v_ in ctx.items()
+               if isinstance(v_, dict) and v_.get("lines", 0) > BIG_FILE_LINES]
+        if big:
+            t_, n_ = big[0]
+            user += (f"\n# 编辑方式（强制）\n{t_} 有 {n_} 行，禁止整份重写。"
+                     f"只允许 DELTA 写 `- mut: {t_}#/<函数名>`，代码块只放那一个函数的完整源码。\n")
+        if obs_ctx.get("__same__"):
+            blocked = [k for k, v in obs_ctx["__same__"].items() if v > 1]
+            if blocked:
+                user += ("\n# 约束\n已观察过 " + ", ".join(blocked) +
+                         "：本轮禁止再写 need: observe，必须给出 mut 或完整代码块。")
+        out = call(system, user, budget)
+        text = out.get("text", "")
+        bad = invalid_envelope(text)
+        res.fmt_errors += int(bool(bad))
+
+        if bad:
+            hints = {
+                "E_ACTION_CHANNEL": "你输出了 tool_call。禁止调用工具：需要观察写 need: observe <path>，"
+                                    "需要改动写 mut: 或代码块。",
+                "E_EMPTY_OK": "你的信封 s=ok 却没有 DELTA 也没有 artifacts，这自相矛盾。"
+                              "要么本轮产出 mut/代码块，要么把 s 改成 partial 或 need 并写明缺什么。",
+                "E_UNPARSABLE": "输出不是三区信封，请逐字照抄模板的 META 七行。",
+            }
+            if used_retry < retries:
+                used_retry += 1
+                res.turns.append(Turn(n, "fmt_error", detail=bad))
+                out = call(system, user + "\n# 上一轮违规\n" + hints[bad], budget)
+                text = out.get("text", "")
+                bad = invalid_envelope(text)
+                if bad:
+                    res.aborted = bad
+                    res.verify = f"FAIL({bad})"
+                    res.turns.append(Turn(n, "fmt_error", detail=f"重试仍违规 {bad}"))
+                    return res
+            else:
+                res.aborted = bad
+                res.verify = f"FAIL({bad})"
+                return res
+
+        needs = parse_need(text)
+        if needs and not extract_code(text):
+            same = obs_ctx.get("__same__", {}).get(needs[0], 0) + 1
+            obs_ctx.setdefault("__same__", {})[needs[0]] = same
+            if same > int(quirk.get("observe_repeat", 2)):
+                # 观察循环：再等下去就是烧钱，逼它出 mut
+                res.turns.append(Turn(n, "observe_loop", detail=f"{needs[0]} 已观察 {same - 1} 次"))
+                if same > 2 * int(quirk.get("observe_repeat", 2)):
+                    res.aborted = "E_OBSERVE_LOOP"
+                    res.verify = "FAIL(E_OBSERVE_LOOP)"
+                    return res
+                for target in needs:
+                    o = worker.observe(target, detail=_should_detail(obs_ctx, target))
+                    obs_ctx[target] = _obs_ctx(o, root / target)
+                    if o.text:
+                        expand[target] = o.text
+                continue
+            for target in needs:
+                o = worker.observe(target, detail=_should_detail(obs_ctx, target))
+                obs_ctx[target] = _obs_ctx(o, root / target)
+                if o.text:
+                    expand[target] = o.text
+            res.obs_rounds += 1
+            empty_streak = 0
+            res.turns.append(Turn(n, "observe", obs=dict(obs_ctx)))
+            continue
+
+        code = extract_code(text)
+        muts = parse_mut_set(text)
+        if not code and not muts:
+            empty_streak += 1
+            res.turns.append(Turn(n, "empty", detail="无 mut / 无代码块"))
+            if empty_streak >= 3:
+                res.aborted = "E_EMPTY_DELTA"
+                res.verify = "FAIL(E_EMPTY_DELTA)"
+                return res
+            continue
+
+        cfg_muts = [(p_, ptr, v) for p_, ptr, v in muts
+                    if p_.endswith((".json", ".yaml", ".yml"))]
+        # 源码的按函数局部替换：mut: src/x.py#/func_name + NOTE 后的代码块。
+        # 大文件整份重写会被输出预算截断（L4 实测 185 行两组都丢 load_protocol），
+        # 局部替换把「写多少」从文件大小解耦成函数大小。
+        py_muts = [(p_, ptr, v) for p_, ptr, v in muts
+                   if p_.endswith(".py") and ptr.startswith("/")]
+        if not code and not cfg_muts and not py_muts:
+            empty_streak += 1
+            res.turns.append(Turn(n, "unsupported",
+                                  detail="mut 只支持结构化配置与 .py 的函数替换；其余要用代码块"))
+            if empty_streak >= 3:
+                res.aborted = "E_UNSUPPORTED"
+                res.verify = "FAIL(E_UNSUPPORTED)"
+                return res
+            continue
+
+        applied_any = False
+        if code or py_muts:
+            res.mutations.append({"turn": n, "code": code,
+                                  "targets": [f"{p_}#{ptr}" for p_, ptr, _ in py_muts]})
+        # 大文件整份重写一律拒：不是惩罚，是它写不完 —— 185 行实测会截断并丢函数。
+        # 拒掉并回填，模型下一轮通常就会改用 - mut: path#/func。
+        if code and not py_muts and big:
+            res.turns.append(Turn(n, "rejected_big_rewrite",
+                                  detail=f"{big[0][0]} 有 {big[0][1]} 行，必须用 - mut: 路径#/函数名"))
+            empty_streak += 1
+            if empty_streak >= 4:
+                res.aborted = "E_BIG_REWRITE"
+                res.verify = "FAIL(E_BIG_REWRITE)"
+                return res
+            continue
+        if code and not py_muts:
+            # 有 py_muts 时，代码块是**那个函数的源码**，不是整份文件 —— 交给 replace_function
+            path = _guess_target(text, ir) or ""
+            try:
+                act = worker.act(path, code, dry_run=dry_run)
+                applied_any = bool(act.get("applied"))
+            except PermissionError:
+                # 不在 allowlist 就直接拒绝，不询问（控制律：能 verify 的别问）
+                res.turns.append(Turn(n, "denied", detail=f"{path} 不在 allowlist"))
+                res.aborted = "E_NOT_ALLOWED"
+                res.verify = "FAIL(E_NOT_ALLOWED)"
+                return res
+        for path, pointer, value in py_muts:
+            fname = pointer.lstrip("/").split("/")[0]
+            src = code or ""
+            if not src.strip():
+                res.turns.append(Turn(n, "unsupported",
+                                      detail=f"{path}#{fname} 没有代码块，函数源码为空"))
+                empty_streak += 1
+                continue
+            try:
+                # 任务文本里出现「参数」「签名」= 它本来就要求改签名（如 g11「增加 sorted 参数」）。
+                # 不加这个判断，检查会把合法改动一起拦住 —— 实测 g11 因此从 2/3 掉到 0/3。
+                _allow_sig = ("参数" in task) or ("签名" in task)
+                act = worker.replace_function(path, fname, src, dry_run=dry_run,
+                                              allow_signature_change=_allow_sig)
+                applied_any = applied_any or bool(act.get("applied"))
+            except PermissionError:
+                res.turns.append(Turn(n, "denied", detail=f"{path} 不在 allowlist"))
+                res.aborted = "E_NOT_ALLOWED"
+                res.verify = "FAIL(E_NOT_ALLOWED)"
+                return res
+            except KeyError as exc:
+                res.turns.append(Turn(n, "unsupported", detail=str(exc)[:80]))
+                continue
+            except ValueError as exc:
+                # 文件已被写坏：回填给模型，让它先修好再改函数
+                res.turns.append(Turn(n, "bad_source", detail=str(exc)[:120]))
+                continue
+            except FileNotFoundError as exc:
+                # 路径打错（实测出现过 src/coupons.py）—— 报回去让它改，别让整条闭环崩掉
+                res.turns.append(Turn(n, "no_target", detail=f"{exc} 不存在"[:100]))
+                empty_streak += 1
+                continue
+        for path, pointer, value in cfg_muts:
+            if not dry_run:
+                try:
+                    set_json_pointer(root / path, pointer, value)
+                    applied_any = True
+                except json.JSONDecodeError:
+                    res.turns.append(Turn(n, "bad_json", detail=f"{path} 不是合法 JSON"))
+                    res.aborted = "E_BAD_JSON"
+                    res.verify = "FAIL(E_BAD_JSON)"
+                    return res
+        verdict, detail = worker.verify(test_path)
+        res.verify = verdict
+        last_verify = {"verdict": verdict, "detail": detail}
+        empty_streak = 0
+        res.turns.append(Turn(n, "mutate", verify=verdict, detail=detail, applied=applied_any))
+        if verdict.startswith("PASS"):
+            return res
+
+    if not res.aborted:
+        res.aborted = "E_MAX_TURNS"
+    return res
+
+
+BIG_FILE_LINES = 150   # 过了这个行数，整份重写在输出预算里写不完
+
+
+def _should_detail(obs_ctx: dict, target: str) -> bool:
+    """同一 target 第二次被观察 → 给全文。
+
+    第一次给锚点是为了「知道改哪里」，第二次给全文是为了「真的能改」。
+    只给锚点、不给展开时实测闭环 0/3：模型反复 observe 同一张表，最后改错路径。
+    """
+    return target in obs_ctx
+
+
+def _obs_ctx(o, p: Path) -> dict:
+    """观测进上下文的形式：sha + 行数 + 大文件的锚点。
+
+    原文只回 sha 和行数；回全文会把模型锚定在旧实现上（实测沿用旧签名）。
+    锚点是中间档：够它知道有哪些函数，不够它照抄旧实现。
+    """
+    d = {"sha": o.sha, "lines": _lines(p), "exists": o.exists}
+    if o.anchors:
+        d["anchors"] = o.anchors
+    # 展开的正文**不进 obs**：obs 在第 5 行，后面还有 verify/delta，
+    # 把几千字节的正文塞进这里会把「不命中部分」整体撑大（实测前缀命中只到 obs 之前）。
+    # 正文走 delta（段尾），位置变了，字节数不变，但被它顶出去的内容少了。
+    return d
+
+
+def _lines(p: Path) -> int:
+    try:
+        return len(p.read_text(encoding="utf-8").splitlines())
+    except OSError:
+        return 0
+
+
+def _guess_target(text: str, ir: dict) -> str | None:
+    for p in ir.get("scope", {}).get("paths", []):
+        if p in text:
+            return p
+    muts = MUT_SET_RE.findall(text)
+    return muts[0][0] if muts else None

@@ -1,0 +1,34 @@
+{
+  "progress_template": {
+    "bytes": 396,
+    "lines": 13,
+    "sha256": "fe55dbe0c25a71340ae820ad82490f3d25bf02dc5aec37e8f52d936610a2b78e"
+  },
+  "slots": {
+    "v_agent": {
+      "bytes": 2134,
+      "sha256": "f16f06caf9442f4fa64abb1d24eee86f7f62feeb08ec669079c54f4b7e30dbda"
+    },
+    "v_lean": {
+      "bytes": 686,
+      "sha256": "af905a3d12e2b6db4ac16b874191aec315a679cde903d789ddbb12cea2a00f33"
+    },
+    "v_project": {
+      "bytes": 1943,
+      "sha256": "0f754d5d742eb0a8b1f8c8a70e860f46441c799b46a665de20272d8e7d70fa8f"
+    },
+    "v_rescue": {
+      "bytes": 1996,
+      "sha256": "a9ec79e34e32ee205b911c5c7e76ed16b00e3e1f322bf9ee3a1f154da813ab74"
+    },
+    "v_rich": {
+      "bytes": 3761,
+      "sha256": "bf8a4d99a39c28a5816b257712bd0a446dc5bdbb61b73ba90484af90602a2c4a"
+    },
+    "v_simple": {
+      "bytes": 2100,
+      "sha256": "385eaec5e418439418e007e739c45b474e094d884640700cf3850d445bab7653"
+    }
+  },
+  "v": 1
+}

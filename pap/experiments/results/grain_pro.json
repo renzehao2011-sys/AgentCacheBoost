@@ -1,0 +1,115 @@
+{
+  "model": "deepseek-v4-pro",
+  "rows": [
+    {
+      "cond": "B",
+      "task": "T2_threshold",
+      "run": 1,
+      "code": true,
+      "pass": true,
+      "drift": [],
+      "class": "其它",
+      "finish": "stop",
+      "reasoning": 2677
+    },
+    {
+      "cond": "B",
+      "task": "T2_threshold",
+      "run": 2,
+      "code": false,
+      "pass": false,
+      "drift": [],
+      "class": "不出码",
+      "finish": "length",
+      "reasoning": 8000
+    },
+    {
+      "cond": "B",
+      "task": "T2_threshold",
+      "run": 3,
+      "code": false,
+      "pass": false,
+      "drift": [],
+      "class": "不出码",
+      "finish": "length",
+      "reasoning": 8000
+    },
+    {
+      "cond": "B",
+      "task": "T2_threshold",
+      "run": 4,
+      "code": true,
+      "pass": true,
+      "drift": [],
+      "class": "其它",
+      "finish": "stop",
+      "reasoning": 1743
+    },
+    {
+      "cond": "B",
+      "task": "T2_threshold",
+      "run": 5,
+      "code": true,
+      "pass": true,
+      "drift": [],
+      "class": "其它",
+      "finish": "stop",
+      "reasoning": 6739
+    },
+    {
+      "cond": "ACCEPT",
+      "task": "T2_threshold",
+      "run": 1,
+      "code": false,
+      "pass": false,
+      "drift": [],
+      "class": "不出码",
+      "finish": "length",
+      "reasoning": 8000
+    },
+    {
+      "cond": "ACCEPT",
+      "task": "T2_threshold",
+      "run": 2,
+      "code": false,
+      "pass": false,
+      "drift": [],
+      "class": "不出码",
+      "finish": "length",
+      "reasoning": 8000
+    },
+    {
+      "cond": "ACCEPT",
+      "task": "T2_threshold",
+      "run": 3,
+      "code": false,
+      "pass": false,
+      "drift": [],
+      "class": "不出码",
+      "finish": "length",
+      "reasoning": 8000
+    },
+    {
+      "cond": "ACCEPT",
+      "task": "T2_threshold",
+      "run": 4,
+      "code": false,
+      "pass": false,
+      "drift": [],
+      "class": "不出码",
+      "finish": "length",
+      "reasoning": 8000
+    },
+    {
+      "cond": "ACCEPT",
+      "task": "T2_threshold",
+      "run": 5,
+      "code": false,
+      "pass": false,
+      "drift": [],
+      "class": "不出码",
+      "finish": "length",
+      "reasoning": 8000
+    }
+  ]
+}

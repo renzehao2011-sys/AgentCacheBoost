@@ -1,0 +1,375 @@
+[
+  {
+    "cond": "A_末尾",
+    "run": 1,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "fmt_err": 0,
+    "unparsable": false
+  },
+  {
+    "cond": "A_末尾",
+    "run": 2,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "mutate",
+      "observe",
+      "mutate"
+    ],
+    "fmt_err": 0,
+    "unparsable": false
+  },
+  {
+    "cond": "A_末尾",
+    "run": 3,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "fmt_error",
+      "mutate",
+      "mutate",
+      "observe",
+      "mutate"
+    ],
+    "fmt_err": 1,
+    "unparsable": false
+  },
+  {
+    "cond": "A_末尾",
+    "run": 4,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "fmt_err": 0,
+    "unparsable": false
+  },
+  {
+    "cond": "A_末尾",
+    "run": 5,
+    "verify": "FAIL(E1)",
+    "turns": [
+      "empty",
+      "mutate",
+      "observe",
+      "mutate"
+    ],
+    "fmt_err": 0,
+    "unparsable": false
+  },
+  {
+    "cond": "A_末尾",
+    "run": 6,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "empty",
+      "mutate"
+    ],
+    "fmt_err": 0,
+    "unparsable": false
+  },
+  {
+    "cond": "A_末尾",
+    "run": 7,
+    "verify": "FAIL(E1)",
+    "turns": [
+      "mutate",
+      "observe",
+      "mutate",
+      "mutate"
+    ],
+    "fmt_err": 0,
+    "unparsable": false
+  },
+  {
+    "cond": "A_末尾",
+    "run": 8,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "fmt_err": 0,
+    "unparsable": false
+  },
+  {
+    "cond": "A_末尾",
+    "run": 9,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "fmt_error",
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "fmt_err": 1,
+    "unparsable": false
+  },
+  {
+    "cond": "A_末尾",
+    "run": 10,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "fmt_error",
+      "observe",
+      "mutate"
+    ],
+    "fmt_err": 1,
+    "unparsable": false
+  },
+  {
+    "cond": "B_任务后",
+    "run": 1,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "fmt_err": 0,
+    "unparsable": false
+  },
+  {
+    "cond": "B_任务后",
+    "run": 2,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "fmt_err": 0,
+    "unparsable": false
+  },
+  {
+    "cond": "B_任务后",
+    "run": 3,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "fmt_err": 0,
+    "unparsable": false
+  },
+  {
+    "cond": "B_任务后",
+    "run": 4,
+    "verify": "FAIL(E_UNPARSABLE)",
+    "turns": [
+      "observe",
+      "mutate",
+      "fmt_error",
+      "fmt_error"
+    ],
+    "fmt_err": 2,
+    "unparsable": true
+  },
+  {
+    "cond": "B_任务后",
+    "run": 5,
+    "verify": "FAIL(E1)",
+    "turns": [
+      "mutate",
+      "observe",
+      "observe",
+      "empty"
+    ],
+    "fmt_err": 0,
+    "unparsable": false
+  },
+  {
+    "cond": "B_任务后",
+    "run": 6,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "fmt_err": 0,
+    "unparsable": false
+  },
+  {
+    "cond": "B_任务后",
+    "run": 7,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "fmt_err": 0,
+    "unparsable": false
+  },
+  {
+    "cond": "B_任务后",
+    "run": 8,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "fmt_error",
+      "observe",
+      "mutate"
+    ],
+    "fmt_err": 1,
+    "unparsable": false
+  },
+  {
+    "cond": "B_任务后",
+    "run": 9,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "fmt_err": 0,
+    "unparsable": false
+  },
+  {
+    "cond": "B_任务后",
+    "run": 10,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "fmt_err": 0,
+    "unparsable": false
+  },
+  {
+    "cond": "C_末尾+硬指令",
+    "run": 1,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "fmt_err": 0,
+    "unparsable": false
+  },
+  {
+    "cond": "C_末尾+硬指令",
+    "run": 2,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "empty",
+      "observe",
+      "mutate"
+    ],
+    "fmt_err": 0,
+    "unparsable": false
+  },
+  {
+    "cond": "C_末尾+硬指令",
+    "run": 3,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "fmt_err": 0,
+    "unparsable": false
+  },
+  {
+    "cond": "C_末尾+硬指令",
+    "run": 4,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "empty",
+      "mutate"
+    ],
+    "fmt_err": 0,
+    "unparsable": false
+  },
+  {
+    "cond": "C_末尾+硬指令",
+    "run": 5,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "fmt_err": 0,
+    "unparsable": false
+  },
+  {
+    "cond": "C_末尾+硬指令",
+    "run": 6,
+    "verify": "FAIL(E_NOT_ALLOWED)",
+    "turns": [
+      "observe",
+      "observe",
+      "denied"
+    ],
+    "fmt_err": 0,
+    "unparsable": false
+  },
+  {
+    "cond": "C_末尾+硬指令",
+    "run": 7,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "fmt_err": 0,
+    "unparsable": false
+  },
+  {
+    "cond": "C_末尾+硬指令",
+    "run": 8,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "empty",
+      "mutate"
+    ],
+    "fmt_err": 0,
+    "unparsable": false
+  },
+  {
+    "cond": "C_末尾+硬指令",
+    "run": 9,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "fmt_err": 0,
+    "unparsable": false
+  },
+  {
+    "cond": "C_末尾+硬指令",
+    "run": 10,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "fmt_err": 0,
+    "unparsable": false
+  }
+]

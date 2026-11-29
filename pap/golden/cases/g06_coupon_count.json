@@ -1,0 +1,10 @@
+{
+  "id": "g06_coupon_count",
+  "level": "L1",
+  "task": "给 src/coupon.py 增加函数 count_coupons(coupons) 返回券的张数。",
+  "base": {
+    "src/coupon.py": "from __future__ import annotations\n\n\ndef stack(price: int, coupons: list[dict]) -> int:\n    total = price\n    for c in coupons:\n        t = c[\"type\"]\n        v = c.get(\"value\", 0)\n        if t == \"amount\":\n            total -= v\n        elif t == \"pct\":\n            total = total * (100 - v) // 100\n        total = max(0, total)\n    return int(total)\n"
+  },
+  "test": "from src.coupon import count_coupons\ndef test_n(): assert count_coupons([{\"type\":\"amount\",\"value\":1}]*3)==3\ndef test_empty(): assert count_coupons([])==0\n",
+  "source": "new"
+}

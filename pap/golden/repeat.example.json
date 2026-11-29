@@ -1,0 +1,251 @@
+[
+  {
+    "id": "g01_threshold",
+    "level": "L1",
+    "source": "ladder-L1",
+    "n": 9,
+    "groups": 3,
+    "p1": 0.89,
+    "p3": 1.0,
+    "window": "01:26–01:30",
+    "runs": [
+      {
+        "pass": true,
+        "verify": "PASS(1.000)",
+        "turns": [
+          "observe",
+          "mutate",
+          "observe",
+          "mutate",
+          "mutate",
+          "mutate"
+        ],
+        "aborted": "",
+        "ts": "01:26"
+      },
+      {
+        "pass": false,
+        "verify": "FAIL(E1)",
+        "turns": [
+          "observe",
+          "observe",
+          "mutate",
+          "mutate",
+          "mutate",
+          "mutate"
+        ],
+        "aborted": "E_MAX_TURNS",
+        "ts": "01:27"
+      },
+      {
+        "pass": true,
+        "verify": "PASS(1.000)",
+        "turns": [
+          "observe",
+          "observe",
+          "mutate"
+        ],
+        "aborted": "",
+        "ts": "01:28"
+      },
+      {
+        "pass": true,
+        "verify": "PASS(1.000)",
+        "turns": [
+          "observe",
+          "observe",
+          "mutate",
+          "mutate",
+          "mutate"
+        ],
+        "aborted": "",
+        "ts": "01:28"
+      },
+      {
+        "pass": true,
+        "verify": "PASS(1.000)",
+        "turns": [
+          "observe",
+          "observe",
+          "mutate",
+          "mutate"
+        ],
+        "aborted": "",
+        "ts": "01:29"
+      },
+      {
+        "pass": true,
+        "verify": "PASS(1.000)",
+        "turns": [
+          "observe",
+          "observe",
+          "observe",
+          "mutate",
+          "mutate"
+        ],
+        "aborted": "",
+        "ts": "01:29"
+      },
+      {
+        "pass": true,
+        "verify": "PASS(1.000)",
+        "turns": [
+          "observe",
+          "observe",
+          "mutate",
+          "mutate"
+        ],
+        "aborted": "",
+        "ts": "01:30"
+      },
+      {
+        "pass": true,
+        "verify": "PASS(1.000)",
+        "turns": [
+          "observe",
+          "observe",
+          "mutate",
+          "mutate",
+          "mutate"
+        ],
+        "aborted": "",
+        "ts": "01:30"
+      },
+      {
+        "pass": true,
+        "verify": "PASS(1.000)",
+        "turns": [
+          "observe",
+          "mutate"
+        ],
+        "aborted": "",
+        "ts": "01:30"
+      }
+    ]
+  },
+  {
+    "id": "g02_t1_pct",
+    "level": "L1",
+    "source": "ladder-T1",
+    "n": 9,
+    "groups": 3,
+    "p1": 0.89,
+    "p3": 1.0,
+    "window": "01:33–01:37",
+    "runs": [
+      {
+        "pass": true,
+        "verify": "PASS(1.000)",
+        "turns": [
+          "observe",
+          "observe",
+          "mutate",
+          "mutate"
+        ],
+        "aborted": "",
+        "ts": "01:33"
+      },
+      {
+        "pass": true,
+        "verify": "PASS(1.000)",
+        "turns": [
+          "observe",
+          "mutate",
+          "observe",
+          "mutate",
+          "mutate",
+          "mutate"
+        ],
+        "aborted": "",
+        "ts": "01:34"
+      },
+      {
+        "pass": true,
+        "verify": "PASS(1.000)",
+        "turns": [
+          "observe",
+          "mutate",
+          "observe",
+          "mutate"
+        ],
+        "aborted": "",
+        "ts": "01:34"
+      },
+      {
+        "pass": true,
+        "verify": "PASS(1.000)",
+        "turns": [
+          "observe",
+          "observe",
+          "mutate",
+          "mutate"
+        ],
+        "aborted": "",
+        "ts": "01:35"
+      },
+      {
+        "pass": true,
+        "verify": "PASS(1.000)",
+        "turns": [
+          "observe",
+          "observe",
+          "mutate",
+          "mutate"
+        ],
+        "aborted": "",
+        "ts": "01:35"
+      },
+      {
+        "pass": true,
+        "verify": "PASS(1.000)",
+        "turns": [
+          "observe",
+          "mutate",
+          "mutate"
+        ],
+        "aborted": "",
+        "ts": "01:35"
+      },
+      {
+        "pass": true,
+        "verify": "PASS(1.000)",
+        "turns": [
+          "observe",
+          "observe",
+          "mutate",
+          "mutate"
+        ],
+        "aborted": "",
+        "ts": "01:36"
+      },
+      {
+        "pass": false,
+        "verify": "FAIL(E1)",
+        "turns": [
+          "mutate",
+          "observe",
+          "observe",
+          "unsupported",
+          "unsupported",
+          "mutate",
+          "mutate",
+          "mutate"
+        ],
+        "aborted": "E_MAX_TURNS",
+        "ts": "01:37"
+      },
+      {
+        "pass": true,
+        "verify": "PASS(1.000)",
+        "turns": [
+          "mutate",
+          "observe",
+          "observe",
+          "mutate"
+        ],
+        "aborted": "",
+        "ts": "01:37"
+      }
+    ]
+  }
+]

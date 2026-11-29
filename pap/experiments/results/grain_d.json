@@ -1,0 +1,349 @@
+[
+  {
+    "domain": "coupon",
+    "cond": "D",
+    "task": "T1_pct",
+    "run": 1,
+    "code": true,
+    "pass": true,
+    "drift": [],
+    "class": "其它",
+    "why": "4 passed in 0.01s"
+  },
+  {
+    "domain": "coupon",
+    "cond": "D",
+    "task": "T1_pct",
+    "run": 2,
+    "code": true,
+    "pass": true,
+    "drift": [],
+    "class": "其它",
+    "why": "4 passed in 0.01s"
+  },
+  {
+    "domain": "coupon",
+    "cond": "D",
+    "task": "T1_pct",
+    "run": 3,
+    "code": true,
+    "pass": true,
+    "drift": [],
+    "class": "其它",
+    "why": "4 passed in 0.01s"
+  },
+  {
+    "domain": "coupon",
+    "cond": "D",
+    "task": "T1_pct",
+    "run": 4,
+    "code": true,
+    "pass": true,
+    "drift": [],
+    "class": "其它",
+    "why": "4 passed in 0.01s"
+  },
+  {
+    "domain": "coupon",
+    "cond": "D",
+    "task": "T1_pct",
+    "run": 5,
+    "code": true,
+    "pass": true,
+    "drift": [],
+    "class": "其它",
+    "why": "4 passed in 0.01s"
+  },
+  {
+    "domain": "coupon",
+    "cond": "D",
+    "task": "T2_threshold",
+    "run": 1,
+    "code": true,
+    "pass": false,
+    "drift": [
+      "discount",
+      "fixed",
+      "minus",
+      "percent",
+      "percentage"
+    ],
+    "class": "字段漂移",
+    "why": "1 failed, 2 passed in 0.03s"
+  },
+  {
+    "domain": "coupon",
+    "cond": "D",
+    "task": "T2_threshold",
+    "run": 2,
+    "code": false,
+    "pass": false,
+    "drift": [],
+    "class": "不出码",
+    "why": "empty"
+  },
+  {
+    "domain": "coupon",
+    "cond": "D",
+    "task": "T2_threshold",
+    "run": 3,
+    "code": false,
+    "pass": false,
+    "drift": [],
+    "class": "不出码",
+    "why": "empty"
+  },
+  {
+    "domain": "coupon",
+    "cond": "D",
+    "task": "T2_threshold",
+    "run": 4,
+    "code": false,
+    "pass": false,
+    "drift": [],
+    "class": "不出码",
+    "why": "empty"
+  },
+  {
+    "domain": "coupon",
+    "cond": "D",
+    "task": "T2_threshold",
+    "run": 5,
+    "code": true,
+    "pass": false,
+    "drift": [
+      "discount",
+      "fixed",
+      "percent",
+      "percentage"
+    ],
+    "class": "字段漂移",
+    "why": "1 failed, 2 passed in 0.03s"
+  },
+  {
+    "domain": "coupon",
+    "cond": "D",
+    "task": "T3_cap",
+    "run": 1,
+    "code": true,
+    "pass": false,
+    "drift": [
+      "fixed",
+      "percent"
+    ],
+    "class": "字段漂移",
+    "why": "3 failed in 0.04s"
+  },
+  {
+    "domain": "coupon",
+    "cond": "D",
+    "task": "T3_cap",
+    "run": 2,
+    "code": false,
+    "pass": false,
+    "drift": [],
+    "class": "不出码",
+    "why": "empty"
+  },
+  {
+    "domain": "coupon",
+    "cond": "D",
+    "task": "T3_cap",
+    "run": 3,
+    "code": false,
+    "pass": false,
+    "drift": [],
+    "class": "不出码",
+    "why": "empty"
+  },
+  {
+    "domain": "coupon",
+    "cond": "D",
+    "task": "T3_cap",
+    "run": 4,
+    "code": false,
+    "pass": false,
+    "drift": [],
+    "class": "不出码",
+    "why": "empty"
+  },
+  {
+    "domain": "coupon",
+    "cond": "D",
+    "task": "T3_cap",
+    "run": 5,
+    "code": false,
+    "pass": false,
+    "drift": [],
+    "class": "不出码",
+    "why": "empty"
+  },
+  {
+    "domain": "coupon",
+    "cond": "D",
+    "task": "T4_limit3",
+    "run": 1,
+    "code": false,
+    "pass": false,
+    "drift": [],
+    "class": "不出码",
+    "why": "empty"
+  },
+  {
+    "domain": "coupon",
+    "cond": "D",
+    "task": "T4_limit3",
+    "run": 2,
+    "code": false,
+    "pass": false,
+    "drift": [],
+    "class": "不出码",
+    "why": "empty"
+  },
+  {
+    "domain": "coupon",
+    "cond": "D",
+    "task": "T4_limit3",
+    "run": 3,
+    "code": false,
+    "pass": false,
+    "drift": [],
+    "class": "不出码",
+    "why": "empty"
+  },
+  {
+    "domain": "coupon",
+    "cond": "D",
+    "task": "T4_limit3",
+    "run": 4,
+    "code": false,
+    "pass": false,
+    "drift": [],
+    "class": "不出码",
+    "why": "empty"
+  },
+  {
+    "domain": "coupon",
+    "cond": "D",
+    "task": "T4_limit3",
+    "run": 5,
+    "code": false,
+    "pass": false,
+    "drift": [],
+    "class": "不出码",
+    "why": "empty"
+  },
+  {
+    "domain": "coupon",
+    "cond": "D",
+    "task": "T5_sort",
+    "run": 1,
+    "code": true,
+    "pass": true,
+    "drift": [],
+    "class": "其它",
+    "why": "2 passed in 0.01s"
+  },
+  {
+    "domain": "coupon",
+    "cond": "D",
+    "task": "T5_sort",
+    "run": 2,
+    "code": false,
+    "pass": false,
+    "drift": [],
+    "class": "不出码",
+    "why": "empty"
+  },
+  {
+    "domain": "coupon",
+    "cond": "D",
+    "task": "T5_sort",
+    "run": 3,
+    "code": true,
+    "pass": true,
+    "drift": [],
+    "class": "其它",
+    "why": "2 passed in 0.01s"
+  },
+  {
+    "domain": "coupon",
+    "cond": "D",
+    "task": "T5_sort",
+    "run": 4,
+    "code": true,
+    "pass": true,
+    "drift": [],
+    "class": "其它",
+    "why": "2 passed in 0.01s"
+  },
+  {
+    "domain": "coupon",
+    "cond": "D",
+    "task": "T5_sort",
+    "run": 5,
+    "code": true,
+    "pass": true,
+    "drift": [],
+    "class": "其它",
+    "why": "2 passed in 0.01s"
+  },
+  {
+    "domain": "coupon",
+    "cond": "D",
+    "task": "T6_tuple",
+    "run": 1,
+    "code": false,
+    "pass": false,
+    "drift": [],
+    "class": "不出码",
+    "why": "empty"
+  },
+  {
+    "domain": "coupon",
+    "cond": "D",
+    "task": "T6_tuple",
+    "run": 2,
+    "code": true,
+    "pass": false,
+    "drift": [
+      "fixed",
+      "percent"
+    ],
+    "class": "字段漂移",
+    "why": "1 failed, 1 passed in 0.05s"
+  },
+  {
+    "domain": "coupon",
+    "cond": "D",
+    "task": "T6_tuple",
+    "run": 3,
+    "code": false,
+    "pass": false,
+    "drift": [],
+    "class": "不出码",
+    "why": "empty"
+  },
+  {
+    "domain": "coupon",
+    "cond": "D",
+    "task": "T6_tuple",
+    "run": 4,
+    "code": false,
+    "pass": false,
+    "drift": [],
+    "class": "不出码",
+    "why": "empty"
+  },
+  {
+    "domain": "coupon",
+    "cond": "D",
+    "task": "T6_tuple",
+    "run": 5,
+    "code": false,
+    "pass": false,
+    "drift": [],
+    "class": "不出码",
+    "why": "empty"
+  }
+]

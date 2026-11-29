@@ -16,6 +16,9 @@
 !/CHANGELOG.md
 !/skills/
 !/dsh/
+!/pap/
+# pap/ 内容全部放行（子目录自带 .gitignore 管 __pycache__ 等）
+!/pap/**
 
 # 3) skills/ — descend one level at a time, allow only what we ship
 /skills/*

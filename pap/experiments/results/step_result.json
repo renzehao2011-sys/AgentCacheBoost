@@ -1,0 +1,77 @@
+{
+  "model": "deepseek-flash",
+  "rows": [
+    {
+      "step": 1,
+      "hops": 3,
+      "slot": "v_agent",
+      "dual": true,
+      "routing": "fastpath",
+      "verify": "FAIL(E_EMPTY_HANDOFF)",
+      "kinds": [
+        "handoff",
+        "handoff",
+        "handoff"
+      ],
+      "tools": [],
+      "handoffs": 3,
+      "denied": 0,
+      "aborted": "E_EMPTY_HANDOFF",
+      "claims": ""
+    },
+    {
+      "step": 2,
+      "hops": 6,
+      "slot": "v_agent",
+      "dual": true,
+      "routing": "direct",
+      "verify": "FAIL(E_EMPTY_HANDOFF)",
+      "kinds": [
+        "handoff",
+        "handoff",
+        "tool",
+        "handoff",
+        "handoff",
+        "handoff"
+      ],
+      "tools": [
+        "observe"
+      ],
+      "handoffs": 5,
+      "denied": 0,
+      "aborted": "E_EMPTY_HANDOFF",
+      "claims": ""
+    },
+    {
+      "step": 3,
+      "hops": 4,
+      "slot": "v_agent",
+      "dual": true,
+      "routing": "direct",
+      "verify": "FAIL(E_EMPTY_HANDOFF)",
+      "kinds": [
+        "tool",
+        "handoff",
+        "handoff",
+        "handoff"
+      ],
+      "tools": [
+        "observe"
+      ],
+      "handoffs": 3,
+      "denied": 0,
+      "aborted": "E_EMPTY_HANDOFF",
+      "claims": ""
+    }
+  ],
+  "audit": "audit PROCEED score=0.71 | C1_goal_live=PASS C2_evidence=EMPTY C3_no_stale=PASS C4_unbacked_ttl=PASS C5_single_next=PASS C6_test_roi=ANXIETY C7_cut_respected=PASS | roi=0.00 熔断 3 步 | failed=C2_evidence,C6_test_roi",
+  "router": {
+    "l0_reject": 0,
+    "l0_dedup": 0,
+    "l0_cooldown": 0,
+    "l1_calls": 0,
+    "direct": 2,
+    "spawn": 1
+  },
+  "tests": 3
+}

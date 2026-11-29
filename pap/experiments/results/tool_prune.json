@@ -1,0 +1,446 @@
+{
+  "model": "deepseek-flash",
+  "picked": [
+    "act"
+  ],
+  "stat": {
+    "全量12": {
+      "n_tools": 12,
+      "bytes": 337,
+      "pass": 30,
+      "total": 30,
+      "med": 1220.0,
+      "full": 0
+    },
+    "选中的": {
+      "n_tools": 1,
+      "bytes": 29,
+      "pass": 26,
+      "total": 30,
+      "med": 1203.5,
+      "full": 3
+    }
+  },
+  "rows": [
+    {
+      "cond": "全量12",
+      "task": "T1_pct",
+      "run": 1,
+      "out": 3710,
+      "pass": true
+    },
+    {
+      "cond": "全量12",
+      "task": "T1_pct",
+      "run": 2,
+      "out": 1777,
+      "pass": true
+    },
+    {
+      "cond": "全量12",
+      "task": "T1_pct",
+      "run": 3,
+      "out": 1373,
+      "pass": true
+    },
+    {
+      "cond": "全量12",
+      "task": "T1_pct",
+      "run": 4,
+      "out": 4921,
+      "pass": true
+    },
+    {
+      "cond": "全量12",
+      "task": "T1_pct",
+      "run": 5,
+      "out": 1513,
+      "pass": true
+    },
+    {
+      "cond": "全量12",
+      "task": "T2_threshold",
+      "run": 1,
+      "out": 665,
+      "pass": true
+    },
+    {
+      "cond": "全量12",
+      "task": "T2_threshold",
+      "run": 2,
+      "out": 632,
+      "pass": true
+    },
+    {
+      "cond": "全量12",
+      "task": "T2_threshold",
+      "run": 3,
+      "out": 444,
+      "pass": true
+    },
+    {
+      "cond": "全量12",
+      "task": "T2_threshold",
+      "run": 4,
+      "out": 736,
+      "pass": true
+    },
+    {
+      "cond": "全量12",
+      "task": "T2_threshold",
+      "run": 5,
+      "out": 353,
+      "pass": true
+    },
+    {
+      "cond": "全量12",
+      "task": "T3_cap",
+      "run": 1,
+      "out": 1191,
+      "pass": true
+    },
+    {
+      "cond": "全量12",
+      "task": "T3_cap",
+      "run": 2,
+      "out": 1605,
+      "pass": true
+    },
+    {
+      "cond": "全量12",
+      "task": "T3_cap",
+      "run": 3,
+      "out": 988,
+      "pass": true
+    },
+    {
+      "cond": "全量12",
+      "task": "T3_cap",
+      "run": 4,
+      "out": 1836,
+      "pass": true
+    },
+    {
+      "cond": "全量12",
+      "task": "T3_cap",
+      "run": 5,
+      "out": 1975,
+      "pass": true
+    },
+    {
+      "cond": "全量12",
+      "task": "T4_limit3",
+      "run": 1,
+      "out": 431,
+      "pass": true
+    },
+    {
+      "cond": "全量12",
+      "task": "T4_limit3",
+      "run": 2,
+      "out": 348,
+      "pass": true
+    },
+    {
+      "cond": "全量12",
+      "task": "T4_limit3",
+      "run": 3,
+      "out": 469,
+      "pass": true
+    },
+    {
+      "cond": "全量12",
+      "task": "T4_limit3",
+      "run": 4,
+      "out": 436,
+      "pass": true
+    },
+    {
+      "cond": "全量12",
+      "task": "T4_limit3",
+      "run": 5,
+      "out": 440,
+      "pass": true
+    },
+    {
+      "cond": "全量12",
+      "task": "T5_sort",
+      "run": 1,
+      "out": 1385,
+      "pass": true
+    },
+    {
+      "cond": "全量12",
+      "task": "T5_sort",
+      "run": 2,
+      "out": 1188,
+      "pass": true
+    },
+    {
+      "cond": "全量12",
+      "task": "T5_sort",
+      "run": 3,
+      "out": 1201,
+      "pass": true
+    },
+    {
+      "cond": "全量12",
+      "task": "T5_sort",
+      "run": 4,
+      "out": 1239,
+      "pass": true
+    },
+    {
+      "cond": "全量12",
+      "task": "T5_sort",
+      "run": 5,
+      "out": 759,
+      "pass": true
+    },
+    {
+      "cond": "全量12",
+      "task": "T6_tuple",
+      "run": 1,
+      "out": 1693,
+      "pass": true
+    },
+    {
+      "cond": "全量12",
+      "task": "T6_tuple",
+      "run": 2,
+      "out": 3759,
+      "pass": true
+    },
+    {
+      "cond": "全量12",
+      "task": "T6_tuple",
+      "run": 3,
+      "out": 1688,
+      "pass": true
+    },
+    {
+      "cond": "全量12",
+      "task": "T6_tuple",
+      "run": 4,
+      "out": 1998,
+      "pass": true
+    },
+    {
+      "cond": "全量12",
+      "task": "T6_tuple",
+      "run": 5,
+      "out": 2099,
+      "pass": true
+    },
+    {
+      "cond": "选中的",
+      "task": "T1_pct",
+      "run": 1,
+      "out": 5000,
+      "pass": false
+    },
+    {
+      "cond": "选中的",
+      "task": "T1_pct",
+      "run": 2,
+      "out": 3612,
+      "pass": true
+    },
+    {
+      "cond": "选中的",
+      "task": "T1_pct",
+      "run": 3,
+      "out": 1054,
+      "pass": true
+    },
+    {
+      "cond": "选中的",
+      "task": "T1_pct",
+      "run": 4,
+      "out": 1115,
+      "pass": true
+    },
+    {
+      "cond": "选中的",
+      "task": "T1_pct",
+      "run": 5,
+      "out": 1731,
+      "pass": true
+    },
+    {
+      "cond": "选中的",
+      "task": "T2_threshold",
+      "run": 1,
+      "out": 553,
+      "pass": true
+    },
+    {
+      "cond": "选中的",
+      "task": "T2_threshold",
+      "run": 2,
+      "out": 574,
+      "pass": true
+    },
+    {
+      "cond": "选中的",
+      "task": "T2_threshold",
+      "run": 3,
+      "out": 788,
+      "pass": true
+    },
+    {
+      "cond": "选中的",
+      "task": "T2_threshold",
+      "run": 4,
+      "out": 444,
+      "pass": true
+    },
+    {
+      "cond": "选中的",
+      "task": "T2_threshold",
+      "run": 5,
+      "out": 716,
+      "pass": true
+    },
+    {
+      "cond": "选中的",
+      "task": "T3_cap",
+      "run": 1,
+      "out": 1468,
+      "pass": true
+    },
+    {
+      "cond": "选中的",
+      "task": "T3_cap",
+      "run": 2,
+      "out": 2556,
+      "pass": true
+    },
+    {
+      "cond": "选中的",
+      "task": "T3_cap",
+      "run": 3,
+      "out": 2634,
+      "pass": true
+    },
+    {
+      "cond": "选中的",
+      "task": "T3_cap",
+      "run": 4,
+      "out": 2799,
+      "pass": true
+    },
+    {
+      "cond": "选中的",
+      "task": "T3_cap",
+      "run": 5,
+      "out": 1751,
+      "pass": true
+    },
+    {
+      "cond": "选中的",
+      "task": "T4_limit3",
+      "run": 1,
+      "out": 502,
+      "pass": true
+    },
+    {
+      "cond": "选中的",
+      "task": "T4_limit3",
+      "run": 2,
+      "out": 703,
+      "pass": false
+    },
+    {
+      "cond": "选中的",
+      "task": "T4_limit3",
+      "run": 3,
+      "out": 678,
+      "pass": true
+    },
+    {
+      "cond": "选中的",
+      "task": "T4_limit3",
+      "run": 4,
+      "out": 440,
+      "pass": true
+    },
+    {
+      "cond": "选中的",
+      "task": "T4_limit3",
+      "run": 5,
+      "out": 584,
+      "pass": true
+    },
+    {
+      "cond": "选中的",
+      "task": "T5_sort",
+      "run": 1,
+      "out": 682,
+      "pass": true
+    },
+    {
+      "cond": "选中的",
+      "task": "T5_sort",
+      "run": 2,
+      "out": 1292,
+      "pass": true
+    },
+    {
+      "cond": "选中的",
+      "task": "T5_sort",
+      "run": 3,
+      "out": 1549,
+      "pass": true
+    },
+    {
+      "cond": "选中的",
+      "task": "T5_sort",
+      "run": 4,
+      "out": 712,
+      "pass": true
+    },
+    {
+      "cond": "选中的",
+      "task": "T5_sort",
+      "run": 5,
+      "out": 1103,
+      "pass": true
+    },
+    {
+      "cond": "选中的",
+      "task": "T6_tuple",
+      "run": 1,
+      "out": 3111,
+      "pass": true
+    },
+    {
+      "cond": "选中的",
+      "task": "T6_tuple",
+      "run": 2,
+      "out": 2778,
+      "pass": true
+    },
+    {
+      "cond": "选中的",
+      "task": "T6_tuple",
+      "run": 3,
+      "out": 5000,
+      "pass": false
+    },
+    {
+      "cond": "选中的",
+      "task": "T6_tuple",
+      "run": 4,
+      "out": 5000,
+      "pass": false
+    },
+    {
+      "cond": "选中的",
+      "task": "T6_tuple",
+      "run": 5,
+      "out": 1478,
+      "pass": true
+    }
+  ]
+}

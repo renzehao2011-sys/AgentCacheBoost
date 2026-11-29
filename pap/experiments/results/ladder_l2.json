@@ -1,0 +1,151 @@
+[
+  {
+    "detail": false,
+    "run": 1,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "fmt_error",
+      "observe",
+      "unsupported",
+      "empty",
+      "mutate",
+      "mutate"
+    ],
+    "evidence": [
+      "3 passed in 0.01s"
+    ],
+    "pass": true
+  },
+  {
+    "detail": false,
+    "run": 2,
+    "verify": "FAIL(E_UNPARSABLE)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate",
+      "fmt_error",
+      "fmt_error"
+    ],
+    "evidence": [
+      "FAILED tests/test_coupon.py::test_order - AssertionError: assert 100 == 50 | E   AssertionError: assert 100 == 50 | E    +  where 100 = stack(120, [{'type': 'threshold', 'min': 100, 'value': 20}, {'type': 'pct', 'value': 50}]) || 1 failed, 2 passed in 0.03s"
+    ],
+    "pass": false
+  },
+  {
+    "detail": false,
+    "run": 3,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "empty",
+      "mutate",
+      "mutate"
+    ],
+    "evidence": [
+      "3 passed in 0.01s"
+    ],
+    "pass": true
+  },
+  {
+    "detail": false,
+    "run": 4,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "mutate",
+      "fmt_error",
+      "observe",
+      "mutate"
+    ],
+    "evidence": [
+      "3 passed in 0.01s"
+    ],
+    "pass": true
+  },
+  {
+    "detail": false,
+    "run": 5,
+    "verify": "FAIL(E_UNPARSABLE)",
+    "turns": [
+      "observe",
+      "fmt_error",
+      "fmt_error"
+    ],
+    "evidence": [],
+    "pass": false
+  },
+  {
+    "detail": true,
+    "run": 1,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "fmt_error",
+      "observe",
+      "mutate"
+    ],
+    "evidence": [
+      "3 passed in 0.02s"
+    ],
+    "pass": true
+  },
+  {
+    "detail": true,
+    "run": 2,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "fmt_error",
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "evidence": [
+      "3 passed in 0.02s"
+    ],
+    "pass": true
+  },
+  {
+    "detail": true,
+    "run": 3,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "evidence": [
+      "3 passed in 0.02s"
+    ],
+    "pass": true
+  },
+  {
+    "detail": true,
+    "run": 4,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "evidence": [
+      "3 passed in 0.02s"
+    ],
+    "pass": true
+  },
+  {
+    "detail": true,
+    "run": 5,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "evidence": [
+      "3 passed in 0.01s"
+    ],
+    "pass": true
+  }
+]

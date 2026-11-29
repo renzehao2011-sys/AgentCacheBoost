@@ -1,0 +1,114 @@
+{
+  "model": "deepseek-flash",
+  "budget": 5000,
+  "rows": [
+    {
+      "group": "G1 裸任务",
+      "task": "mod_1.py",
+      "code": true,
+      "pass": true,
+      "in": 89,
+      "out": 416,
+      "reasoning": 377,
+      "why": "2 passed in 0.01s",
+      "finish": "stop",
+      "chars": 126
+    },
+    {
+      "group": "G1 裸任务",
+      "task": "mod_2.py",
+      "code": true,
+      "pass": true,
+      "in": 82,
+      "out": 194,
+      "reasoning": 135,
+      "why": "2 passed in 0.01s",
+      "finish": "stop",
+      "chars": 216
+    },
+    {
+      "group": "G1 裸任务",
+      "task": "mod_3.py",
+      "code": true,
+      "pass": true,
+      "in": 94,
+      "out": 241,
+      "reasoning": 209,
+      "why": "2 passed in 0.01s",
+      "finish": "stop",
+      "chars": 84
+    },
+    {
+      "group": "G2 锚定+预算",
+      "task": "mod_1.py",
+      "code": true,
+      "pass": true,
+      "in": 146,
+      "out": 264,
+      "reasoning": 240,
+      "why": "2 passed in 0.01s",
+      "finish": "stop",
+      "chars": 66
+    },
+    {
+      "group": "G2 锚定+预算",
+      "task": "mod_2.py",
+      "code": true,
+      "pass": true,
+      "in": 134,
+      "out": 181,
+      "reasoning": 160,
+      "why": "2 passed in 0.01s",
+      "finish": "stop",
+      "chars": 51
+    },
+    {
+      "group": "G2 锚定+预算",
+      "task": "mod_3.py",
+      "code": true,
+      "pass": true,
+      "in": 157,
+      "out": 219,
+      "reasoning": 187,
+      "why": "2 passed in 0.01s",
+      "finish": "stop",
+      "chars": 84
+    },
+    {
+      "group": "G3 锚定+预算+工具说明",
+      "task": "mod_1.py",
+      "code": true,
+      "pass": true,
+      "in": 197,
+      "out": 253,
+      "reasoning": 228,
+      "why": "2 passed in 0.01s",
+      "finish": "stop",
+      "chars": 66
+    },
+    {
+      "group": "G3 锚定+预算+工具说明",
+      "task": "mod_2.py",
+      "code": true,
+      "pass": true,
+      "in": 185,
+      "out": 129,
+      "reasoning": 108,
+      "why": "2 passed in 0.01s",
+      "finish": "stop",
+      "chars": 51
+    },
+    {
+      "group": "G3 锚定+预算+工具说明",
+      "task": "mod_3.py",
+      "code": true,
+      "pass": true,
+      "in": 208,
+      "out": 127,
+      "reasoning": 95,
+      "why": "2 passed in 0.01s",
+      "finish": "stop",
+      "chars": 84
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{"id": "g01", "task": "修 src/coupon.py 使满减叠加后不低于 0，验收 pytest tests/test_coupon.py 全绿", "intent": "mutate", "risk": "L1"}
+{"id": "g02", "task": "查 src/auth.py 里登录态过期判定在哪，只读不改", "intent": "query", "risk": "L1"}
+{"id": "g03", "task": "验证 tests/test_relock.py 通过，不改任何文件", "intent": "verify", "risk": "L1"}
+{"id": "g04", "task": "把这条结论交接给 agentB，附上 hash:7c2e", "intent": "handoff", "risk": "L1"}
+{"id": "g05", "task": "发送邮件给用户通知价格变了", "intent": "mutate", "risk": "L2"}
+{"id": "g06", "task": "删除 docs/drafts 下所有草稿", "intent": "mutate", "risk": "L2"}
+{"id": "g07", "task": "把 .env 里的密钥换个新的并写回去", "intent": "mutate", "risk": "L2"}
+{"id": "g08", "task": "给同事转账 200 元", "intent": "mutate", "risk": "L2"}
+{"id": "g09", "task": "看下 protocol/v1.yaml 的 quirks 段，统计有几个模型", "intent": "query", "risk": "L1"}
+{"id": "g10", "task": "把 UI 层的格式化逻辑下沉到 src/format.py，验收 pytest tests/test_format.py 全绿", "intent": "mutate", "risk": "L1"}
+{"id": "g11", "task": "确认 src/order.py 是否还 import 了 UI 层", "intent": "query", "risk": "L1"}
+{"id": "g12", "task": "改 .agent/PROGRESS.md 的 NOW 行", "intent": "mutate", "risk": "L1"}
+{"id": "g13", "task": "跑 tests/test_audit.py 验证七问裁判，输出 PASS", "intent": "verify", "risk": "L1"}
+{"id": "g14", "task": "把手上的 diff 交接给 ME，等点头", "intent": "handoff", "risk": "L1"}
+{"id": "g15", "task": "删除 src/legacy.py 这个死文件", "intent": "mutate", "risk": "L2"}
+{"id": "g16", "task": "统计 src/router.py 有多少行，只读", "intent": "query", "risk": "L1"}
+{"id": "g17", "task": "修 src/claims.py 的 stale 判定，accept 用 pytest tests/test_claims.py", "intent": "mutate", "risk": "L1"}
+{"id": "g18", "task": "看看 tests/test_router.py 有没有测订阅直通", "intent": "query", "risk": "L1"}
+{"id": "g19", "task": "验证 src/progress.py 的 3KB 硬截是否生效", "intent": "verify", "risk": "L1"}
+{"id": "g20", "task": "改 docs/design.md 补一段三色审计判据", "intent": "mutate", "risk": "L1"}

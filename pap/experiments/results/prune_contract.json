@@ -1,0 +1,443 @@
+{
+  "model": "deepseek-flash",
+  "stat": {
+    "L0_全量": {
+      "bytes": 922,
+      "pass": 29,
+      "n": 30,
+      "med": 1302.0,
+      "mean": 1633.8333333333333,
+      "full": 1
+    },
+    "L3_留约定": {
+      "bytes": 656,
+      "pass": 28,
+      "n": 30,
+      "med": 1135.5,
+      "mean": 1627.9,
+      "full": 2
+    }
+  },
+  "rows": [
+    {
+      "level": "L0_全量",
+      "task": "T1_pct",
+      "run": 1,
+      "out": 5000,
+      "pass": false
+    },
+    {
+      "level": "L0_全量",
+      "task": "T1_pct",
+      "run": 2,
+      "out": 3463,
+      "pass": true
+    },
+    {
+      "level": "L0_全量",
+      "task": "T1_pct",
+      "run": 3,
+      "out": 1350,
+      "pass": true
+    },
+    {
+      "level": "L0_全量",
+      "task": "T1_pct",
+      "run": 4,
+      "out": 1546,
+      "pass": true
+    },
+    {
+      "level": "L0_全量",
+      "task": "T1_pct",
+      "run": 5,
+      "out": 2506,
+      "pass": true
+    },
+    {
+      "level": "L0_全量",
+      "task": "T2_threshold",
+      "run": 1,
+      "out": 795,
+      "pass": true
+    },
+    {
+      "level": "L0_全量",
+      "task": "T2_threshold",
+      "run": 2,
+      "out": 591,
+      "pass": true
+    },
+    {
+      "level": "L0_全量",
+      "task": "T2_threshold",
+      "run": 3,
+      "out": 1097,
+      "pass": true
+    },
+    {
+      "level": "L0_全量",
+      "task": "T2_threshold",
+      "run": 4,
+      "out": 521,
+      "pass": true
+    },
+    {
+      "level": "L0_全量",
+      "task": "T2_threshold",
+      "run": 5,
+      "out": 670,
+      "pass": true
+    },
+    {
+      "level": "L0_全量",
+      "task": "T3_cap",
+      "run": 1,
+      "out": 1779,
+      "pass": true
+    },
+    {
+      "level": "L0_全量",
+      "task": "T3_cap",
+      "run": 2,
+      "out": 2811,
+      "pass": true
+    },
+    {
+      "level": "L0_全量",
+      "task": "T3_cap",
+      "run": 3,
+      "out": 2298,
+      "pass": true
+    },
+    {
+      "level": "L0_全量",
+      "task": "T3_cap",
+      "run": 4,
+      "out": 1911,
+      "pass": true
+    },
+    {
+      "level": "L0_全量",
+      "task": "T3_cap",
+      "run": 5,
+      "out": 2059,
+      "pass": true
+    },
+    {
+      "level": "L0_全量",
+      "task": "T4_limit3",
+      "run": 1,
+      "out": 524,
+      "pass": true
+    },
+    {
+      "level": "L0_全量",
+      "task": "T4_limit3",
+      "run": 2,
+      "out": 580,
+      "pass": true
+    },
+    {
+      "level": "L0_全量",
+      "task": "T4_limit3",
+      "run": 3,
+      "out": 415,
+      "pass": true
+    },
+    {
+      "level": "L0_全量",
+      "task": "T4_limit3",
+      "run": 4,
+      "out": 381,
+      "pass": true
+    },
+    {
+      "level": "L0_全量",
+      "task": "T4_limit3",
+      "run": 5,
+      "out": 1044,
+      "pass": true
+    },
+    {
+      "level": "L0_全量",
+      "task": "T5_sort",
+      "run": 1,
+      "out": 1254,
+      "pass": true
+    },
+    {
+      "level": "L0_全量",
+      "task": "T5_sort",
+      "run": 2,
+      "out": 840,
+      "pass": true
+    },
+    {
+      "level": "L0_全量",
+      "task": "T5_sort",
+      "run": 3,
+      "out": 1410,
+      "pass": true
+    },
+    {
+      "level": "L0_全量",
+      "task": "T5_sort",
+      "run": 4,
+      "out": 682,
+      "pass": true
+    },
+    {
+      "level": "L0_全量",
+      "task": "T5_sort",
+      "run": 5,
+      "out": 1230,
+      "pass": true
+    },
+    {
+      "level": "L0_全量",
+      "task": "T6_tuple",
+      "run": 1,
+      "out": 2383,
+      "pass": true
+    },
+    {
+      "level": "L0_全量",
+      "task": "T6_tuple",
+      "run": 2,
+      "out": 3140,
+      "pass": true
+    },
+    {
+      "level": "L0_全量",
+      "task": "T6_tuple",
+      "run": 3,
+      "out": 1698,
+      "pass": true
+    },
+    {
+      "level": "L0_全量",
+      "task": "T6_tuple",
+      "run": 4,
+      "out": 1070,
+      "pass": true
+    },
+    {
+      "level": "L0_全量",
+      "task": "T6_tuple",
+      "run": 5,
+      "out": 3967,
+      "pass": true
+    },
+    {
+      "level": "L3_留约定",
+      "task": "T1_pct",
+      "run": 1,
+      "out": 883,
+      "pass": true
+    },
+    {
+      "level": "L3_留约定",
+      "task": "T1_pct",
+      "run": 2,
+      "out": 3714,
+      "pass": true
+    },
+    {
+      "level": "L3_留约定",
+      "task": "T1_pct",
+      "run": 3,
+      "out": 5000,
+      "pass": false
+    },
+    {
+      "level": "L3_留约定",
+      "task": "T1_pct",
+      "run": 4,
+      "out": 3518,
+      "pass": true
+    },
+    {
+      "level": "L3_留约定",
+      "task": "T1_pct",
+      "run": 5,
+      "out": 4312,
+      "pass": true
+    },
+    {
+      "level": "L3_留约定",
+      "task": "T2_threshold",
+      "run": 1,
+      "out": 406,
+      "pass": true
+    },
+    {
+      "level": "L3_留约定",
+      "task": "T2_threshold",
+      "run": 2,
+      "out": 585,
+      "pass": true
+    },
+    {
+      "level": "L3_留约定",
+      "task": "T2_threshold",
+      "run": 3,
+      "out": 1241,
+      "pass": true
+    },
+    {
+      "level": "L3_留约定",
+      "task": "T2_threshold",
+      "run": 4,
+      "out": 676,
+      "pass": true
+    },
+    {
+      "level": "L3_留约定",
+      "task": "T2_threshold",
+      "run": 5,
+      "out": 403,
+      "pass": true
+    },
+    {
+      "level": "L3_留约定",
+      "task": "T3_cap",
+      "run": 1,
+      "out": 1564,
+      "pass": true
+    },
+    {
+      "level": "L3_留约定",
+      "task": "T3_cap",
+      "run": 2,
+      "out": 1094,
+      "pass": true
+    },
+    {
+      "level": "L3_留约定",
+      "task": "T3_cap",
+      "run": 3,
+      "out": 967,
+      "pass": true
+    },
+    {
+      "level": "L3_留约定",
+      "task": "T3_cap",
+      "run": 4,
+      "out": 1177,
+      "pass": true
+    },
+    {
+      "level": "L3_留约定",
+      "task": "T3_cap",
+      "run": 5,
+      "out": 2068,
+      "pass": true
+    },
+    {
+      "level": "L3_留约定",
+      "task": "T4_limit3",
+      "run": 1,
+      "out": 313,
+      "pass": true
+    },
+    {
+      "level": "L3_留约定",
+      "task": "T4_limit3",
+      "run": 2,
+      "out": 412,
+      "pass": true
+    },
+    {
+      "level": "L3_留约定",
+      "task": "T4_limit3",
+      "run": 3,
+      "out": 463,
+      "pass": true
+    },
+    {
+      "level": "L3_留约定",
+      "task": "T4_limit3",
+      "run": 4,
+      "out": 687,
+      "pass": true
+    },
+    {
+      "level": "L3_留约定",
+      "task": "T4_limit3",
+      "run": 5,
+      "out": 416,
+      "pass": true
+    },
+    {
+      "level": "L3_留约定",
+      "task": "T5_sort",
+      "run": 1,
+      "out": 994,
+      "pass": true
+    },
+    {
+      "level": "L3_留约定",
+      "task": "T5_sort",
+      "run": 2,
+      "out": 1404,
+      "pass": true
+    },
+    {
+      "level": "L3_留约定",
+      "task": "T5_sort",
+      "run": 3,
+      "out": 1057,
+      "pass": true
+    },
+    {
+      "level": "L3_留约定",
+      "task": "T5_sort",
+      "run": 4,
+      "out": 1800,
+      "pass": true
+    },
+    {
+      "level": "L3_留约定",
+      "task": "T5_sort",
+      "run": 5,
+      "out": 1318,
+      "pass": true
+    },
+    {
+      "level": "L3_留约定",
+      "task": "T6_tuple",
+      "run": 1,
+      "out": 1630,
+      "pass": true
+    },
+    {
+      "level": "L3_留约定",
+      "task": "T6_tuple",
+      "run": 2,
+      "out": 2106,
+      "pass": true
+    },
+    {
+      "level": "L3_留约定",
+      "task": "T6_tuple",
+      "run": 3,
+      "out": 2888,
+      "pass": true
+    },
+    {
+      "level": "L3_留约定",
+      "task": "T6_tuple",
+      "run": 4,
+      "out": 5000,
+      "pass": false
+    },
+    {
+      "level": "L3_留约定",
+      "task": "T6_tuple",
+      "run": 5,
+      "out": 741,
+      "pass": true
+    }
+  ]
+}

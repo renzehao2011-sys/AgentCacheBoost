@@ -1,0 +1,151 @@
+[
+  {
+    "task": "demo",
+    "run": 1,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "unsupported",
+      "mutate",
+      "mutate"
+    ],
+    "fmt": 0,
+    "aborted": "",
+    "pass": true
+  },
+  {
+    "task": "demo",
+    "run": 2,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "unsupported",
+      "mutate",
+      "mutate"
+    ],
+    "fmt": 0,
+    "aborted": "",
+    "pass": true
+  },
+  {
+    "task": "demo",
+    "run": 3,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "unsupported",
+      "mutate",
+      "mutate"
+    ],
+    "fmt": 0,
+    "aborted": "",
+    "pass": true
+  },
+  {
+    "task": "demo",
+    "run": 4,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "unsupported",
+      "mutate",
+      "mutate"
+    ],
+    "fmt": 0,
+    "aborted": "",
+    "pass": true
+  },
+  {
+    "task": "demo",
+    "run": 5,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "unsupported",
+      "mutate",
+      "mutate"
+    ],
+    "fmt": 0,
+    "aborted": "",
+    "pass": true
+  },
+  {
+    "task": "L2",
+    "run": 1,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate",
+      "mutate"
+    ],
+    "fmt": 0,
+    "aborted": "",
+    "pass": true
+  },
+  {
+    "task": "L2",
+    "run": 2,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "mutate",
+      "observe",
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "fmt": 0,
+    "aborted": "",
+    "pass": true
+  },
+  {
+    "task": "L2",
+    "run": 3,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate",
+      "mutate"
+    ],
+    "fmt": 0,
+    "aborted": "",
+    "pass": true
+  },
+  {
+    "task": "L2",
+    "run": 4,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate",
+      "mutate"
+    ],
+    "fmt": 0,
+    "aborted": "",
+    "pass": true
+  },
+  {
+    "task": "L2",
+    "run": 5,
+    "verify": "FAIL(E1)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate",
+      "mutate",
+      "unsupported",
+      "mutate",
+      "mutate"
+    ],
+    "fmt": 0,
+    "aborted": "E_MAX_TURNS",
+    "pass": false
+  }
+]

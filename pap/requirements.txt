@@ -1,0 +1,6 @@
+# PAP —— 运行期依赖
+# 除下表外全部使用标准库：urllib / json / sqlite3 / ast / subprocess / hashlib / difflib / pathlib
+PyYAML>=6.0        # build_system.py 读 protocol/v1.yaml
+
+# 仅测试用（不参与运行期 import）
+pytest>=8.0

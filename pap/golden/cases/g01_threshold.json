@@ -1,0 +1,10 @@
+{
+  "id": "g01_threshold",
+  "level": "L1",
+  "task": "改 src/coupon.py：给 stack 增加门槛券支持。在 T1 基础上增加门槛券 {'type':'threshold','min':100,'value':20}：仅当当前小计 >= min 时减 value。顺序仍然按列表。",
+  "base": {
+    "src/coupon.py": "from __future__ import annotations\n\n\ndef stack(price: int, coupons: list[dict]) -> int:\n    total = price\n    for c in coupons:\n        t = c[\"type\"]\n        v = c.get(\"value\", 0)\n        if t == \"amount\":\n            total -= v\n        elif t == \"pct\":\n            total = total * (100 - v) // 100\n        total = max(0, total)\n    return int(total)\n"
+  },
+  "test": "from coupon import stack\ndef test_hit(): assert stack(150,[{'type':'threshold','min':100,'value':20}])==130\ndef test_miss(): assert stack(80,[{'type':'threshold','min':100,'value':20}])==80\ndef test_order(): assert stack(120,[{'type':'threshold','min':100,'value':20},{'type':'pct','value':50}])==50\n",
+  "source": "ladder-L1"
+}

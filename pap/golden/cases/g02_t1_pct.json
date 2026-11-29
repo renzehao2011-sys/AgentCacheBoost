@@ -1,0 +1,10 @@
+{
+  "id": "g02_t1_pct",
+  "level": "L1",
+  "task": "改 src/coupon.py：coupons 列表每项是 dict：{'type':'amount','value':30} 表示减 30 元；{'type':'pct','value':20} 表示减 20%。按列表顺序依次应用，百分比按当前小计计算；结果不低于 0。取整写死：每次 pct 按整数向下取整（total = total * (100-v) // 100），全程整数，不要用 float / Decimal / round。",
+  "base": {
+    "src/coupon.py": "from __future__ import annotations\n\n\ndef stack(price: int, coupons: list[dict]) -> int:\n    total = price\n    for c in coupons:\n        t = c[\"type\"]\n        v = c.get(\"value\", 0)\n        if t == \"amount\":\n            total -= v\n        total = max(0, total)\n    return int(total)\n"
+  },
+  "test": "from coupon import stack\ndef test_amount(): assert stack(100,[{'type':'amount','value':30}])==70\ndef test_mix(): assert stack(100,[{'type':'amount','value':30},{'type':'pct','value':20}])==56\ndef test_floor(): assert stack(100,[{'type':'pct','value':50},{'type':'amount','value':80}])==0\ndef test_int(): assert isinstance(stack(99,[{'type':'pct','value':10}]),int)\n",
+  "source": "ladder-T1"
+}

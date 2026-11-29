@@ -1,0 +1,279 @@
+# protocol/v1.yaml — 唯一真相源（编译器写端 / 执行体读端共享）
+# 改这个文件 = 改协议。改完必须跑 python -m tests.test_system_bytes_stable
+# 规则：本文件不得出现时间戳、随机值、绝对路径、用户名。所有 dict 在读取端显式排序。
+v: 1
+name: personal-agent-protocol
+
+# ── 控制律（写进冻结段，一个字别改）────────────────────────────
+control_law: |
+  能 verify 的，别问。只能猜的，才问。问的时候必须带 2 个选项 + 各自代价。
+  没有 verify 返回结构化 PASS，不许输出「已完成」。
+  不输出「正在分析」「我接下来打算」「您看行吗」。
+  只允许路径、哈希、数字、断言；禁止「优雅」「完善」「进一步提升」类形容词。
+
+# ── system 版本槽：允许主动放弃 1–2 个命中点换任务适配度 ────────
+slots:
+  order: [v_lean, v_simple, v_project, v_rich, v_agent, v_rescue]
+  # 只有这些槽在 system 里携带 ENVELOPE 模板与 TOOLS 说明。
+  # 实测（fix_probe.py）：这两段共约 1400B，会把模型压进「汇报模式」——
+  #   全文 2100B → 0/3；去掉 ENVELOPE → 1/3；再去掉 TOOLS → 3/3（705B，仅控制律+槽）。
+  # 信封是「交接」用的，不该常驻前缀。
+  carries_envelope: [v_simple, v_project, v_rich, v_agent, v_rescue]
+  carries_context: [v_rich]        # 只有富槽吃 context_pack：轻量槽保持 1.7KB
+  v_lean: |
+    只带控制律与槽说明，不注入 ENVELOPE 模板与 TOOLS 说明。默认槽。
+    本轮只产出内容：完整文件、diff、或一句结论。需要交接时由执行体另行索取信封。
+    实测产出率最高的一档（705B，3/3），代价是每轮少了一份结构化收尾。
+  v_simple: |
+    单文件小修。不单独 observe，直接 act：一跳内交出完整文件内容，再 verify，再信封。
+    输出预算以 mandate.budget.tokens_out 为准（本人不再另设数字，避免与大写预算打架）。
+    NOTE 通常留空。
+    多文件、跨层、需要先探现状的任务不要用本槽。
+  v_project: |
+    任务属于项目改造。先用一条 grep/stat 确认现状，再动一个文件，再 verify。
+    NOW 只许一条；不并行的东西不写进 NEXT。
+  v_rich: |
+    项目主档槽：携带口径库、项目事实、验收语法与审查口味。这些内容变化极慢，属于冻结前缀。
+    改这个槽必须先跑快照测试；它每漂一个字节，就等于让全项目的缓存重新冷启一次。
+  v_agent: |
+    双通道模式：你可以直接调用工具推进任务；动作不必写进信封。
+    任务完成、或需要人介入时，输出一份三区信封作为交接（信封只管交接，不管动作）。
+    工具优先级：能 verify 的一律先 verify；改源码用 act 传完整文件内容。
+    不许用 NOTE 描述动作取代工具调用。
+  v_rescue: |
+    上一轮 verify FAIL 或 drift。禁止新增范围，只允许做两件事：回退到最近 BACKED hash，或把失败点写成一条可复现单测。
+    NOTE 必须写明失败 code 与唯一待定问题。
+
+# ── 冻结前缀里的慢变量资产：system 槽可引用，user 段不许重复 ─────
+# 判据：一条内容若「一个项目周期内不会变」，就配进 system；会随任务变的一律进 user。
+context_pack:
+  project_facts:
+    - 状态只存一个 app.db，不做日志系统、不做监控告警、不做恢复协议
+    - 崩溃后重读 SQLite 即可，不写恢复流程
+    - 单文件优先：能 300 行解决的模块不拆 package
+    - 依赖只允许 pyyaml（读协议）与 pytest（测试），加依赖必须改本节
+    - 密钥只放环境变量；.env / *.db / reject_log 里出现明文密钥即拒启
+    - 对外发送、删文件、动钱、碰密钥、改系统配置属 L2，只出 diff 不出 apply
+    - 路径不在 allowlist 内直接拒绝，不询问
+    - 协议改动的唯一入口是 protocol/v1.yaml，代码里不许硬编码阈值
+  calibers:
+    - 登录态：空闲 30 分钟过期，过期后跳 relock 页，不弹登录框（口径 v3）
+    - 金额：一律整数分，展示层才格式化，domain 层不许出现浮点
+    - 时间：存储用 UTC 秒，只在展示层转本地时区
+    - 空值：缺失与零值语义不同，缺失判「未知」，零值判「已确定为零」
+    - 排序：列表接口默认按 id 升序，除非显式传 order 参数
+    - 冲突：同一 thread 两个 worker 认领时，yield_to(older_claim)
+    - 幂等：所有写接口必须幂等，重复提交不得产生第二条记录
+    - 语言：代码标识符英文，注释与文案中文
+  accept_grammar:
+    - exit_code == 0
+    - test:<path> PASS
+    - grep <pattern> count == <n>
+    - verify.ui_eq(<path>, threshold=0.97)
+    - claims:<claim_id> BACKED
+    - diff.stat <paths> <= <n>
+  review_taste:
+    - narrow_to_one_file：一次只改一个文件，范围大先拆
+    - verify_first：没跑过验收不许交
+    - respect_local_style：沿用既有命名与结构，不夹带风格改造
+    - degrade_to_readonly：涉及不可回滚动作时降级为只读 + 出方案
+  rule: 以上内容进 system；mandate / ttl / tokens_used / 任务正文 一律进 user，永不进 system
+
+# ── 信封规格（META 定长前置，路由层只读这些行）─────────────────
+envelope:
+  order: [META, DELTA, NOTE]
+  meta_fields:
+    - [s, 8]            # ok | partial | fail | need
+    - [conf, 5]         # 0.00-1.00
+    - [next, 24]        # <worker_id>@<stage> | ME | END
+    - [intent, 9]       # 必须与 mandate.intent 一致，drift 检测依赖此行
+    - [tokens_used, 12] # 312 / 400
+    - [verify, 18]      # PASS(0.981) | FAIL(E2)
+    - [artifacts, 48]   # [hash:3a1f,hash:7c2e]
+  note_limit: 120
+  # 字面模板：必须逐字给模型，只给「字段+宽度」它会写成单行 key=value（实测掉 3/3）
+  literal_template: |
+    === META ===
+    s:           ok
+    conf:        0.98
+    next:        ME
+    intent:      mutate
+    tokens_used: 312 / 400
+    verify:      PASS(0.981)
+    artifacts:   [hash:3a1f]
+    === DELTA ===
+    - need: observe <path>        (可选：需要先看现状时写这行，不要自己调工具)
+    - mut: <path>#<jsonptr> set <json>
+    === NOTE ===
+    <=120 chars, may be empty
+  delta_forms: ["mut: <path>#<jsonptr> set <json>", "need: observe <path>", "pin: add <hash> \"<口径>\"", "pin: drop <hash>", "claim: <claim_id>"]
+  # mut 只作用于 JSON/YAML 这类结构化配置（按 pointer 改一个值）；源码文件必须用代码块整份给出
+  # 真实失败样本：模型直接吐 <tool_call>{"name":"observe"}，把动作通道当汇报通道，信封被绕过
+  action_channel_rule: >-
+    禁止输出 tool_call 或任何函数调用标记；需要先观察现状就写 need_observe 行，由执行体代跑后回填。
+  # 设计注记（8 次真实轨迹后得出的判断，来自实现方而非原作者）：
+  #   信封适合约束「交接」，不适合约束「动作」——这是结构判断，不是效果承诺：
+  #   · 单通道（动作也压进信封）：7 次 3 步任务 0/3，模型退化成「格式合规的空信封」，工具调用 0 次。
+  #   · 双通道（动作走 tool_call）：1 次 3 步任务 0/3，但工具通道被真正使用（observe 3、act 1）。
+  #   两者都没把成功率拉起来，说明瓶颈在模型执行「按 spec 改文件」的能力，不在通道设计。
+  #   通道分离的价值是把「谁动了文件」变得可审计、可熔断，而不是让任务更容易成功。
+  design_note: 信封约束交接，不约束动作；动作走原生工具通道并受 allowlist 与 L2 清单管辖
+  # s 的语义（真实轨迹暴露的坑）：s=ok 却没有任何 DELTA/artifacts = 自相矛盾
+  # 模型被封掉 tool_call 之后，会退化成「输出合规的空信封」——这比 tool_call 更难发现
+  semantics:
+    ok: 本轮产出已落 DELTA（至少一条 mut/need/pin/claim）或 artifacts 非空
+    partial: 有进展但不满足 accept
+    fail: 有明确失败码
+    need: 缺输入/缺授权，NOTE 必须写明缺什么
+  empty_ok_is_invalid: true
+  strict_meta_re: '^(s|conf|next|intent|tokens_used|verify|artifacts):'
+
+# ── 三原语（工具契约；换场景只换 adapter，不换这三个名字）──────
+tools:
+  observe:
+    desc_cn: 采集当前状态，返回结构化 observation 与 hash
+    args: {target: str, detail: bool}
+  act:
+    desc_cn: 产出变更，默认产 diff，不产 apply
+    args: {target: str, op: str, payload: str, dry_run: bool}
+  verify:
+    desc_cn: 判定变更是否满足断言，返回 PASS(<score>) 或 FAIL(<code>)
+    args: {assertion: str, threshold: float}
+
+budget_defaults:
+  tokens_out: 400
+  steps: 6
+  wall_sec: 90
+  ttl_sec: 900
+
+# ── IR：编译器输出（放 user 段，禁止进 system 段）────────────────
+ir:
+  intents: [mutate, query, verify, handoff, abort]
+  risk_levels: [L0, L1, L2]
+  on_fail: [retry_once_then_ask, abort, degrade_to_readonly]
+  mandate_fields: [id, issuer, scope, budget, risk, ttl_sec, revocable_by]
+  issuer: ME
+  risk_rules:
+    L0: 只读 / 只写 WORKDIR 内可回滚文件
+    L1: 写多个文件但可回滚，verify 可判定
+    L2: 对外发送任何消息 / 删文件 / 动钱 / 碰密钥 / 改系统级配置
+  l2_list_settable_by: manual_only
+
+# ── L0 程序层快筛（0 token）──────────────────────────────────
+l0:
+  allowlist:
+    - "src/*.py"
+    - "src/**/*.py"
+    - "src/*.json"
+    - "src/**/*.json"
+    - "ui.json"
+    - "src/**/*.kt"
+    - "tests/*.py"
+    - "tests/**/*.py"
+    - "protocol/**/*.yaml"
+    - "docs/*.md"
+    - ".agent/*"
+    - ".agent/**"
+  denylist:
+    - "docs/drafts/**"
+    - ".env"
+    - "**/*.pem"
+    - "**/.git/**"
+  dedup_window_sec: 900
+  cooldown_sec: 120
+
+# ── 怪癖表：Skill 主体只读此表，不读模型名 ────────────────────
+quirks:
+  deepseek_v4_1_flash:
+    verified: []                    # 协议主档：本机未接入，全部字段均为协议搬运
+    envelope: strict_json
+    prefix_frozen: true
+    night_shift_discount: true
+    output_budget_hard: 400
+    verify_every_n_steps: 3
+    retry_on_format_error: 1
+    tier: executor
+  gemini_4_hydrogen:
+    verified: []                    # 协议搬运，本机未验证
+    envelope: xml_wrapped
+    long_context_ok: 1000000
+    output_budget_hard: 600
+    hallucination_risk: high
+    verify_every_n_steps: 1
+    tier: executor
+  hy4_flash:
+    verified: []                    # 协议搬运，本机未验证
+    envelope: strict_json
+    cn_tool_desc_better: true
+    step_multiplier: 1.4
+    budget_per_step: 0.6
+    output_budget_hard: 400
+    tier: executor
+  gpt_6_2_sol:
+    verified: []                    # 协议搬运，本机未验证
+    envelope: responses_api_parse
+    prefix_frozen: false
+    parallel_tools: true
+    scaffold_ratio: 0.6
+    output_budget_hard: 400
+    tier: executor
+  deepseek-flash:                   # 真流量接入：本机实测
+    verified: [budget_curve, reasoning_floor, envelope_format, latency]
+    envelope: strict_json
+    prefix_frozen: true
+    night_shift_discount: true
+    reasoning_model: true           # 实测：400 预算 → 400 全为 reasoning，正文 0 字
+    reasoning_tokens_typical: [200, 900]
+    content_budget_hard: 400        # 正文上限，靠 NOTE/定长 META 压，不靠砍 max_tokens
+    output_budget_hard: 1600        # 必须 = reasoning + content，否则 finish=length 且 content 空
+    output_budget_min: 5000         # 实测饱和点：1600/3000 仍有 0.67/0.33 截断，5000 起截断 0
+    budget_curve: {1600: {trunc: 0.67, pass: 0.33}, 3000: {trunc: 0.33, pass: 0.33},
+                   5000: {trunc: 0.00, pass: 0.67}, 8000: {trunc: 0.00, pass: 0.67}}
+    verify_every_n_steps: 3
+    retry_on_format_error: 1
+    tier: executor
+  deepseek-v4-pro:                  # 本机实测（5000 档全档 + 1600/3000 部分）
+    verified: [budget_curve_5000, reasoning_floor, latency]
+    envelope: strict_json
+    prefix_frozen: true
+    reasoning_model: true
+    reasoning_tokens_typical: [90, 800]
+    content_budget_hard: 400
+    output_budget_hard: 3000
+    output_budget_min: 8000         # 实测 5000 档截断率仍 1.00（reasoning 打满）；8000 未验证
+    budget_curve: {5000: {trunc: 1.00, code: 0.67, pass: 0.33}}
+    tier: executor
+  mimo_v2_6_pro:
+    verified: []                    # 协议搬运，本机未验证
+    envelope: strict_json
+    role: compiler_and_stress_test
+    output_budget_hard: 200
+    tier: compiler
+  ernie_5_5_flash:
+    verified: []                    # 协议搬运，本机未验证
+    envelope: strict_json
+    role: compiler_and_stress_test
+    output_budget_hard: 200
+    tier: compiler
+
+pricing:
+  # 元 / 百万 token
+  v4_1_flash: {hit: 0.02, miss: 0.2, out: 2.0}
+  baseline_blended: 0.058
+
+# ── Watchdog（纯代码，零 LLM）───────────────────────────────
+watchdog:
+  empty_delta_streak: 3
+  same_verify_fail: 2
+  token_ratio_max: 0.8
+  intent_drift_trips: 1
+  observe_repeat: 2        # 同一路径观察 2 次仍无 mut → 强制 mut 或 abort（真实轨迹里会卡死在这里）
+
+# ── 自审 C1–C7 ────────────────────────────────────────────
+audit:
+  actions: [PROCEED, NARROW, REVERT, ASK_ME]
+  default_action: NARROW
+  roi_anxiety: 0.5
+  roi_reckless: 2.0
+  anxiety_freeze_steps: 3
+  window_steps: 10

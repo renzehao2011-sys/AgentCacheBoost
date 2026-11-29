@@ -1,0 +1,24 @@
+{
+  "parallel": {
+    "name": "两进程并发 append",
+    "returns": [
+      0,
+      0
+    ],
+    "claims": 40,
+    "expect": 40,
+    "lost": 0,
+    "dup_groups": 0,
+    "step": 40,
+    "stderr": []
+  },
+  "kill9": {
+    "name": "写一半 kill -9",
+    "integrity": "ok",
+    "claims_before": 194,
+    "claims_after": 195,
+    "step_advanced": true,
+    "usable_after": true
+  },
+  "ok": true
+}

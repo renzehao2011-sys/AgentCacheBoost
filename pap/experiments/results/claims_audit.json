@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {
+      "case": "同文件改动",
+      "should": 1,
+      "did": 1,
+      "actually_broken": true
+    },
+    {
+      "case": "传递依赖（未列 b.py）",
+      "should": 1,
+      "did": 1,
+      "actually_broken": true
+    },
+    {
+      "case": "传递依赖（已列 b.py）",
+      "should": 1,
+      "did": 1,
+      "actually_broken": true
+    },
+    {
+      "case": "环境漂移（文件未变）",
+      "should": 1,
+      "did": 0,
+      "actually_broken": false
+    }
+  ],
+  "miss": 1,
+  "real_risk": 0
+}

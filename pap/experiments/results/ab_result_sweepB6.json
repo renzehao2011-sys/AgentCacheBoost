@@ -1,0 +1,69 @@
+{
+  "model": "deepseek-flash",
+  "mode": "B",
+  "sweep": [
+    {
+      "budget": 3000,
+      "tasks": 6,
+      "pass": 2,
+      "code": 5,
+      "trunc": 2,
+      "reasoning": [
+        2656,
+        150,
+        1039,
+        1249,
+        2589,
+        1552,
+        767,
+        2401,
+        1860,
+        641,
+        1447
+      ],
+      "in": 7801,
+      "out": 19317,
+      "cost": 0.03929564000000001,
+      "whys": [
+        "T1_pct:4 failed in 0.04s",
+        "T2_threshold:1 failed, 2 passed in 0.04s",
+        "T3_cap:无可应用代码",
+        "T4_limit3:2 failed in 0.04s",
+        "T5_sort:2 passed in 0.01s",
+        "T6_tuple:2 passed in 0.01s"
+      ],
+      "reasoning_med": 1447
+    },
+    {
+      "budget": 5000,
+      "tasks": 6,
+      "pass": 4,
+      "code": 6,
+      "trunc": 0,
+      "reasoning": [
+        1766,
+        0,
+        138,
+        1060,
+        0,
+        1576,
+        67,
+        2784,
+        1384,
+        2956
+      ],
+      "in": 7104,
+      "out": 15791,
+      "cost": 0.03217336,
+      "whys": [
+        "T1_pct:4 passed in 0.01s",
+        "T2_threshold:1 failed, 2 passed in 0.04s",
+        "T3_cap:3 passed in 0.01s",
+        "T4_limit3:2 failed in 0.03s",
+        "T5_sort:2 passed in 0.01s",
+        "T6_tuple:2 passed in 0.01s"
+      ],
+      "reasoning_med": 1384
+    }
+  ]
+}

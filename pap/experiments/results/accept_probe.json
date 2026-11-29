@@ -1,0 +1,455 @@
+{
+  "model": "deepseek-flash",
+  "rows": [
+    {
+      "domain": "coupon",
+      "task": "T1_pct",
+      "run": 1,
+      "code": true,
+      "pass": true,
+      "drift": [],
+      "class": "其它",
+      "why": "4 passed in 0.01s"
+    },
+    {
+      "domain": "coupon",
+      "task": "T1_pct",
+      "run": 2,
+      "code": false,
+      "pass": false,
+      "drift": [],
+      "class": "不出码",
+      "why": "empty"
+    },
+    {
+      "domain": "coupon",
+      "task": "T1_pct",
+      "run": 3,
+      "code": false,
+      "pass": false,
+      "drift": [],
+      "class": "不出码",
+      "why": "empty"
+    },
+    {
+      "domain": "coupon",
+      "task": "T1_pct",
+      "run": 4,
+      "code": false,
+      "pass": false,
+      "drift": [],
+      "class": "不出码",
+      "why": "empty"
+    },
+    {
+      "domain": "coupon",
+      "task": "T1_pct",
+      "run": 5,
+      "code": true,
+      "pass": true,
+      "drift": [],
+      "class": "其它",
+      "why": "4 passed in 0.01s"
+    },
+    {
+      "domain": "coupon",
+      "task": "T2_threshold",
+      "run": 1,
+      "code": true,
+      "pass": false,
+      "drift": [],
+      "class": "其它",
+      "why": "3 failed in 0.04s"
+    },
+    {
+      "domain": "coupon",
+      "task": "T2_threshold",
+      "run": 2,
+      "code": true,
+      "pass": true,
+      "drift": [],
+      "class": "其它",
+      "why": "3 passed in 0.02s"
+    },
+    {
+      "domain": "coupon",
+      "task": "T2_threshold",
+      "run": 3,
+      "code": false,
+      "pass": false,
+      "drift": [],
+      "class": "不出码",
+      "why": "empty"
+    },
+    {
+      "domain": "coupon",
+      "task": "T2_threshold",
+      "run": 4,
+      "code": true,
+      "pass": true,
+      "drift": [],
+      "class": "其它",
+      "why": "3 passed in 0.02s"
+    },
+    {
+      "domain": "coupon",
+      "task": "T2_threshold",
+      "run": 5,
+      "code": false,
+      "pass": false,
+      "drift": [],
+      "class": "不出码",
+      "why": "empty"
+    },
+    {
+      "domain": "coupon",
+      "task": "T3_cap",
+      "run": 1,
+      "code": false,
+      "pass": false,
+      "drift": [],
+      "class": "不出码",
+      "why": "empty"
+    },
+    {
+      "domain": "coupon",
+      "task": "T3_cap",
+      "run": 2,
+      "code": false,
+      "pass": false,
+      "drift": [],
+      "class": "不出码",
+      "why": "empty"
+    },
+    {
+      "domain": "coupon",
+      "task": "T3_cap",
+      "run": 3,
+      "code": false,
+      "pass": false,
+      "drift": [],
+      "class": "不出码",
+      "why": "empty"
+    },
+    {
+      "domain": "coupon",
+      "task": "T3_cap",
+      "run": 4,
+      "code": false,
+      "pass": false,
+      "drift": [],
+      "class": "不出码",
+      "why": "empty"
+    },
+    {
+      "domain": "coupon",
+      "task": "T3_cap",
+      "run": 5,
+      "code": false,
+      "pass": false,
+      "drift": [],
+      "class": "不出码",
+      "why": "empty"
+    },
+    {
+      "domain": "coupon",
+      "task": "T4_limit3",
+      "run": 1,
+      "code": false,
+      "pass": false,
+      "drift": [],
+      "class": "不出码",
+      "why": "empty"
+    },
+    {
+      "domain": "coupon",
+      "task": "T4_limit3",
+      "run": 2,
+      "code": true,
+      "pass": true,
+      "drift": [],
+      "class": "其它",
+      "why": "2 passed in 0.01s"
+    },
+    {
+      "domain": "coupon",
+      "task": "T4_limit3",
+      "run": 3,
+      "code": true,
+      "pass": true,
+      "drift": [],
+      "class": "其它",
+      "why": "2 passed in 0.02s"
+    },
+    {
+      "domain": "coupon",
+      "task": "T4_limit3",
+      "run": 4,
+      "code": false,
+      "pass": false,
+      "drift": [],
+      "class": "不出码",
+      "why": "empty"
+    },
+    {
+      "domain": "coupon",
+      "task": "T4_limit3",
+      "run": 5,
+      "code": true,
+      "pass": true,
+      "drift": [],
+      "class": "其它",
+      "why": "2 passed in 0.01s"
+    },
+    {
+      "domain": "coupon",
+      "task": "T5_sort",
+      "run": 1,
+      "code": false,
+      "pass": false,
+      "drift": [],
+      "class": "不出码",
+      "why": "empty"
+    },
+    {
+      "domain": "coupon",
+      "task": "T5_sort",
+      "run": 2,
+      "code": false,
+      "pass": false,
+      "drift": [],
+      "class": "不出码",
+      "why": "empty"
+    },
+    {
+      "domain": "coupon",
+      "task": "T5_sort",
+      "run": 3,
+      "code": false,
+      "pass": false,
+      "drift": [],
+      "class": "不出码",
+      "why": "empty"
+    },
+    {
+      "domain": "coupon",
+      "task": "T5_sort",
+      "run": 4,
+      "code": false,
+      "pass": false,
+      "drift": [],
+      "class": "不出码",
+      "why": "empty"
+    },
+    {
+      "domain": "coupon",
+      "task": "T5_sort",
+      "run": 5,
+      "code": true,
+      "pass": false,
+      "drift": [],
+      "class": "其它",
+      "why": "1 error in 0.18s"
+    },
+    {
+      "domain": "coupon",
+      "task": "T6_tuple",
+      "run": 1,
+      "code": false,
+      "pass": false,
+      "drift": [],
+      "class": "不出码",
+      "why": "empty"
+    },
+    {
+      "domain": "coupon",
+      "task": "T6_tuple",
+      "run": 2,
+      "code": true,
+      "pass": true,
+      "drift": [],
+      "class": "其它",
+      "why": "2 passed in 0.01s"
+    },
+    {
+      "domain": "coupon",
+      "task": "T6_tuple",
+      "run": 3,
+      "code": false,
+      "pass": false,
+      "drift": [],
+      "class": "不出码",
+      "why": "empty"
+    },
+    {
+      "domain": "coupon",
+      "task": "T6_tuple",
+      "run": 4,
+      "code": true,
+      "pass": true,
+      "drift": [],
+      "class": "其它",
+      "why": "2 passed in 0.01s"
+    },
+    {
+      "domain": "coupon",
+      "task": "T6_tuple",
+      "run": 5,
+      "code": false,
+      "pass": false,
+      "drift": [],
+      "class": "不出码",
+      "why": "empty"
+    },
+    {
+      "domain": "numeric",
+      "task": "mod_1.py",
+      "run": 1,
+      "code": true,
+      "pass": true,
+      "drift": [],
+      "class": "其它",
+      "why": "2 passed in 0.02s"
+    },
+    {
+      "domain": "numeric",
+      "task": "mod_1.py",
+      "run": 2,
+      "code": true,
+      "pass": true,
+      "drift": [],
+      "class": "其它",
+      "why": "2 passed in 0.01s"
+    },
+    {
+      "domain": "numeric",
+      "task": "mod_1.py",
+      "run": 3,
+      "code": true,
+      "pass": true,
+      "drift": [],
+      "class": "其它",
+      "why": "2 passed in 0.02s"
+    },
+    {
+      "domain": "numeric",
+      "task": "mod_1.py",
+      "run": 4,
+      "code": true,
+      "pass": true,
+      "drift": [],
+      "class": "其它",
+      "why": "2 passed in 0.01s"
+    },
+    {
+      "domain": "numeric",
+      "task": "mod_1.py",
+      "run": 5,
+      "code": true,
+      "pass": true,
+      "drift": [],
+      "class": "其它",
+      "why": "2 passed in 0.02s"
+    },
+    {
+      "domain": "numeric",
+      "task": "mod_2.py",
+      "run": 1,
+      "code": true,
+      "pass": true,
+      "drift": [],
+      "class": "其它",
+      "why": "2 passed in 0.01s"
+    },
+    {
+      "domain": "numeric",
+      "task": "mod_2.py",
+      "run": 2,
+      "code": true,
+      "pass": true,
+      "drift": [],
+      "class": "其它",
+      "why": "2 passed in 0.01s"
+    },
+    {
+      "domain": "numeric",
+      "task": "mod_2.py",
+      "run": 3,
+      "code": true,
+      "pass": true,
+      "drift": [],
+      "class": "其它",
+      "why": "2 passed in 0.02s"
+    },
+    {
+      "domain": "numeric",
+      "task": "mod_2.py",
+      "run": 4,
+      "code": true,
+      "pass": true,
+      "drift": [],
+      "class": "其它",
+      "why": "2 passed in 0.01s"
+    },
+    {
+      "domain": "numeric",
+      "task": "mod_2.py",
+      "run": 5,
+      "code": true,
+      "pass": true,
+      "drift": [],
+      "class": "其它",
+      "why": "2 passed in 0.01s"
+    },
+    {
+      "domain": "numeric",
+      "task": "mod_3.py",
+      "run": 1,
+      "code": true,
+      "pass": true,
+      "drift": [],
+      "class": "其它",
+      "why": "2 passed in 0.01s"
+    },
+    {
+      "domain": "numeric",
+      "task": "mod_3.py",
+      "run": 2,
+      "code": true,
+      "pass": true,
+      "drift": [],
+      "class": "其它",
+      "why": "2 passed in 0.01s"
+    },
+    {
+      "domain": "numeric",
+      "task": "mod_3.py",
+      "run": 3,
+      "code": true,
+      "pass": true,
+      "drift": [],
+      "class": "其它",
+      "why": "2 passed in 0.01s"
+    },
+    {
+      "domain": "numeric",
+      "task": "mod_3.py",
+      "run": 4,
+      "code": true,
+      "pass": true,
+      "drift": [],
+      "class": "其它",
+      "why": "2 passed in 0.01s"
+    },
+    {
+      "domain": "numeric",
+      "task": "mod_3.py",
+      "run": 5,
+      "code": true,
+      "pass": true,
+      "drift": [],
+      "class": "其它",
+      "why": "2 passed in 0.01s"
+    }
+  ]
+}

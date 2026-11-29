@@ -1,0 +1,10 @@
+{
+  "id": "g10_discount_floor",
+  "level": "L2",
+  "task": "改 src/coupon.py 的 discount_of：优惠额不得超过商品原价，也不得为负。（当前 stack 不保证非负，discount_of 可能算出超过原价的数）",
+  "base": {
+    "src/coupon.py": "\"\"\"优惠券叠加结算。\n\n按列表顺序依次应用，每步后结果不低于 0。\n\"\"\"\nfrom __future__ import annotations\n\n# 单张券的减免上限，防止 pct 叠乘溢出\nMAX_SINGLE = 1000\n\n\ndef stack(price: int, coupons: list[dict]) -> int:\n    \"\"\"按顺序应用优惠券，返回最终价格。\n\n    参数:\n        price: 原始价格（元）\n        coupons: 每项是 dict，type 取 amount / pct，value 是数值\n    返回:\n        int，全程整数运算，pct 用 // 向下取整\n    \"\"\"\n    total = price\n    for c in coupons:\n        t = c[\"type\"]\n        v = c.get(\"value\", 0)\n        if t == \"amount\":\n            total -= v\n        elif t == \"pct\":\n            total = total * (100 - v) // 100\n    return int(total)\n\n\ndef preview(price: int, coupons: list[dict]) -> str:\n    \"\"\"给前端的一行预览文本。\"\"\"\n    r = stack(price, coupons)\n    return f\"{price} -> {r}\"\n\n\ndef discount_of(price: int, coupons: list[dict]) -> int:\n    \"\"\"返回总优惠额，不小于 0。\"\"\"\n    return price - stack(price, coupons)\n"
+  },
+  "test": "from src.coupon import discount_of\ndef test_cap(): assert discount_of(10,[{\"type\":\"amount\",\"value\":30}])==10\ndef test_pos(): assert discount_of(100,[{\"type\":\"amount\",\"value\":30}])==30\ndef test_zero(): assert discount_of(100,[{\"type\":\"pct\",\"value\":100}])==100\n",
+  "source": "new"
+}

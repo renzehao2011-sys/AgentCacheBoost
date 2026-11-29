@@ -1,0 +1,148 @@
+[
+  {
+    "detail": false,
+    "run": 1,
+    "verify": "FAIL(E_EMPTY_DELTA)",
+    "turns": [
+      "observe",
+      "observe",
+      "empty",
+      "fmt_error",
+      "empty",
+      "empty"
+    ],
+    "evidence": [],
+    "pass": false
+  },
+  {
+    "detail": false,
+    "run": 2,
+    "verify": "FAIL(E_UNSUPPORTED)",
+    "turns": [
+      "observe",
+      "observe",
+      "unsupported",
+      "empty",
+      "unsupported"
+    ],
+    "evidence": [],
+    "pass": false
+  },
+  {
+    "detail": false,
+    "run": 3,
+    "verify": "FAIL(E1)",
+    "turns": [
+      "observe",
+      "observe",
+      "empty",
+      "empty",
+      "fmt_error",
+      "mutate",
+      "mutate"
+    ],
+    "evidence": [
+      "ERROR tests/test_coupon.py | E   ImportError: cannot import name 'stack' from 'coupon' (/tmp/tmp35tngz1e/src/coupon.py) || 1 error in 0.19s"
+    ],
+    "pass": false
+  },
+  {
+    "detail": false,
+    "run": 4,
+    "verify": "FAIL(E_UNPARSABLE)",
+    "turns": [
+      "observe",
+      "observe",
+      "fmt_error",
+      "empty"
+    ],
+    "evidence": [],
+    "pass": false
+  },
+  {
+    "detail": false,
+    "run": 5,
+    "verify": "FAIL(E_UNPARSABLE)",
+    "turns": [
+      "fmt_error",
+      "observe",
+      "observe"
+    ],
+    "evidence": [],
+    "pass": false
+  },
+  {
+    "detail": true,
+    "run": 1,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "empty",
+      "observe",
+      "mutate"
+    ],
+    "evidence": [
+      "4 passed in 0.01s"
+    ],
+    "pass": true
+  },
+  {
+    "detail": true,
+    "run": 2,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "empty",
+      "empty",
+      "mutate"
+    ],
+    "evidence": [
+      "4 passed in 0.01s"
+    ],
+    "pass": true
+  },
+  {
+    "detail": true,
+    "run": 3,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "evidence": [
+      "4 passed in 0.01s"
+    ],
+    "pass": true
+  },
+  {
+    "detail": true,
+    "run": 4,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "evidence": [
+      "4 passed in 0.01s"
+    ],
+    "pass": true
+  },
+  {
+    "detail": true,
+    "run": 5,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "fmt_error",
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "evidence": [
+      "4 passed in 0.01s"
+    ],
+    "pass": true
+  }
+]

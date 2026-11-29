@@ -1,0 +1,57 @@
+[
+  {
+    "run": 1,
+    "turns": [
+      "observe",
+      "observe",
+      "observe",
+      "empty",
+      "empty",
+      "mutate"
+    ],
+    "obs": [
+      "src/build_system.py",
+      "src/build_system.py#L131-L135",
+      "src/build_system.py#L56-L65",
+      "test_exclude.py"
+    ],
+    "verify": "FAIL(E1)",
+    "aborted": "E_MAX_TURNS",
+    "pass": false
+  },
+  {
+    "run": 2,
+    "turns": [
+      "observe",
+      "empty",
+      "fmt_error",
+      "mutate",
+      "mutate"
+    ],
+    "obs": [
+      "src/build_system.py"
+    ],
+    "verify": "FAIL(E_UNPARSABLE)",
+    "aborted": "E_UNPARSABLE",
+    "pass": false
+  },
+  {
+    "run": 3,
+    "turns": [
+      "observe",
+      "empty",
+      "empty",
+      "observe",
+      "observe",
+      "observe"
+    ],
+    "obs": [
+      "src/build_system.py",
+      "src/build_system.py#56-65",
+      "src/build_system.py:56-65"
+    ],
+    "verify": "FAIL(E_NO_RUN)",
+    "aborted": "E_MAX_TURNS",
+    "pass": false
+  }
+]

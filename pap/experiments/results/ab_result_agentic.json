@@ -1,0 +1,100 @@
+{
+  "model": "deepseek-flash",
+  "mode": "agentic2",
+  "rows": [
+    {
+      "task": "T1_pct",
+      "A": {
+        "in": 2190,
+        "out": 3200,
+        "reasoning": 3200,
+        "hit": 1792,
+        "miss": 398,
+        "chars": 0,
+        "prose": 0,
+        "calls": 2,
+        "applied": false,
+        "pass": false,
+        "why": "无可应用代码"
+      },
+      "B": {
+        "in": 1310,
+        "out": 1958,
+        "reasoning": 1472,
+        "hit": 896,
+        "miss": 414,
+        "chars": 1377,
+        "prose": 0,
+        "calls": 2,
+        "applied": true,
+        "pass": false,
+        "why": "4 failed in 0.06s",
+        "envelope_ok": true,
+        "note_chars": 120
+      }
+    },
+    {
+      "task": "T2_threshold",
+      "A": {
+        "in": 2132,
+        "out": 3200,
+        "reasoning": 3200,
+        "hit": 1792,
+        "miss": 340,
+        "chars": 0,
+        "prose": 0,
+        "calls": 2,
+        "applied": false,
+        "pass": false,
+        "why": "无可应用代码"
+      },
+      "B": {
+        "in": 1306,
+        "out": 3109,
+        "reasoning": 2753,
+        "hit": 896,
+        "miss": 410,
+        "chars": 1104,
+        "prose": 0,
+        "calls": 2,
+        "applied": true,
+        "pass": false,
+        "why": "3 failed in 0.07s",
+        "envelope_ok": true,
+        "note_chars": 120
+      }
+    },
+    {
+      "task": "T3_cap",
+      "A": {
+        "in": 2118,
+        "out": 3200,
+        "reasoning": 3200,
+        "hit": 1792,
+        "miss": 326,
+        "chars": 0,
+        "prose": 0,
+        "calls": 2,
+        "applied": false,
+        "pass": false,
+        "why": "无可应用代码"
+      },
+      "B": {
+        "in": 1310,
+        "out": 2456,
+        "reasoning": 2285,
+        "hit": 896,
+        "miss": 414,
+        "chars": 397,
+        "prose": 0,
+        "calls": 2,
+        "applied": false,
+        "pass": false,
+        "why": "无可应用代码",
+        "envelope_ok": true,
+        "note_chars": 43
+      }
+    }
+  ],
+  "t": 1795332177
+}

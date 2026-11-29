@@ -1,0 +1,25 @@
+{
+  "verdict": "untestable",
+  "rows": [
+    {
+      "cond": "B",
+      "budget": 16000,
+      "finish": "stop",
+      "reasoning": 8808,
+      "out": 9097,
+      "code": true,
+      "pass": true,
+      "sec": 96.4
+    },
+    {
+      "cond": "ACCEPT",
+      "budget": 16000,
+      "finish": "length",
+      "reasoning": 16000,
+      "out": 16000,
+      "code": false,
+      "pass": false,
+      "sec": 178.5
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "rows": [
+    {
+      "mode": "全文",
+      "run": 1,
+      "out": 284,
+      "ok": true,
+      "ctx": 6462,
+      "stage": 1
+    },
+    {
+      "mode": "全文",
+      "run": 2,
+      "out": 145,
+      "ok": true,
+      "ctx": 6323,
+      "stage": 1
+    },
+    {
+      "mode": "全文",
+      "run": 3,
+      "out": 296,
+      "ok": true,
+      "ctx": 6474,
+      "stage": 1
+    },
+    {
+      "mode": "两段式",
+      "run": 1,
+      "out": 244,
+      "ok": true,
+      "ctx": 1947,
+      "stage": 2,
+      "need": "render_tools"
+    },
+    {
+      "mode": "两段式",
+      "run": 2,
+      "out": 190,
+      "ok": true,
+      "ctx": 1806,
+      "stage": 2,
+      "need": "render_tools"
+    },
+    {
+      "mode": "两段式",
+      "run": 3,
+      "out": 230,
+      "ok": true,
+      "ctx": 1857,
+      "stage": 2,
+      "need": "render_tools"
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "model": "deepseek-flash",
+  "budget": 5000,
+  "repeats": 2,
+  "rows": [
+    {
+      "cell": "S0U0 裸+裸",
+      "task": "mod_1.py",
+      "run": 0,
+      "code": true,
+      "pass": true,
+      "why": "2 passed in 0.01s",
+      "out": 162,
+      "chars": 191
+    },
+    {
+      "cell": "S0U0 裸+裸",
+      "task": "mod_1.py",
+      "run": 1,
+      "code": true,
+      "pass": true,
+      "why": "2 passed in 0.01s",
+      "out": 288,
+      "chars": 114
+    },
+    {
+      "cell": "S0U0 裸+裸",
+      "task": "mod_2.py",
+      "run": 0,
+      "code": true,
+      "pass": true,
+      "why": "2 passed in 0.01s",
+      "out": 229,
+      "chars": 143
+    },
+    {
+      "cell": "S0U0 裸+裸",
+      "task": "mod_2.py",
+      "run": 1,
+      "code": true,
+      "pass": true,
+      "why": "2 passed in 0.01s",
+      "out": 319,
+      "chars": 51
+    },
+    {
+      "cell": "S0U0 裸+裸",
+      "task": "mod_3.py",
+      "run": 0,
+      "code": true,
+      "pass": true,
+      "why": "2 passed in 0.01s",
+      "out": 221,
+      "chars": 84
+    },
+    {
+      "cell": "S0U0 裸+裸",
+      "task": "mod_3.py",
+      "run": 1,
+      "code": true,
+      "pass": true,
+      "why": "2 passed in 0.01s",
+      "out": 299,
+      "chars": 84
+    },
+    {
+      "cell": "S0U1 裸 system+结构化 user",
+      "task": "mod_1.py",
+      "run": 0,
+      "code": true,
+      "pass": true,
+      "why": "2 passed in 0.01s",
+      "out": 410,
+      "chars": 167
+    },
+    {
+      "cell": "S0U1 裸 system+结构化 user",
+      "task": "mod_1.py",
+      "run": 1,
+      "code": true,
+      "pass": true,
+      "why": "2 passed in 0.01s",
+      "out": 592,
+      "chars": 66
+    },
+    {
+      "cell": "S0U1 裸 system+结构化 user",
+      "task": "mod_2.py",
+      "run": 0,
+      "code": true,
+      "pass": true,
+      "why": "2 passed in 0.01s",
+      "out": 264,
+      "chars": 51
+    },
+    {
+      "cell": "S0U1 裸 system+结构化 user",
+      "task": "mod_2.py",
+      "run": 1,
+      "code": true,
+      "pass": true,
+      "why": "2 passed in 0.02s",
+      "out": 309,
+      "chars": 37
+    },
+    {
+      "cell": "S0U1 裸 system+结构化 user",
+      "task": "mod_3.py",
+      "run": 0,
+      "code": true,
+      "pass": true,
+      "why": "2 passed in 0.01s",
+      "out": 279,
+      "chars": 84
+    },
+    {
+      "cell": "S0U1 裸 system+结构化 user",
+      "task": "mod_3.py",
+      "run": 1,
+      "code": true,
+      "pass": true,
+      "why": "2 passed in 0.02s",
+      "out": 255,
+      "chars": 84
+    },
+    {
+      "cell": "S1U0 协议 system+裸 user",
+      "task": "mod_1.py",
+      "run": 0,
+      "code": false,
+      "pass": false,
+      "why": "无可应用代码",
+      "out": 530,
+      "chars": 290
+    },
+    {
+      "cell": "S1U0 协议 system+裸 user",
+      "task": "mod_1.py",
+      "run": 1,
+      "code": false,
+      "pass": false,
+      "why": "无可应用代码",
+      "out": 599,
+      "chars": 354
+    },
+    {
+      "cell": "S1U0 协议 system+裸 user",
+      "task": "mod_2.py",
+      "run": 0,
+      "code": false,
+      "pass": false,
+      "why": "无可应用代码",
+      "out": 1365,
+      "chars": 444
+    },
+    {
+      "cell": "S1U0 协议 system+裸 user",
+      "task": "mod_2.py",
+      "run": 1,
+      "code": false,
+      "pass": false,
+      "why": "无可应用代码",
+      "out": 1143,
+      "chars": 324
+    },
+    {
+      "cell": "S1U0 协议 system+裸 user",
+      "task": "mod_3.py",
+      "run": 0,
+      "code": false,
+      "pass": false,
+      "why": "无可应用代码",
+      "out": 481,
+      "chars": 243
+    },
+    {
+      "cell": "S1U0 协议 system+裸 user",
+      "task": "mod_3.py",
+      "run": 1,
+      "code": false,
+      "pass": false,
+      "why": "无可应用代码",
+      "out": 595,
+      "chars": 252
+    },
+    {
+      "cell": "S1U1 协议 system+结构化 user",
+      "task": "mod_1.py",
+      "run": 0,
+      "code": false,
+      "pass": false,
+      "why": "无可应用代码",
+      "out": 2000,
+      "chars": 308
+    },
+    {
+      "cell": "S1U1 协议 system+结构化 user",
+      "task": "mod_1.py",
+      "run": 1,
+      "code": false,
+      "pass": false,
+      "why": "无可应用代码",
+      "out": 1226,
+      "chars": 403
+    },
+    {
+      "cell": "S1U1 协议 system+结构化 user",
+      "task": "mod_2.py",
+      "run": 0,
+      "code": false,
+      "pass": false,
+      "why": "无可应用代码",
+      "out": 750,
+      "chars": 329
+    },
+    {
+      "cell": "S1U1 协议 system+结构化 user",
+      "task": "mod_2.py",
+      "run": 1,
+      "code": false,
+      "pass": false,
+      "why": "无可应用代码",
+      "out": 1411,
+      "chars": 243
+    },
+    {
+      "cell": "S1U1 协议 system+结构化 user",
+      "task": "mod_3.py",
+      "run": 0,
+      "code": false,
+      "pass": false,
+      "why": "无可应用代码",
+      "out": 900,
+      "chars": 413
+    },
+    {
+      "cell": "S1U1 协议 system+结构化 user",
+      "task": "mod_3.py",
+      "run": 1,
+      "code": true,
+      "pass": true,
+      "why": "2 passed in 0.01s",
+      "out": 1323,
+      "chars": 407
+    }
+  ]
+}

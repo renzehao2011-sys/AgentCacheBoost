@@ -1,0 +1,39 @@
+{
+  "model": "deepseek-v4-pro",
+  "mode": "B",
+  "sweep": [
+    {
+      "budget": 5000,
+      "tasks": 6,
+      "pass": 2,
+      "code": 4,
+      "trunc": 6,
+      "reasoning": [
+        4008,
+        4637,
+        5000,
+        2355,
+        5000,
+        5000,
+        5000,
+        3708,
+        2515,
+        3257,
+        5000,
+        5000
+      ],
+      "in": 9206,
+      "out": 51996,
+      "cost": 0.1044508,
+      "whys": [
+        "T1_pct:4 passed in 0.01s",
+        "T2_threshold:1 failed, 2 passed in 0.13s",
+        "T3_cap:无可应用代码",
+        "T4_limit3:2 failed in 0.04s",
+        "T5_sort:2 passed in 0.01s",
+        "T6_tuple:无可应用代码"
+      ],
+      "reasoning_med": 5000
+    }
+  ]
+}

@@ -1,0 +1,623 @@
+{
+  "model": "deepseek-flash",
+  "stat": {
+    "A": {
+      "out": 2987.0,
+      "chars": 495.0,
+      "note": 0.0,
+      "code": 21,
+      "pass": 11,
+      "n": 30
+    },
+    "B": {
+      "out": 3988.0,
+      "chars": 754.5,
+      "note": 120.0,
+      "code": 19,
+      "pass": 10,
+      "n": 30
+    }
+  },
+  "rows": [
+    {
+      "cond": "A",
+      "task": "T1_pct",
+      "run": 1,
+      "tokens_out": 847,
+      "chars": 537,
+      "note_chars": 0,
+      "code": true,
+      "pass": true
+    },
+    {
+      "cond": "A",
+      "task": "T1_pct",
+      "run": 2,
+      "tokens_out": 1075,
+      "chars": 537,
+      "note_chars": 0,
+      "code": true,
+      "pass": true
+    },
+    {
+      "cond": "A",
+      "task": "T1_pct",
+      "run": 3,
+      "tokens_out": 494,
+      "chars": 395,
+      "note_chars": 0,
+      "code": true,
+      "pass": true
+    },
+    {
+      "cond": "A",
+      "task": "T1_pct",
+      "run": 4,
+      "tokens_out": 1392,
+      "chars": 701,
+      "note_chars": 0,
+      "code": true,
+      "pass": true
+    },
+    {
+      "cond": "A",
+      "task": "T1_pct",
+      "run": 5,
+      "tokens_out": 2452,
+      "chars": 519,
+      "note_chars": 0,
+      "code": true,
+      "pass": true
+    },
+    {
+      "cond": "A",
+      "task": "T2_threshold",
+      "run": 1,
+      "tokens_out": 1498,
+      "chars": 1033,
+      "note_chars": 0,
+      "code": true,
+      "pass": false
+    },
+    {
+      "cond": "A",
+      "task": "T2_threshold",
+      "run": 2,
+      "tokens_out": 695,
+      "chars": 832,
+      "note_chars": 0,
+      "code": true,
+      "pass": false
+    },
+    {
+      "cond": "A",
+      "task": "T2_threshold",
+      "run": 3,
+      "tokens_out": 976,
+      "chars": 653,
+      "note_chars": 0,
+      "code": true,
+      "pass": false
+    },
+    {
+      "cond": "A",
+      "task": "T2_threshold",
+      "run": 4,
+      "tokens_out": 898,
+      "chars": 466,
+      "note_chars": 0,
+      "code": true,
+      "pass": false
+    },
+    {
+      "cond": "A",
+      "task": "T2_threshold",
+      "run": 5,
+      "tokens_out": 4321,
+      "chars": 633,
+      "note_chars": 0,
+      "code": true,
+      "pass": false
+    },
+    {
+      "cond": "A",
+      "task": "T3_cap",
+      "run": 1,
+      "tokens_out": 5000,
+      "chars": 0,
+      "note_chars": 0,
+      "code": false,
+      "pass": false
+    },
+    {
+      "cond": "A",
+      "task": "T3_cap",
+      "run": 2,
+      "tokens_out": 4135,
+      "chars": 358,
+      "note_chars": 0,
+      "code": true,
+      "pass": false
+    },
+    {
+      "cond": "A",
+      "task": "T3_cap",
+      "run": 3,
+      "tokens_out": 5000,
+      "chars": 0,
+      "note_chars": 0,
+      "code": false,
+      "pass": false
+    },
+    {
+      "cond": "A",
+      "task": "T3_cap",
+      "run": 4,
+      "tokens_out": 5000,
+      "chars": 1083,
+      "note_chars": 0,
+      "code": true,
+      "pass": false
+    },
+    {
+      "cond": "A",
+      "task": "T3_cap",
+      "run": 5,
+      "tokens_out": 3522,
+      "chars": 363,
+      "note_chars": 0,
+      "code": true,
+      "pass": false
+    },
+    {
+      "cond": "A",
+      "task": "T4_limit3",
+      "run": 1,
+      "tokens_out": 5000,
+      "chars": 0,
+      "note_chars": 0,
+      "code": false,
+      "pass": false
+    },
+    {
+      "cond": "A",
+      "task": "T4_limit3",
+      "run": 2,
+      "tokens_out": 5000,
+      "chars": 0,
+      "note_chars": 0,
+      "code": false,
+      "pass": false
+    },
+    {
+      "cond": "A",
+      "task": "T4_limit3",
+      "run": 3,
+      "tokens_out": 5000,
+      "chars": 0,
+      "note_chars": 0,
+      "code": false,
+      "pass": false
+    },
+    {
+      "cond": "A",
+      "task": "T4_limit3",
+      "run": 4,
+      "tokens_out": 5000,
+      "chars": 0,
+      "note_chars": 0,
+      "code": false,
+      "pass": false
+    },
+    {
+      "cond": "A",
+      "task": "T4_limit3",
+      "run": 5,
+      "tokens_out": 4872,
+      "chars": 120,
+      "note_chars": 0,
+      "code": true,
+      "pass": false
+    },
+    {
+      "cond": "A",
+      "task": "T5_sort",
+      "run": 1,
+      "tokens_out": 1278,
+      "chars": 702,
+      "note_chars": 0,
+      "code": true,
+      "pass": true
+    },
+    {
+      "cond": "A",
+      "task": "T5_sort",
+      "run": 2,
+      "tokens_out": 2410,
+      "chars": 471,
+      "note_chars": 0,
+      "code": true,
+      "pass": true
+    },
+    {
+      "cond": "A",
+      "task": "T5_sort",
+      "run": 3,
+      "tokens_out": 1400,
+      "chars": 1998,
+      "note_chars": 0,
+      "code": true,
+      "pass": true
+    },
+    {
+      "cond": "A",
+      "task": "T5_sort",
+      "run": 4,
+      "tokens_out": 1195,
+      "chars": 529,
+      "note_chars": 0,
+      "code": true,
+      "pass": true
+    },
+    {
+      "cond": "A",
+      "task": "T5_sort",
+      "run": 5,
+      "tokens_out": 769,
+      "chars": 1165,
+      "note_chars": 0,
+      "code": true,
+      "pass": true
+    },
+    {
+      "cond": "A",
+      "task": "T6_tuple",
+      "run": 1,
+      "tokens_out": 5000,
+      "chars": 0,
+      "note_chars": 0,
+      "code": false,
+      "pass": false
+    },
+    {
+      "cond": "A",
+      "task": "T6_tuple",
+      "run": 2,
+      "tokens_out": 5000,
+      "chars": 0,
+      "note_chars": 0,
+      "code": false,
+      "pass": false
+    },
+    {
+      "cond": "A",
+      "task": "T6_tuple",
+      "run": 3,
+      "tokens_out": 5000,
+      "chars": 0,
+      "note_chars": 0,
+      "code": false,
+      "pass": false
+    },
+    {
+      "cond": "A",
+      "task": "T6_tuple",
+      "run": 4,
+      "tokens_out": 1801,
+      "chars": 1374,
+      "note_chars": 0,
+      "code": true,
+      "pass": false
+    },
+    {
+      "cond": "A",
+      "task": "T6_tuple",
+      "run": 5,
+      "tokens_out": 3885,
+      "chars": 1099,
+      "note_chars": 0,
+      "code": true,
+      "pass": true
+    },
+    {
+      "cond": "B",
+      "task": "T1_pct",
+      "run": 1,
+      "tokens_out": 2206,
+      "chars": 624,
+      "note_chars": 120,
+      "code": true,
+      "pass": true
+    },
+    {
+      "cond": "B",
+      "task": "T1_pct",
+      "run": 2,
+      "tokens_out": 2733,
+      "chars": 753,
+      "note_chars": 120,
+      "code": true,
+      "pass": true
+    },
+    {
+      "cond": "B",
+      "task": "T1_pct",
+      "run": 3,
+      "tokens_out": 2141,
+      "chars": 813,
+      "note_chars": 120,
+      "code": true,
+      "pass": true
+    },
+    {
+      "cond": "B",
+      "task": "T1_pct",
+      "run": 4,
+      "tokens_out": 1333,
+      "chars": 1179,
+      "note_chars": 120,
+      "code": true,
+      "pass": true
+    },
+    {
+      "cond": "B",
+      "task": "T1_pct",
+      "run": 5,
+      "tokens_out": 2415,
+      "chars": 756,
+      "note_chars": 120,
+      "code": true,
+      "pass": true
+    },
+    {
+      "cond": "B",
+      "task": "T2_threshold",
+      "run": 1,
+      "tokens_out": 4229,
+      "chars": 841,
+      "note_chars": 120,
+      "code": true,
+      "pass": false
+    },
+    {
+      "cond": "B",
+      "task": "T2_threshold",
+      "run": 2,
+      "tokens_out": 1150,
+      "chars": 1203,
+      "note_chars": 61,
+      "code": true,
+      "pass": false
+    },
+    {
+      "cond": "B",
+      "task": "T2_threshold",
+      "run": 3,
+      "tokens_out": 5000,
+      "chars": 0,
+      "note_chars": 0,
+      "code": false,
+      "pass": false
+    },
+    {
+      "cond": "B",
+      "task": "T2_threshold",
+      "run": 4,
+      "tokens_out": 3633,
+      "chars": 1000,
+      "note_chars": 120,
+      "code": true,
+      "pass": false
+    },
+    {
+      "cond": "B",
+      "task": "T2_threshold",
+      "run": 5,
+      "tokens_out": 4580,
+      "chars": 987,
+      "note_chars": 120,
+      "code": true,
+      "pass": false
+    },
+    {
+      "cond": "B",
+      "task": "T3_cap",
+      "run": 1,
+      "tokens_out": 866,
+      "chars": 263,
+      "note_chars": 50,
+      "code": false,
+      "pass": false
+    },
+    {
+      "cond": "B",
+      "task": "T3_cap",
+      "run": 2,
+      "tokens_out": 5000,
+      "chars": 0,
+      "note_chars": 0,
+      "code": false,
+      "pass": false
+    },
+    {
+      "cond": "B",
+      "task": "T3_cap",
+      "run": 3,
+      "tokens_out": 4560,
+      "chars": 455,
+      "note_chars": 120,
+      "code": true,
+      "pass": false
+    },
+    {
+      "cond": "B",
+      "task": "T3_cap",
+      "run": 4,
+      "tokens_out": 5000,
+      "chars": 0,
+      "note_chars": 0,
+      "code": false,
+      "pass": false
+    },
+    {
+      "cond": "B",
+      "task": "T3_cap",
+      "run": 5,
+      "tokens_out": 2719,
+      "chars": 235,
+      "note_chars": 31,
+      "code": false,
+      "pass": false
+    },
+    {
+      "cond": "B",
+      "task": "T4_limit3",
+      "run": 1,
+      "tokens_out": 5000,
+      "chars": 0,
+      "note_chars": 0,
+      "code": false,
+      "pass": false
+    },
+    {
+      "cond": "B",
+      "task": "T4_limit3",
+      "run": 2,
+      "tokens_out": 3677,
+      "chars": 1498,
+      "note_chars": 120,
+      "code": true,
+      "pass": true
+    },
+    {
+      "cond": "B",
+      "task": "T4_limit3",
+      "run": 3,
+      "tokens_out": 5000,
+      "chars": 0,
+      "note_chars": 0,
+      "code": false,
+      "pass": false
+    },
+    {
+      "cond": "B",
+      "task": "T4_limit3",
+      "run": 4,
+      "tokens_out": 5000,
+      "chars": 920,
+      "note_chars": 120,
+      "code": true,
+      "pass": false
+    },
+    {
+      "cond": "B",
+      "task": "T4_limit3",
+      "run": 5,
+      "tokens_out": 1923,
+      "chars": 520,
+      "note_chars": 120,
+      "code": true,
+      "pass": false
+    },
+    {
+      "cond": "B",
+      "task": "T5_sort",
+      "run": 1,
+      "tokens_out": 3747,
+      "chars": 1076,
+      "note_chars": 120,
+      "code": true,
+      "pass": true
+    },
+    {
+      "cond": "B",
+      "task": "T5_sort",
+      "run": 2,
+      "tokens_out": 4378,
+      "chars": 1363,
+      "note_chars": 120,
+      "code": true,
+      "pass": true
+    },
+    {
+      "cond": "B",
+      "task": "T5_sort",
+      "run": 3,
+      "tokens_out": 3511,
+      "chars": 1194,
+      "note_chars": 120,
+      "code": true,
+      "pass": true
+    },
+    {
+      "cond": "B",
+      "task": "T5_sort",
+      "run": 4,
+      "tokens_out": 1641,
+      "chars": 1848,
+      "note_chars": 50,
+      "code": true,
+      "pass": true
+    },
+    {
+      "cond": "B",
+      "task": "T5_sort",
+      "run": 5,
+      "tokens_out": 5000,
+      "chars": 0,
+      "note_chars": 0,
+      "code": false,
+      "pass": false
+    },
+    {
+      "cond": "B",
+      "task": "T6_tuple",
+      "run": 1,
+      "tokens_out": 5000,
+      "chars": 0,
+      "note_chars": 0,
+      "code": false,
+      "pass": false
+    },
+    {
+      "cond": "B",
+      "task": "T6_tuple",
+      "run": 2,
+      "tokens_out": 5000,
+      "chars": 0,
+      "note_chars": 0,
+      "code": false,
+      "pass": false
+    },
+    {
+      "cond": "B",
+      "task": "T6_tuple",
+      "run": 3,
+      "tokens_out": 5000,
+      "chars": 1299,
+      "note_chars": 120,
+      "code": true,
+      "pass": false
+    },
+    {
+      "cond": "B",
+      "task": "T6_tuple",
+      "run": 4,
+      "tokens_out": 2244,
+      "chars": 870,
+      "note_chars": 120,
+      "code": true,
+      "pass": false
+    },
+    {
+      "cond": "B",
+      "task": "T6_tuple",
+      "run": 5,
+      "tokens_out": 4451,
+      "chars": 281,
+      "note_chars": 75,
+      "code": false,
+      "pass": false
+    }
+  ]
+}

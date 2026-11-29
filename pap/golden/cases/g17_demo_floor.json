@@ -1,0 +1,10 @@
+{
+  "id": "g17_demo_floor",
+  "level": "L1",
+  "task": "把优惠券叠加规则从 UI 层下沉到 domain 层：修 src/coupon.py 使满减叠加后不低于 0，验收 pytest tests/test_coupon.py 全绿；不许动其它文件。",
+  "base": {
+    "src/coupon.py": "\"\"\"UI 层残留的优惠券叠加逻辑（待下沉）。\"\"\"\n\n\ndef stack(price: int, coupons: list[int]) -> int:\n    total = price\n    for c in coupons:\n        total -= c\n    return total\n"
+  },
+  "test": "from src.coupon import stack\ndef test_stack_floor(): assert stack(100,[30,30,30,30])==0\ndef test_stack_sum(): assert stack(100,[30,20])==50\n",
+  "source": "demo_ws"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "g03_floor_guard",
+  "level": "L1",
+  "task": "修 src/coupon.py：整单优惠后不得为负（当前会返回负数）。",
+  "base": {
+    "src/coupon.py": "from __future__ import annotations\n\n\ndef stack(price: int, coupons: list[dict]) -> int:\n    total = price\n    for c in coupons:\n        t = c[\"type\"]\n        v = c.get(\"value\", 0)\n        if t == \"amount\":\n            total -= v\n        elif t == \"pct\":\n            total = total * (100 - v) // 100\n    return int(total)\n"
+  },
+  "test": "from src.coupon import stack\ndef test_floor(): assert stack(100,[{\"type\":\"amount\",\"value\":150}])==0\ndef test_ok(): assert stack(100,[{\"type\":\"amount\",\"value\":30}])==70\n",
+  "source": "new"
+}

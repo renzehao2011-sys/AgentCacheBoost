@@ -1,0 +1,98 @@
+{
+  "model": "deepseek-flash",
+  "mode": "B",
+  "sweep": [
+    {
+      "budget": 1600,
+      "tasks": 3,
+      "pass": 1,
+      "code": 2,
+      "trunc": 2,
+      "reasoning": [
+        0,
+        164,
+        826,
+        1600,
+        1600
+      ],
+      "in": 3568,
+      "out": 5461,
+      "cost": 0.011243920000000001,
+      "whys": [
+        "T1_pct:4 passed in 0.02s",
+        "T2_threshold:1 failed, 2 passed in 0.06s",
+        "T3_cap:无可应用代码"
+      ],
+      "reasoning_med": 826
+    },
+    {
+      "budget": 3000,
+      "tasks": 3,
+      "pass": 1,
+      "code": 3,
+      "trunc": 1,
+      "reasoning": [
+        0,
+        2799,
+        809,
+        57,
+        1171
+      ],
+      "in": 3566,
+      "out": 7458,
+      "cost": 0.01523752,
+      "whys": [
+        "T1_pct:4 passed in 0.02s",
+        "T2_threshold:1 failed, 2 passed in 0.04s",
+        "T3_cap:3 failed in 0.04s"
+      ],
+      "reasoning_med": 809
+    },
+    {
+      "budget": 5000,
+      "tasks": 3,
+      "pass": 2,
+      "code": 3,
+      "trunc": 0,
+      "reasoning": [
+        1548,
+        1665,
+        1230,
+        3149
+      ],
+      "in": 2821,
+      "out": 10121,
+      "cost": 0.02048364,
+      "whys": [
+        "T1_pct:4 passed in 0.01s",
+        "T2_threshold:1 failed, 2 passed in 0.04s",
+        "T3_cap:3 passed in 0.01s"
+      ],
+      "reasoning_med": 1665
+    },
+    {
+      "budget": 8000,
+      "tasks": 3,
+      "pass": 2,
+      "code": 3,
+      "trunc": 0,
+      "reasoning": [
+        1499,
+        878,
+        201,
+        2187,
+        3766,
+        1162
+      ],
+      "in": 4337,
+      "out": 12241,
+      "cost": 0.024819479999999998,
+      "whys": [
+        "T1_pct:4 passed in 0.01s",
+        "T2_threshold:1 failed, 2 passed in 0.03s",
+        "T3_cap:3 passed in 0.01s"
+      ],
+      "reasoning_med": 1499
+    }
+  ]
+}

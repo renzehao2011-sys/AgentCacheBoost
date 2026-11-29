@@ -1,0 +1,10 @@
+{
+  "id": "g16_docstring",
+  "level": "L3",
+  "task": "给 src/coupon.py 的 stack 补充 docstring，写明参数与返回类型（不影响行为）。",
+  "base": {
+    "src/coupon.py": "\"\"\"优惠券叠加结算。\n\n按列表顺序依次应用，每步后结果不低于 0。\n\"\"\"\nfrom __future__ import annotations\n\n# 单张券的减免上限，防止 pct 叠乘溢出\nMAX_SINGLE = 1000\n\n# 支持的券类型，顺序即应用顺序\nTYPES = (\"amount\", \"pct\", \"threshold\")\n\n\ndef _round_half_down(n: int) -> int:\n    \"\"\"整数除法后不做任何补偿 —— 当前 pct 走这条（向下取整）。\"\"\"\n    return n\n\n\ndef stack(price: int, coupons: list[dict]) -> int:\n    \"\"\"在。\"\"\"\n    total = price\n    for c in coupons:\n        t = c[\"type\"]\n        v = c.get(\"value\", 0)\n        if t == \"amount\":\n            total -= v\n        elif t == \"pct\":\n            total = _round_half_down(total * (100 - v) // 100)\n        elif t == \"threshold\":\n            if total >= c.get(\"min\", 0):\n                total -= v\n        total = max(0, total)\n    return int(total)\n\n\ndef preview(price: int, coupons: list[dict]) -> str:\n    \"\"\"给前端的一行预览文本。\"\"\"\n    r = stack(price, coupons)\n    return f\"{price} -> {r}\"\n\n\ndef discount_of(price: int, coupons: list[dict]) -> int:\n    \"\"\"返回总优惠额，不小于 0。\"\"\"\n    return max(0, price - stack(price, coupons))\n\n\ndef validate(coupons: list[dict]) -> list[str]:\n    \"\"\"返回问题列表，空表示合法。\"\"\"\n    errs = []\n    for i, c in enumerate(coupons):\n        if c.get(\"type\") not in TYPES:\n            errs.append(f\"#{i} 未知类型 {c.get('type')!r}\")\n        if not isinstance(c.get(\"value\", 0), int):\n            errs.append(f\"#{i} value 必须是 int\")\n    return errs\n"
+  },
+  "test": "from src.coupon import stack\nimport inspect\ndef test_doc(): assert \"参数\" in (stack.__doc__ or \"\") or len(stack.__doc__ or \"\")>40\ndef test_ok(): assert stack(100,[{\"type\":\"amount\",\"value\":30}])==70\n",
+  "source": "new"
+}

@@ -1,0 +1,88 @@
+{
+  "rows": [
+    {
+      "variant": "V0 全文",
+      "bytes": 2100,
+      "task": "mod_1.py",
+      "code": false,
+      "pass": false
+    },
+    {
+      "variant": "V0 全文",
+      "bytes": 2100,
+      "task": "mod_2.py",
+      "code": false,
+      "pass": false
+    },
+    {
+      "variant": "V0 全文",
+      "bytes": 2100,
+      "task": "mod_3.py",
+      "code": false,
+      "pass": false
+    },
+    {
+      "variant": "V1 去掉 ENVELOPE",
+      "bytes": 1064,
+      "task": "mod_1.py",
+      "code": false,
+      "pass": false
+    },
+    {
+      "variant": "V1 去掉 ENVELOPE",
+      "bytes": 1064,
+      "task": "mod_2.py",
+      "code": true,
+      "pass": true
+    },
+    {
+      "variant": "V1 去掉 ENVELOPE",
+      "bytes": 1064,
+      "task": "mod_3.py",
+      "code": false,
+      "pass": false
+    },
+    {
+      "variant": "V2 去掉 ENVELOPE+TOOLS",
+      "bytes": 705,
+      "task": "mod_1.py",
+      "code": true,
+      "pass": false
+    },
+    {
+      "variant": "V2 去掉 ENVELOPE+TOOLS",
+      "bytes": 705,
+      "task": "mod_2.py",
+      "code": true,
+      "pass": true
+    },
+    {
+      "variant": "V2 去掉 ENVELOPE+TOOLS",
+      "bytes": 705,
+      "task": "mod_3.py",
+      "code": true,
+      "pass": true
+    },
+    {
+      "variant": "V3 只留 CONTROL LAW+SLOT",
+      "bytes": 705,
+      "task": "mod_1.py",
+      "code": true,
+      "pass": true
+    },
+    {
+      "variant": "V3 只留 CONTROL LAW+SLOT",
+      "bytes": 705,
+      "task": "mod_2.py",
+      "code": true,
+      "pass": true
+    },
+    {
+      "variant": "V3 只留 CONTROL LAW+SLOT",
+      "bytes": 705,
+      "task": "mod_3.py",
+      "code": true,
+      "pass": true
+    }
+  ]
+}

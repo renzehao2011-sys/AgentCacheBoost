@@ -1,0 +1,134 @@
+{
+  "ctx": {
+    "full": 6178,
+    "anchor": 1220
+  },
+  "rows": [
+    {
+      "cond": "全文",
+      "task": "T1_定位",
+      "run": 1,
+      "out": 4,
+      "ok": true
+    },
+    {
+      "cond": "全文",
+      "task": "T1_定位",
+      "run": 2,
+      "out": 42,
+      "ok": true
+    },
+    {
+      "cond": "全文",
+      "task": "T1_定位",
+      "run": 3,
+      "out": 18,
+      "ok": true
+    },
+    {
+      "cond": "全文",
+      "task": "T2_依赖",
+      "run": 1,
+      "out": 1262,
+      "ok": true
+    },
+    {
+      "cond": "全文",
+      "task": "T2_依赖",
+      "run": 2,
+      "out": 778,
+      "ok": true
+    },
+    {
+      "cond": "全文",
+      "task": "T2_依赖",
+      "run": 3,
+      "out": 2000,
+      "ok": false
+    },
+    {
+      "cond": "全文",
+      "task": "T3_改写",
+      "run": 1,
+      "out": 398,
+      "ok": true
+    },
+    {
+      "cond": "全文",
+      "task": "T3_改写",
+      "run": 2,
+      "out": 147,
+      "ok": true
+    },
+    {
+      "cond": "全文",
+      "task": "T3_改写",
+      "run": 3,
+      "out": 477,
+      "ok": true
+    },
+    {
+      "cond": "锚点",
+      "task": "T1_定位",
+      "run": 1,
+      "out": 76,
+      "ok": true
+    },
+    {
+      "cond": "锚点",
+      "task": "T1_定位",
+      "run": 2,
+      "out": 32,
+      "ok": true
+    },
+    {
+      "cond": "锚点",
+      "task": "T1_定位",
+      "run": 3,
+      "out": 41,
+      "ok": true
+    },
+    {
+      "cond": "锚点",
+      "task": "T2_依赖",
+      "run": 1,
+      "out": 1906,
+      "ok": true
+    },
+    {
+      "cond": "锚点",
+      "task": "T2_依赖",
+      "run": 2,
+      "out": 1937,
+      "ok": true
+    },
+    {
+      "cond": "锚点",
+      "task": "T2_依赖",
+      "run": 3,
+      "out": 2000,
+      "ok": false
+    },
+    {
+      "cond": "锚点",
+      "task": "T3_改写",
+      "run": 1,
+      "out": 1345,
+      "ok": false
+    },
+    {
+      "cond": "锚点",
+      "task": "T3_改写",
+      "run": 2,
+      "out": 1198,
+      "ok": false
+    },
+    {
+      "cond": "锚点",
+      "task": "T3_改写",
+      "run": 3,
+      "out": 2000,
+      "ok": false
+    }
+  ]
+}

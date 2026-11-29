@@ -1,0 +1,24 @@
+name: pap
+on: [push, pull_request]
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pyyaml pytest
+      # 红线 1：字节级前缀冻结，失败即 block merge
+      - name: prefix bytes stable
+        run: python tests/snapshot_tool.py --check
+      # 金标 20×4，verify 失败率涨 1pt 即 block
+      - name: golden regression
+        run: python regress.py
+      - name: ab harness selftest
+        # 实验装置比结论更容易坏：坏掉的装置会给出看起来像结论的数字
+        run: python experiments/ab.py --mode selftest
+      - name: fault injection (装置可信)
+        # 测试通过不等于装置可信；故意弄坏时必须变红
+        run: python gate_selfcheck.py
+      - name: unit
+        run: python -m pytest tests -q

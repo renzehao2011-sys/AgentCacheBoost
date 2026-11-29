@@ -1,0 +1,345 @@
+[
+  {
+    "edit": "full",
+    "detail": false,
+    "run": 1,
+    "verify": "FAIL(E1)",
+    "turns": [
+      "observe",
+      "observe",
+      "empty",
+      "empty",
+      "unsupported",
+      "mutate",
+      "empty",
+      "empty"
+    ],
+    "evidence": [
+      "FAILED tests/test_coupon.py::test_half_rounds_up - AssertionError: assert 85 ... | E       AssertionError: assert 85 == 86 | E        +  where 85 = stack(95, [{'type': 'pct', 'value': 10}]) || 1 failed, 3 passed in 0.05s"
+    ],
+    "pass": false
+  },
+  {
+    "edit": "full",
+    "detail": false,
+    "run": 2,
+    "verify": "FAIL(E_EMPTY_DELTA)",
+    "turns": [
+      "observe",
+      "observe",
+      "unsupported",
+      "mutate",
+      "empty",
+      "empty",
+      "empty"
+    ],
+    "evidence": [
+      "FAILED tests/test_coupon.py::test_half_rounds_up - AssertionError: assert 85 ... | E       AssertionError: assert 85 == 86 | E        +  where 85 = stack(95, [{'type': 'pct', 'value': 10}]) || 1 failed, 3 passed in 0.04s"
+    ],
+    "pass": false
+  },
+  {
+    "edit": "full",
+    "detail": false,
+    "run": 3,
+    "verify": "FAIL(E1)",
+    "turns": [
+      "observe",
+      "observe",
+      "empty",
+      "empty",
+      "unsupported",
+      "mutate",
+      "empty",
+      "empty"
+    ],
+    "evidence": [
+      "FAILED tests/test_coupon.py::test_half_rounds_up - AssertionError: assert 85 ... | E       AssertionError: assert 85 == 86 | E        +  where 85 = stack(95, [{'type': 'pct', 'value': 10}]) || 1 failed, 3 passed in 0.06s"
+    ],
+    "pass": false
+  },
+  {
+    "edit": "full",
+    "detail": false,
+    "run": 4,
+    "verify": "FAIL(E_EMPTY_DELTA)",
+    "turns": [
+      "observe",
+      "observe",
+      "empty",
+      "empty",
+      "empty"
+    ],
+    "evidence": [],
+    "pass": false
+  },
+  {
+    "edit": "full",
+    "detail": false,
+    "run": 5,
+    "verify": "FAIL(E_UNPARSABLE)",
+    "turns": [
+      "observe",
+      "observe",
+      "fmt_error",
+      "fmt_error"
+    ],
+    "evidence": [],
+    "pass": false
+  },
+  {
+    "edit": "full",
+    "detail": true,
+    "run": 1,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "evidence": [
+      "4 passed in 0.02s"
+    ],
+    "pass": true
+  },
+  {
+    "edit": "full",
+    "detail": true,
+    "run": 2,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "empty",
+      "observe",
+      "mutate"
+    ],
+    "evidence": [
+      "4 passed in 0.01s"
+    ],
+    "pass": true
+  },
+  {
+    "edit": "full",
+    "detail": true,
+    "run": 3,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "evidence": [
+      "4 passed in 0.01s"
+    ],
+    "pass": true
+  },
+  {
+    "edit": "full",
+    "detail": true,
+    "run": 4,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "empty",
+      "empty",
+      "unsupported",
+      "unsupported",
+      "mutate",
+      "mutate"
+    ],
+    "evidence": [
+      "4 passed in 0.01s"
+    ],
+    "pass": true
+  },
+  {
+    "edit": "full",
+    "detail": true,
+    "run": 5,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "evidence": [
+      "4 passed in 0.02s"
+    ],
+    "pass": true
+  },
+  {
+    "edit": "function",
+    "detail": false,
+    "run": 1,
+    "verify": "FAIL(E1)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate",
+      "unsupported",
+      "mutate",
+      "mutate",
+      "mutate",
+      "unsupported",
+      "mutate"
+    ],
+    "evidence": [
+      "FAILED tests/test_coupon.py::test_half_rounds_up - AssertionError: assert 85 ... | FAILED tests/test_coupon.py::test_amount_untouched - ValueError: unknown coup... | E       AssertionError: assert 85 == 86 | E        +  where 85 = stack(95, [{'type': 'pct', 'value': 10}]) || 2 failed, 2 passed in 0.04s"
+    ],
+    "pass": false
+  },
+  {
+    "edit": "function",
+    "detail": false,
+    "run": 2,
+    "verify": "FAIL(E_UNPARSABLE)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate",
+      "mutate",
+      "fmt_error",
+      "fmt_error"
+    ],
+    "evidence": [
+      "FAILED tests/test_coupon.py::test_half_rounds_up - AssertionError: assert 1 =... | FAILED tests/test_coupon.py::test_normal_pct - AssertionError: assert 1 == 90 | E       AssertionError: assert 1 == 86 | E        +  where 1 = stack(95, [{'type': 'pct', 'value': 10}]) || 2 failed, 2 passed in 0.04s"
+    ],
+    "pass": false
+  },
+  {
+    "edit": "function",
+    "detail": false,
+    "run": 3,
+    "verify": "FAIL(E1)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate",
+      "mutate",
+      "fmt_error",
+      "empty",
+      "mutate",
+      "unsupported",
+      "mutate"
+    ],
+    "evidence": [
+      "FAILED tests/test_coupon.py::test_half_rounds_up - AssertionError: assert 1 =... | FAILED tests/test_coupon.py::test_normal_pct - AssertionError: assert 1 == 90 | E       AssertionError: assert 1 == 86 | E        +  where 1 = stack(95, [{'type': 'pct', 'value': 10}]) || 2 failed, 2 passed in 0.03s"
+    ],
+    "pass": false
+  },
+  {
+    "edit": "function",
+    "detail": false,
+    "run": 4,
+    "verify": "FAIL(E_UNPARSABLE)",
+    "turns": [
+      "observe",
+      "observe",
+      "empty",
+      "mutate",
+      "mutate",
+      "fmt_error",
+      "fmt_error"
+    ],
+    "evidence": [
+      "FAILED tests/test_coupon.py::test_half_rounds_up - AssertionError: assert 9 =... | FAILED tests/test_coupon.py::test_normal_pct - AssertionError: assert 9 == 90 | E       AssertionError: assert 9 == 86 | E        +  where 9 = stack(95, [{'type': 'pct', 'value': 10}]) || 2 failed, 2 passed in 0.07s"
+    ],
+    "pass": false
+  },
+  {
+    "edit": "function",
+    "detail": false,
+    "run": 5,
+    "verify": "FAIL(E1)",
+    "turns": [
+      "observe",
+      "observe",
+      "empty",
+      "unsupported",
+      "mutate",
+      "mutate",
+      "mutate",
+      "mutate"
+    ],
+    "evidence": [
+      "ERROR tests/test_coupon.py | E   ImportError: cannot import name 'stack' from 'coupon' (/tmp/tmpl14qkuxx/src/coupon.py) || 1 error in 0.12s"
+    ],
+    "pass": false
+  },
+  {
+    "edit": "function",
+    "detail": true,
+    "run": 1,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "evidence": [
+      "4 passed in 0.01s"
+    ],
+    "pass": true
+  },
+  {
+    "edit": "function",
+    "detail": true,
+    "run": 2,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "evidence": [
+      "4 passed in 0.01s"
+    ],
+    "pass": true
+  },
+  {
+    "edit": "function",
+    "detail": true,
+    "run": 3,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "evidence": [
+      "4 passed in 0.01s"
+    ],
+    "pass": true
+  },
+  {
+    "edit": "function",
+    "detail": true,
+    "run": 4,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "evidence": [
+      "4 passed in 0.01s"
+    ],
+    "pass": true
+  },
+  {
+    "edit": "function",
+    "detail": true,
+    "run": 5,
+    "verify": "PASS(1.000)",
+    "turns": [
+      "observe",
+      "observe",
+      "mutate"
+    ],
+    "evidence": [
+      "4 passed in 0.01s"
+    ],
+    "pass": true
+  }
+]
