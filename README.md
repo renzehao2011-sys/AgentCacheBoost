@@ -227,3 +227,16 @@ Unofficial community notes, **not affiliated with or endorsed by Operit**. Setti
 ## License
 
 [MIT](LICENSE)
+
+## 子发行版：PAP（全流程实验台）
+
+`pap/` 是一套 agent 全流程协议的实验实现：编译 → 路由 → 执行 → 证据 → 审计，
+外加缓存前缀测量、金标回归、A 类验收。24 个模块、162 条测试全绿。
+
+- 依赖图：`pap/docs/DEPENDENCY.md`（扫真实 import 生成，含 7 处越层依赖记录）
+- 架构：`pap/docs/ARCHITECTURE.md`
+- 教训：`pap/errors/`（六个实测教训 e01–e06）
+- 三个分发包：见 Release 的 `pap-v0.9` 资产（project / tests / errors）
+
+与主仓的关系：主仓做**缓存命中率**这一件事；PAP 做**整条链路**，
+缓存只是其中一段（`pap/README.md` 0.2 节）。
