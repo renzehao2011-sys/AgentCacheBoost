@@ -76,9 +76,42 @@ dsh/                          # ── DSH / dsh-go 版（v0.2.0）
         ├── cordis.patch.yml
         ├── lib/index.js
         └── README.md
+pap/                          # ── PAP 子发行版：全流程实验台
+├── docs/ARCHITECTURE.md              # L0–L5 分层 + 模块清单
+├── docs/DEPENDENCY.md                # 扫真实 import 生成的依赖图
+├── errors/                           # 六个实测教训 e01–e06
+├── acceptance.py                     # A 类验收：四段报告 + 反证
+└── tests/ · golden/ · experiments/   # 162 测试 / 20 金标 / 探针
 ```
 
 两套的 `ui_prune.py` 是同一份逻辑，DSH 那份修了标记字母冲突（详见 [CHANGELOG](CHANGELOG.md)）。
+
+> **`pap/` 的放行**：本仓 `.gitignore` 是白名单策略（`/*` 忽略一切、按条放行）。
+> 新增目录必须显式写 `!/pap/**`，否则 `git add` 会静默跳过、`git push` 照样成功——
+> 第一次推 PAP 就是这么空的。
+
+---
+
+## 子发行版：`pap/` —— 全流程实验台
+
+本仓只做**一件事**：缓存命中率。`pap/` 做的是**整条链路**：
+编译 → 路由 → 执行 → 证据 → 审计。缓存只是其中一段（见 `pap/README.md` §0.2）。
+
+| | |
+|---|---|
+| **是什么** | agent 协议的实验实现：字节冻结的 system 前缀、三区信封（META/DELTA/NOTE）、`observe / act / verify` 执行体、claims 欠条账本、七问审计 |
+| **规模** | 24 个模块、162 条测试全绿、20 条金标 |
+| **依赖图** | `pap/docs/DEPENDENCY.md` —— 扫真实 import 生成，**不是设计意图**。记录了 7 处越层依赖（如 `router(L1) ← pipeline(L5)`） |
+| **教训** | `pap/errors/` —— 六个教训，每个都花了至少一轮：假信封、单次通过率、5 次采样误分类、审计从未真正跑过、金标缺陷、温度假设 |
+| **分发包** | Release [`pap-v0.9`](https://github.com/renzehao2011-sys/AgentCacheBoost/releases/tag/pap-v0.9)：`pap-project.zip` / `pap-tests.zip` / `pap-errors.zip` |
+
+跑起来：
+
+```bash
+unzip pap-project.zip && cd pap-project
+pip install -r requirements.txt
+bash run.sh          # 快照 → router demo → 自检 → 162 测试
+```
 
 ---
 
