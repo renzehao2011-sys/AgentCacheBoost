@@ -90,7 +90,20 @@ envelope:
     - [tokens_used, 12] # 312 / 400
     - [verify, 18]      # PASS(0.981) | FAIL(E2)
     - [artifacts, 48]   # [hash:3a1f,hash:7c2e]
+    # ── 报告区（可选）：不写就不占行、不占字节；写了必须四段齐全 ──
+    - [scope, 36]       # 这次判什么、不判什么
+    - [function, 48]    # 撑不撑得住（结论）
+    - [boundary, 48]    # 没判什么、为什么（必须含「没判」）
+    - [cost, 24]        # 花了多少（调用数/字节）
   note_limit: 120
+  # 报告四键的模板（不进 system 段：红线是 system 字节冻结，报告是输出侧的事）
+  # 由 acceptance.py / envelope.check_report() 使用；模型需要时从 user 段或工具回填拿到
+  report_template: |
+    scope:       判什么、判的是哪批样本
+    function:    撑不撑得住（结论 + 依据）
+    boundary:    没判什么、为什么（必须含「没判」二字）
+    cost:        花了多少（调用数 / 字节）
+  report_rules: [四段齐全, boundary 含「没判」, 不写就整段省略]
   # 字面模板：必须逐字给模型，只给「字段+宽度」它会写成单行 key=value（实测掉 3/3）
   literal_template: |
     === META ===

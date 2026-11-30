@@ -22,7 +22,13 @@ KEYW = 13  # 所有 META 行的值从同一列开始，行宽因此恒定
 
 S_VALUES = ("ok", "partial", "fail", "need")
 INTENTS = tuple(PROTO["ir"]["intents"])
-_META_LINE = re.compile(r"^(s|conf|next|intent|tokens_used|verify|artifacts):\s*(.*)$")
+# 报告四键：可选。不写就不占字节；写了必须四段齐全且 boundary 含「没判」
+REPORT_KEYS = ("scope", "function", "boundary", "cost")
+# 报告四键之前的部分是路由前置：这 7 行必须永远存在
+MIN_META_LINES = len([k for k, _ in META_FIELDS if k not in REPORT_KEYS])
+
+_META_LINE = re.compile(
+    r"^(s|conf|next|intent|tokens_used|verify|artifacts|scope|function|boundary|cost):\s*(.*)$")
 _TOKEN_PAIR = re.compile(r"^(\d+)\s*/\s*(\d+)$")
 
 
@@ -37,6 +43,11 @@ class Envelope:
     artifacts: list[str] = field(default_factory=list)
     delta: list[str] = field(default_factory=list)
     note: str = ""
+    # 报告四段（可选）：不填则 emit 时整段省略，信封仍是 7 行
+    scope: str = ""
+    function: str = ""
+    boundary: str = ""
+    cost: str = ""
 
     # ── 派生量 ────────────────────────────────────────────
     @property
@@ -55,6 +66,8 @@ class Envelope:
 
     def meta(self) -> dict:
         return {"s": self.s, "conf": self.conf, "next": self.next, "intent": self.intent,
+                "scope": self.scope, "function": self.function,
+                "boundary": self.boundary, "cost": self.cost,
                 "tokens_used": self.tokens_used, "verify": self.verify,
                 "artifacts": _artifacts_cell(self.artifacts)}
 
@@ -73,9 +86,12 @@ def emit(env: Envelope, *, strict_meta: bool = True) -> str:
     meta = env.meta()
     out = ["=== META ==="]
     for key, width in META_FIELDS:
-        val = meta[key]
+        val = meta.get(key, "")
         if key == "conf":
             val = f"{float(env.conf):.2f}"
+        # 报告四键为空时整行省略：不写报告的信封仍是 7 行、字节与旧版完全一致
+        if key in REPORT_KEYS and not str(val).strip():
+            continue
         cell = _clip(val, width)
         out.append(f"{key + ':':<{KEYW}}{cell:<{width}}")   # 补齐到字段宽度 → META 块字节恒定
     out.append("=== DELTA ===")
@@ -88,14 +104,33 @@ def emit(env: Envelope, *, strict_meta: bool = True) -> str:
     return text
 
 
+def check_report(meta: dict) -> tuple[bool, list[str]]:
+    """四条报告的检查。供 acceptance / runner / 自审共用。
+
+    规则与协议 §13 一致：
+      1. 四段齐全（要么全写，要么全不写）
+      2. boundary 必须含「没判」—— 不写「没判什么」的 boundary 等于没写
+      3. 空条目算未写
+    """
+    fails: list[str] = []
+    have = {k for k in REPORT_KEYS if str(meta.get(k, "")).strip()}
+    if have and have != set(REPORT_KEYS):
+        fails.append(f"四段只写了 {sorted(have)}，缺 {sorted(set(REPORT_KEYS) - have)}")
+    b = str(meta.get("boundary", "")).strip()
+    if b and "没判" not in b:
+        fails.append("boundary 没写「没判什么」——只有结论等于没边界")
+    return (not fails), fails
+
+
 def check(text: str) -> None:
     """正则校验：META 定长、NOTE ≤120、无「正在分析」类文案。"""
     zones = split_zones(text)
     if set(zones) != {"META", "DELTA", "NOTE"}:
         raise ValueError(f"zones 缺失或多余: {list(zones)}")
     lines = [ln for ln in zones["META"].strip().splitlines() if ln.strip()]
-    if len(lines) != len(META_FIELDS):
-        raise ValueError(f"META 行数应为 {len(META_FIELDS)}，实为 {len(lines)}")
+    # 报告四键可整段省略 → META 允许 7..11 行；前缀行必须严格按序
+    if not (MIN_META_LINES <= len(lines) <= len(META_FIELDS)):
+        raise ValueError(f"META 行数应为 {MIN_META_LINES}~{len(META_FIELDS)}，实为 {len(lines)}")
     for (key, _w), ln in zip(META_FIELDS, lines):
         if not ln.startswith(key + ":"):
             raise ValueError(f"META 顺序错：期望 {key}，得到 {ln[:16]!r}")

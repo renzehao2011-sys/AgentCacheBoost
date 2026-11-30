@@ -26,7 +26,9 @@ def test_meta_field_order_and_width_fixed():
     assert [l[:E.KEYW] for l in lines_a] == [l[:E.KEYW] for l in lines_b]
     meta_bytes_a = sum(len(l) for l in lines_a)
     meta_bytes_b = sum(len(l) for l in lines_b)
-    assert meta_bytes_a == meta_bytes_b == sum(E.KEYW + w for _, w in E.META_FIELDS)
+    # 报告四键可选（不写就不渲染），所以字节基数只算路由前置那 7 行
+    assert meta_bytes_a == meta_bytes_b == sum(
+        E.KEYW + w for k, w in E.META_FIELDS if k not in E.REPORT_KEYS)
     # 每行长度上界 = 键列 + 该字段宽度，与内容无关
     widths = dict(E.META_FIELDS)
     for l in lines_a:

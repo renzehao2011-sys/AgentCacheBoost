@@ -63,9 +63,15 @@ def render_tools(proto: dict) -> str:
     return "\n".join(lines)
 
 
+# 报告四键是输出侧的可选段，不进 system：system 只描述路由前置那 7 行
+# （协议红线 1：system 字节冻结；四键写进去会让每轮都多付，且违反红线）
+_REPORT_KEYS = {"scope", "function", "boundary", "cost"}
+
+
 def render_envelope_spec(proto: dict) -> str:
     env = proto["envelope"]
-    fields = " ".join(f"{k}({w})" for k, w in env["meta_fields"])
+    fields = " ".join(f"{k}({w})" for k, w in env["meta_fields"]
+                      if k not in _REPORT_KEYS)
     tpl = env.get("literal_template", "").rstrip()
     return (
         "输出必须是三区信封，顺序固定：META / DELTA / NOTE。\n"
