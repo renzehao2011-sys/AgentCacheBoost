@@ -15,7 +15,6 @@ import re
 import time
 
 import build_system as bs
-import ledger
 
 PROTO = bs.load_protocol()
 IR = PROTO["ir"]
@@ -146,9 +145,5 @@ def latest_constraint(sig: str, log: pathlib.Path | None = None) -> str | None:
     return hit
 
 
-def compile_and_record(conn, task: str, **kw) -> dict:
-    ir = compile_intent(task, **kw)
-    ledger.record_run(conn, intent=ir["intent"], mandate_id=ir["mandate"]["id"],
-                      tokens_in=len(task) // 4 + 40, tokens_out=90,
-                      hit_rate=0.0, verify="IR", slot="-", model=ir["compiled_by"], kind="compile")
-    return ir
+# compile_and_record 已移到 pipeline._compile_and_record：
+# 编译（L1）和记账（L3）是两件事，焊在 compiler 里会让 L1 依赖 L3。

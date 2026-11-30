@@ -24,11 +24,11 @@
 
 [L3]
   audit                ← pipeline, step_run
-  claims               ← audit, ledger, pipeline, progress, router, session, step_run
+  claims               ← audit, ledger, pipeline, progress, router, step_run
   handoff              ← pipeline
-  ledger               ← audit, compiler, handoff, notify, pipeline, router, step_run
+  ledger               ← audit, handoff, notify, pipeline, router, step_run
   notify               ← handoff, pipeline
-  progress             ← audit, pipeline, session, step_run
+  progress             ← audit, pipeline, step_run
   store                ← audit, claims, handoff, ledger, notify, pipeline, router, step_run
 
 [L4]
@@ -91,7 +91,6 @@ graph TD
     store --> audit
     store --> claims
     build_system --> compiler
-    ledger --> compiler
     build_system --> envelope
     build_system --> executor
     code_anchors --> executor
@@ -136,8 +135,6 @@ graph TD
     envelope --> runner_dual
     executor --> runner_dual
     runner --> runner_dual
-    claims --> session
-    progress --> session
     audit --> step_run
     build_system --> step_run
     claims --> step_run
@@ -154,11 +151,7 @@ graph TD
 
 ## 三、层序检查
 
-**发现未登记的越层依赖**（新增即回归）：
-
-- compiler(L1) 依赖了更高层 ledger(L3)
-- session(L1) 依赖了更高层 progress(L3)
-- session(L1) 依赖了更高层 claims(L3)
+无未登记的越层依赖。
 
 ### 刻意保留（不算债务）
 

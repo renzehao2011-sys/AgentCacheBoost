@@ -68,6 +68,33 @@ def bootstrap() -> None:
                                     encoding="utf-8")
 
 
+def session_io():
+    """把 progress / claims 包成 session.L3IO（L5 组装 L1+L3，方向正确）。"""
+    import claims as C
+
+    class _IO:
+        from_claims = staticmethod(P.from_claims)
+        write = staticmethod(P.write)
+        takeover_ok = staticmethod(P.takeover_ok)
+        count_backed = staticmethod(lambda conn: C.count(conn, C.BACKED))
+
+    return _IO()
+
+
+def _compile_and_record(conn, task: str, **kw) -> dict:
+    """编译 + 记账。原 compiler.compile_and_record 搬到这里。
+
+    为什么搬：compiler 是 L1（自然语言 → IR），记账是 L3（ledger）。
+    焊在一起会让 compiler.py 顶层 import ledger，依赖图上出现 L1→L3 的边。
+    """
+    ir = compiler.compile_intent(task, **kw)
+    ledger.record_run(conn, intent=ir["intent"], mandate_id=ir["mandate"]["id"],
+                      tokens_in=len(task) // 4 + 40, tokens_out=90,
+                      hit_rate=0.0, verify="IR", slot="-",
+                      model=ir["compiled_by"], kind="compile")
+    return ir
+
+
 def run_once(quiet: bool = False, model: str | None = None) -> int:
     log = (lambda s: None) if quiet else (lambda s: print(s))
     bootstrap()
@@ -81,7 +108,7 @@ def run_once(quiet: bool = False, model: str | None = None) -> int:
     log(f"[0] self-check ok | db={db.name} | offline={llm.offline()}")
 
     # 1. 编译器（MiMo 档）：自然语言 → IR
-    ir = compiler.compile_and_record(conn, TASK)
+    ir = _compile_and_record(conn, TASK)
     log(f"[1] IR intent={ir['intent']} risk={ir['mandate']['risk']} "
         f"paths={ir['scope']['paths']} accept={ir['accept']} on_fail={ir['on_fail']} "
         f"by={ir['compiled_by']}")

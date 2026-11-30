@@ -104,7 +104,8 @@ def test_session_export_at_70_percent(tmp_path):
     import store
     conn = store.connect(tmp_path / "app.db")
     p = _prog()
-    out = session.export_state(conn, tmp_path, p, 0.82)
+    import pipeline
+    out = session.export_state(conn, tmp_path, p, 0.82, io=pipeline.session_io())
     assert out["exported"] and out["bytes"] <= P.MAX_BYTES
     assert out["pinned"].startswith("hash:")
     assert out["takeover_ok"] and out["actions_to_takeover"] == 3
