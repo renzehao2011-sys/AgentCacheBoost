@@ -146,7 +146,16 @@ def drive(*, root: str | Path, task: str, ir: dict, mandate: dict, slot: str,
     empty_streak = 0
     used_retry = 0
 
-    for n in range(1, max_turns + 1):
+    # effective 只数「有效轮」：bad_source（模型写了违规代码）回填后原地重试，
+    # 不消耗预算。实测加了改动范围检查后，bad_source 会占掉一半轮次，
+    # 导致检查的收益被轮次成本吃掉（g16 2/3→1/3）。
+    # 防死循环：bad_retry 超过 MAX_BAD_RETRY 就中止。
+    n = 0
+    effective = 0
+    bad_retry = 0
+    while effective < max_turns:
+        n += 1
+        effective += 1
         ctx = {k: v for k, v in obs_ctx.items() if k != "__same__"}
         ctx_delta: dict = {}
         if ctx:
@@ -304,8 +313,16 @@ def drive(*, root: str | Path, task: str, ir: dict, mandate: dict, slot: str,
                 res.turns.append(Turn(n, "unsupported", detail=str(exc)[:80]))
                 continue
             except ValueError as exc:
-                # 文件已被写坏：回填给模型，让它先修好再改函数
-                res.turns.append(Turn(n, "bad_source", detail=str(exc)[:120]))
+                # 文件已被写坏 / 越界改动：回填给模型，让它先修好再改函数。
+                # 这次不算有效轮（effective 退回），但 bad_retry 计一次防死循环。
+                effective -= 1
+                bad_retry += 1
+                res.turns.append(Turn(n, "bad_source_retry",
+                                      detail=f"{str(exc)[:130]}（第 {bad_retry} 次，不占预算轮）"))
+                if bad_retry > MAX_BAD_RETRY:
+                    res.aborted = "E_BAD_SOURCE"
+                    res.verify = "FAIL(E_BAD_SOURCE)"
+                    return res
                 continue
             except FileNotFoundError as exc:
                 # 路径打错（实测出现过 src/coupons.py）—— 报回去让它改，别让整条闭环崩掉
@@ -335,7 +352,21 @@ def drive(*, root: str | Path, task: str, ir: dict, mandate: dict, slot: str,
     return res
 
 
-BIG_FILE_LINES = 150   # 过了这个行数，整份重写在输出预算里写不完
+BIG_FILE_LINES = 150
+MAX_BAD_RETRY = 3
+
+
+def guard_budget(task: str, base: int = 6) -> int:
+    """带改动范围检查的任务多给 2 轮。
+
+    检查会消耗一次回填（bad_source → 模型重写一遍），而 max_turns=6 不宽裕。
+    实测 g16 因此 2/3→1/3、g05 1/3→0/3：检查的收益被轮次成本吃掉了。
+    多 2 轮补回这次消耗。
+
+    任务本身要求改签名（含「参数」「签名」）时不加——那时检查根本不触发。
+    """
+    needs_guard = not (("参数" in task) or ("签名" in task))
+    return base + 2 if needs_guard else base        # 同一轮内最多容忍 3 次越界改动，第 4 次中止防死循环   # 过了这个行数，整份重写在输出预算里写不完
 
 
 def _should_detail(obs_ctx: dict, target: str) -> bool:

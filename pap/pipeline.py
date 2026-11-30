@@ -151,7 +151,8 @@ def run_once(quiet: bool = False, model: str | None = None) -> int:
                            call=lambda s_, u_, m_: {"text": llm.call(model, s_.encode(),
                                                                       u_ + fmt_hint, m)["text"]},
                            test_path="tests/test_coupon.py", model=model,
-                           max_turns=int(mandate.get("budget", {}).get("steps", 6) or 6),
+                           max_turns=runner.guard_budget(
+                               TASK, int(mandate.get("budget", {}).get("steps", 6) or 6)),
                            dry_run=False)
         log(f"[4] 执行体 model={model} verify={res.verify} turns={[t.kind for t in res.turns]} "
             f"fmt_errors={res.fmt_errors} obs_rounds={res.obs_rounds} aborted={res.aborted}")

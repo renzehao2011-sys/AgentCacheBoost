@@ -193,13 +193,13 @@ class Worker:
         if new_fn is None:
             raise ValueError(
                 f"你写的代码里没有 def {name} —— 任务要求修改它，不是改名或删除。"
-                f"请保持函数名不变。")
+                f"请保持函数名 `{name}` 不变，只改函数体内的实现。")
         if not allow_signature_change and _signature(new_fn) != _signature(node):
             before = _signature(node)
             after = _signature(new_fn)
             raise ValueError(
                 f"{name} 的参数列表被改了：{before[0]} → {after[0]}。"
-                f"任务没有要求改签名，改动范围应只限于函数体。")
+                f"任务没有要求改签名。请保持原签名 {before[0]} 不变，只改函数体里的实现。")
 
         lines = old.splitlines(True)
         start = min([d.lineno for d in node.decorator_list] + [node.lineno]) - 1
@@ -210,7 +210,8 @@ class Worker:
             # 例如 20 行的函数被 6 行取代 —— 多半是「顺手简化」，会把别人的分支删掉。
             raise ValueError(
                 f"{name} 原来 {removed} 行，你只写了 {added} 行。"
-                f"如果只是改其中一处，请保留其余部分，不要整份重写。")
+                f"如果只是改其中一处，请保留其余部分，不要整份重写。"
+                f"（提示：在原文基础上改，而不是重新写一遍。）")
         text = "".join(lines[:start]) + body + "".join(lines[end:])
         diff = "".join(difflib.unified_diff(
             old.splitlines(True), text.splitlines(True),

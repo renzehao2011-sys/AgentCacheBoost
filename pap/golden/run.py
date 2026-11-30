@@ -66,7 +66,7 @@ def run_case(case: dict, idx: int, total: int) -> dict:
         # 4 execute（单条抛异常也要留记录：网络抖动不该让整批 20 条白跑）
         res = runner.drive(root=d, task=case["task"], ir=ir, mandate=mandate, slot="v_project",
                            call=lambda s, u, m: {"text": llm.call(MODEL, s.encode(), u + HINT, m)["text"]},
-                           test_path="tests/test_case.py", model=MODEL, max_turns=6, dry_run=False)
+                           test_path="tests/test_case.py", model=MODEL, max_turns=runner.guard_budget(task), dry_run=False)
         rec["execute"] = (f"turns={len(res.turns)} [{','.join(t.kind for t in res.turns)}] "
                           f"fmt={res.fmt_errors} abort={res.aborted or '-'}")
 
