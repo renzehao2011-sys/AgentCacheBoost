@@ -38,7 +38,7 @@
 
 [L5]
   gate_selfcheck       ← （入口，无人依赖）
-  pipeline             ← router
+  pipeline             ← （入口，无人依赖）
   regress              ← （入口，无人依赖）
   step_run             ← （入口，无人依赖）
 
@@ -128,7 +128,6 @@ graph TD
     claims --> router
     envelope --> router
     ledger --> router
-    pipeline --> router
     store --> router
     build_system --> runner
     envelope --> runner
@@ -155,12 +154,14 @@ graph TD
 
 ## 三、层序检查
 
-发现越层依赖：
+**发现未登记的越层依赖**（新增即回归）：
 
 - compiler(L1) 依赖了更高层 ledger(L3)
-- router(L1) 依赖了更高层 pipeline(L5)
-- router(L1) 依赖了更高层 claims(L3)
-- router(L1) 依赖了更高层 ledger(L3)
-- router(L1) 依赖了更高层 store(L3)
-- session(L1) 依赖了更高层 claims(L3)
 - session(L1) 依赖了更高层 progress(L3)
+- session(L1) 依赖了更高层 claims(L3)
+
+### 刻意保留（不算债务）
+
+- `router` → `claims`（L3）：Watchdog 判 drift 要读，刻意保留
+- `router` → `ledger`（L3）：Watchdog 判 drift 要读，刻意保留
+- `router` → `store`（L3）：Watchdog 判 drift 要读，刻意保留

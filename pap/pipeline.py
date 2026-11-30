@@ -223,7 +223,27 @@ def run_once(quiet: bool = False, model: str | None = None) -> int:
     return 0
 
 
+def demo() -> int:
+    """离线全链路演示（不联网、无密钥）。原 router._demo() 的入口搬到这里。
+
+    为什么搬：router 是 L1（路由决策），pipeline 是 L5（入口）。
+    L1 反过来调 L5 会让「改 L5 波及 L1」，也让 router 单测被迫拉起整条链路。
+    """
+    print("=== 1) 路由决策（不执行）===")
+    import router as R
+    import store
+    conn = store.connect(":memory:")
+    r = R.Router(conn)
+    d = r.dispatch(R.Event(thread_id="demo", path="src/demo.py", intent="mutate"))
+    print(f"verdict={d.verdict} reason={d.reason or '-'}")
+    conn.close()
+    print("\n=== 2) 全链路 ===")
+    return run_once()
+
+
 if __name__ == "__main__":
+    if "--demo" in sys.argv:
+        sys.exit(demo())
     _model = None
     for _a in sys.argv[1:]:
         if _a.startswith("--model"):

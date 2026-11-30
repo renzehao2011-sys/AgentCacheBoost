@@ -211,8 +211,14 @@ def _tokens(meta: dict) -> tuple[int, int]:
 # ── 离线全链路演示（不联网、无密钥）──────────────────────────
 
 def _demo() -> int:
-    from pipeline import run_once                      # 避免循环导入
-    return run_once()
+    """演示入口已移到 pipeline.demo() —— router 不 import 任何上层模块。
+
+    原先这里 from pipeline import run_once，让 L1 反向依赖 L5（越层）。
+    迁走后 router.py 的 import 里没有任何 L3/L4/L5 模块，只有 claims/ledger/store
+    ——那三条是 Watchdog 判 drift 真的要读的，刻意保留（见 docs/DEPENDENCY.md）。
+    """
+    print("router demo 已移到 pipeline.demo()，请运行：python3 pipeline.py --demo")
+    return 0
 
 
 if __name__ == "__main__":

@@ -74,12 +74,21 @@ def ascii_graph(edges):
     return "\n".join(lines)
 
 
+# 刻意保留的越层依赖：Watchdog 判 drift 必须读 claims/ledger/store，
+# 硬拆会把 dispatch 变成空壳。只保留这三条，新增即视为回归。
+INTENTIONAL = {
+    ("router", "claims"), ("router", "ledger"), ("router", "store"),
+}
+
+
 def violations(edges):
     """同层或反向依赖（高层被低层依赖）都算可疑，L0 被依赖是正常的。"""
     bad = []
     for m, deps in edges.items():
         for d in deps:
             if ORDER.index(LAYERS[d]) > ORDER.index(LAYERS[m]):
+                if (m, d) in INTENTIONAL:
+                    continue
                 bad.append(f"{m}({LAYERS[m]}) 依赖了更高层 {d}({LAYERS[d]})")
     return bad
 
@@ -93,10 +102,14 @@ def main():
            "## 二、依赖图", "", mermaid(edges), ""]
     bad = violations(edges)
     doc += ["## 三、层序检查", ""]
+    kept = [f"- `{m}` → `{d}`（{LAYERS[d]}）：Watchdog 判 drift 要读，刻意保留"
+            for (m, d) in sorted(INTENTIONAL) if d in edges.get(m, ())]
     if bad:
-        doc += ["发现越层依赖：", ""] + [f"- {b}" for b in bad]
+        doc += ["**发现未登记的越层依赖**（新增即回归）：", ""] + [f"- {b}" for b in bad]
     else:
-        doc += ["无越层依赖 —— 高层依赖低层，没有反向。"]
+        doc += ["无未登记的越层依赖。"]
+    if kept:
+        doc += ["", "### 刻意保留（不算债务）", ""] + kept
     (ROOT / "docs" / "DEPENDENCY.md").write_text("\n".join(doc) + "\n", encoding="utf-8")
     print(f"生成 docs/DEPENDENCY.md：{len(edges)} 模块，{sum(len(v) for v in edges.values())} 条边")
     if bad:
