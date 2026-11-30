@@ -71,6 +71,15 @@ def parse_need(text: str) -> list[str]:
     return [m.group(1) for m in OBS_RE.finditer(text)]
 
 
+def _clean_func(name: str) -> str:
+    """把 `#/stack` 和 `#stack` 统一成 `stack`。
+
+    实测模型两种写法都会用：`- mut: src/coupon.py#/stack` 与 `#stack`。
+    只认后者会把合法请求记成 unsupported（g16 因此白丢两轮）。
+    """
+    return name.lstrip("/")
+
+
 def parse_mut_set(text: str) -> list[tuple[str, str, dict]]:
     env = _safe_env(text)
     body = "\n".join(env.delta) if env else text
@@ -301,7 +310,9 @@ def drive(*, root: str | Path, task: str, ir: dict, mandate: dict, slot: str,
                 # 任务文本里出现「参数」「签名」= 它本来就要求改签名（如 g11「增加 sorted 参数」）。
                 # 不加这个判断，检查会把合法改动一起拦住 —— 实测 g11 因此从 2/3 掉到 0/3。
                 _allow_sig = ("参数" in task) or ("签名" in task)
-                act = worker.replace_function(path, fname, src, dry_run=dry_run,
+                # 模型会写 `#/stack`（带斜杠）：parse 层保留斜杠用于分流
+                # （ptr.startswith("/") 才认作函数替换），这里才去掉。
+                act = worker.replace_function(path, _clean_func(fname), src, dry_run=dry_run,
                                               allow_signature_change=_allow_sig)
                 applied_any = applied_any or bool(act.get("applied"))
             except PermissionError:

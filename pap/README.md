@@ -1535,6 +1535,40 @@ g12 = 0/3，**检查拦住的是破坏，拦不住的是能力**：
 
 这条符合 v0.9 的判断：**范围失控可拦，内容能力不可拦。**
 
+## 0.45 抓到一个真 bug，但修完 g16 仍是 0/3
+
+追查「空代码块」时抓到的：
+
+```
+模型写：  - mut: src/coupon.py#/stack      ← 带斜杠
+runner：  PY_MUT_RE 捕获 /stack → replace_function(func="/stack") → 找不到函数
+```
+
+**这是解析 bug，不是模型能力问题。** 已修（`_clean_func` 只在调用处去斜杠，
+parse 层保留斜杠——因为 `ptr.startswith("/")` 正是「函数替换 vs JSON pointer」的分流条件，
+我第一次改错了位置，把斜杠在 parse 层去掉，导致所有 mut 都走了整份写入，测试立刻抓到）。
+
+### 但修完 g16 是 0/3（3 次）
+
+比修之前（1/3）还低。三次的 turns：
+
+```
+1  turns=7  [observe×5, unsupported, mutate]         ← 观察 5 轮才动手
+2  turns=8  [observe,observe,unsupported,mutate,...]
+3  turns=13 [observe×3,bad_source_retry×2,mutate,...] ← 13 轮
+```
+
+**新的主因是「观察过量」**：模型对同一个文件反复 observe，把预算烧在观察上。
+`observe_repeat=2` 的拦截存在，但拦完它还在观察。
+
+### 诚实的判断
+
+- `#/stack` 解析 bug 是**真 bug**，修了是对的，但**不改变通过率**
+- g16 的失败已经从「越界改动」转到「观察效率 + 内容质量」
+- 这三次里 0/3 ≠ 比 1/3 更差，**3 次采样的噪声大于差异**（e03 那类错误）
+
+**不把这算成回归。** 但也不能算改进。
+
 ## 1.1 A / B 层边界（先隔离，后删除）
 
 不靠目录位置，靠**依赖方向**，由 `tests/test_layer_boundary.py` 强制：
