@@ -353,7 +353,7 @@ def drive(*, root: str | Path, task: str, ir: dict, mandate: dict, slot: str,
 
 
 BIG_FILE_LINES = 150
-MAX_BAD_RETRY = 3
+MAX_BAD_RETRY = 5        # 同一轮内最多容忍 5 次越界改动。3 太紧：g12 连拦 3 次「大幅删减」后直接中止
 
 
 def guard_budget(task: str, base: int = 6) -> int:

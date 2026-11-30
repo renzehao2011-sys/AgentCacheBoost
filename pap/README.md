@@ -1499,6 +1499,42 @@ empty
 
 这条留给 v1.1（如果要碰输出预算）。
 
+## 0.44 T6：g12 实测 0/3 —— 检查拦住了，但这也说明它是能力问题
+
+g12 的任务是 L3 级：**保留 25 行 stack 的结构，只把 pct 券的取整从向下取整改成四舍五入**。
+
+实测 3 次全失败，但失败方式很有信息量：
+
+```
+1 FAIL  turns=6  [observe,observe,observe,mutate,mutate,mutate]        ← 没触发检查，纯改错
+2 FAIL  turns=10 [observe,observe,mutate,unsupported,mutate,...]        ← 空代码块
+3 FAIL  turns=11 [observe,observe,fmt_error,unsupported,mutate,
+                  bad_source_retry,mutate,bad_source_retry,mutate,
+                  bad_source_retry,mutate]                              ← 连拦 3 次删减
+```
+
+### 两个发现
+
+**1. 「大幅删减」检查真的有效。** 第 3 次连续触发 3 次：
+```
+bad_source_retry: stack 原来 25 行，你只写了 11 行。
+bad_source_retry: stack 原来 25 行，你只写了 7 行。
+bad_source_retry: stack 原来 25 行，你只写了 12 行。
+```
+**模型三次都想整份重写，三次都被拦下，一次都没写进文件。** 这是检查在起作用。
+
+**2. 但顺带暴露了我给的上限太紧。** `MAX_BAD_RETRY=3` 让第 3 次直接中止（E_BAD_SOURCE）。
+已改成 5 —— 3 次恰好卡在 g12 的典型重试次数上，等于把「检查拦住了」变成「任务失败」。
+
+改完后重跑，仍是 0/3，但第 3 次能跑到 3 次拦截后继续尝试，不再是中止。
+
+### 结论
+
+g12 = 0/3，**检查拦住的是破坏，拦不住的是能力**：
+模型能在被拦后继续尝试，但它始终写不出「保留 25 行结构 + 只改一处取整」的版本。
+
+这条符合 v0.9 的判断：**范围失控可拦，内容能力不可拦。**
+
 ## 1.1 A / B 层边界（先隔离，后删除）
 
 不靠目录位置，靠**依赖方向**，由 `tests/test_layer_boundary.py` 强制：
