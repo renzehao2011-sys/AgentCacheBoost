@@ -135,6 +135,66 @@ class Worker:
         return {"applied": True, "diff": diff, "stat": stat,
                 "hash": hashlib.sha256(p.read_bytes()).hexdigest()[:12]}
 
+    def set_docstring(self, target: str, name: str, new_doc: str,
+                      dry_run: bool = True) -> dict:
+        """只换函数的 docstring，函数体一个字节不动。
+
+        为什么需要它：任务说「补 docstring」时，模型会直接给一段 docstring 字符串
+        （而不是整个 def）。实测 g16 三次里有两次是这样 —— 那时用 replace_function
+        会判「没有 def」，把正确意图当成格式错误，白烧两轮。
+        """
+        path = self.root / target
+        old = path.read_text(encoding="utf-8")
+        try:
+            tree = ast.parse(old)
+        except SyntaxError as exc:
+            raise ValueError(f"{target} 本身不是合法 Python：{exc.msg}") from exc
+        fn = _find_function(tree, name)
+        if fn is None:
+            raise ValueError(f"{target} 里没有 def {name}")
+
+        doc = new_doc.strip()
+        for q in ('"""', "'''"):
+            if doc.startswith(q) and doc.endswith(q) and len(doc) > 5:
+                doc = doc[3:-3].strip()
+        if not doc:
+            raise ValueError(f"{name} 的新 docstring 是空的")
+
+        lines = old.splitlines(True)
+        b0 = fn.body[0]
+        has_doc = (isinstance(b0, ast.Expr) and isinstance(b0.value, ast.Constant)
+                   and isinstance(b0.value.value, str))
+        if has_doc:
+            start, end = b0.lineno - 1, b0.end_lineno
+            indent = " " * b0.col_offset
+        else:
+            start = end = fn.body[0].lineno - 1
+            indent = " " * fn.body[0].col_offset
+
+        quoted = '"""'
+        body = f"{indent}{quoted}\n" + "".join(
+            f"{indent}{ln}\n" if ln.strip() else "\n" for ln in doc.splitlines()) + f"{indent}{quoted}\n"
+        text = "".join(lines[:start]) + body + "".join(lines[end:])
+
+        try:
+            new_tree = ast.parse(text)
+        except SyntaxError as exc:
+            raise ValueError(f"{name} 改完不是合法 Python：{exc.msg}") from exc
+        new_fn = _find_function(new_tree, name)
+        if new_fn is None:
+            raise ValueError(f"改完找不到 def {name}")
+        if _signature(new_fn) != _signature(fn):
+            raise ValueError(f"{name} 的签名被改了，但这次只该换 docstring")
+
+        diff = "".join(difflib.unified_diff(
+            old.splitlines(True), text.splitlines(True),
+            fromfile=f"a/{target}", tofile=f"b/{target}"))
+        if not dry_run:
+            path.write_text(text, encoding="utf-8")
+        return {"applied": True, "stat": _stat(old, text),
+                "hash": hashlib.sha256(text.encode()).hexdigest()[:12],
+                "diff": diff, "docstring_only": True}
+
     def replace_function(self, target: str, name: str, new_src: str,
                          dry_run: bool = True, allow_signature_change: bool = False) -> dict:
         """只替换一个函数的源码，文件其余字节原样保留。

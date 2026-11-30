@@ -94,6 +94,16 @@ def parse_mut_set(text: str) -> list[tuple[str, str, dict]]:
     return out
 
 
+def extract_any_code(text: str) -> str:
+    """提取任意代码块，不要求含 def。
+
+    用于 docstring：任务说「补 docstring」时模型会给一段字符串，
+    extract_code 因为找不到 def 返回空，把正确意图判成 no_code（实测 g16 两次）。
+    """
+    blocks = re.findall(r"^```(?:\w+)?[ \t]*\n(.*?)^```", text, re.S | re.M)
+    return max(blocks, key=len) if blocks else ""
+
+
 def extract_code(text: str) -> str:
     blocks = re.findall(r"^```(?:\w+)?[ \t]*\n(.*?)^```", text, re.S | re.M)
     good = [b for b in blocks if re.search(r"^(def |class )", b, re.M)]
@@ -173,6 +183,8 @@ def drive(*, root: str | Path, task: str, ir: dict, mandate: dict, slot: str,
             ctx_delta["verify"] = last_verify      # 上一轮测挂了什么，比「你错了」有用
         if expand:
             ctx_delta["delta"] = list(expand)      # 展开正文放段尾，不占 obs 的位置
+        if obs_ctx.get("__refuse__"):
+            ctx_delta["refuse"] = obs_ctx.pop("__refuse__")
         user = bs.build_user({**ir, "task": task}, ctx_delta or None)
         # 超大文件禁止整份重写：模型写不完全部（185 行实测输出被预算截断，函数直接丢）。
         # 这条住 user，不进 system —— system 段字节锁定的红线不动。
@@ -221,17 +233,19 @@ def drive(*, root: str | Path, task: str, ir: dict, mandate: dict, slot: str,
             same = obs_ctx.get("__same__", {}).get(needs[0], 0) + 1
             obs_ctx.setdefault("__same__", {})[needs[0]] = same
             if same > int(quirk.get("observe_repeat", 2)):
-                # 观察循环：再等下去就是烧钱，逼它出 mut
-                res.turns.append(Turn(n, "observe_loop", detail=f"{needs[0]} 已观察 {same - 1} 次"))
+                # 硬上限：同一目标观察满 2 次后**不再执行 observe**。
+                # 原实现拦完还是执行了（"观察循环"只是换个名字），实测 g16 连观察 5 轮，
+                # 预算全烧在观察上，动手时只剩 2 轮。
+                refuse_target = needs[0]
+                obs_ctx["__refuse__"] = refuse_target
+                res.turns.append(Turn(n, "observe_refused",
+                                      detail=f"{refuse_target} 已观察 {same - 1} 次，本轮不再观察；"
+                                             f"必须给出 mut 或说明做不了"))
                 if same > 2 * int(quirk.get("observe_repeat", 2)):
                     res.aborted = "E_OBSERVE_LOOP"
                     res.verify = "FAIL(E_OBSERVE_LOOP)"
                     return res
-                for target in needs:
-                    o = worker.observe(target, detail=_should_detail(obs_ctx, target))
-                    obs_ctx[target] = _obs_ctx(o, root / target)
-                    if o.text:
-                        expand[target] = o.text
+                empty_streak += 1
                 continue
             for target in needs:
                 o = worker.observe(target, detail=_should_detail(obs_ctx, target))
@@ -246,6 +260,13 @@ def drive(*, root: str | Path, task: str, ir: dict, mandate: dict, slot: str,
         code = extract_code(text)
         muts = parse_mut_set(text)
         if not code and not muts:
+            # 写了 mut 但一行都解析不出来 = 格式错，不是「什么都没写」。
+            # 这两种回填给模型的话术完全不同：格式错要告诉他正确写法，空的要催他输出。
+            if re.search(r"^\s*-\s*mut:", text, re.M):
+                res.turns.append(Turn(n, "bad_mut_form",
+                                      detail="mut 行解析不出目标。正确写法："
+                                             "`- mut: src/x.py#/func` 或 `- mut: cfg.json#/a/b set 1`"))
+                continue
             empty_streak += 1
             res.turns.append(Turn(n, "empty", detail="无 mut / 无代码块"))
             if empty_streak >= 3:
@@ -263,8 +284,10 @@ def drive(*, root: str | Path, task: str, ir: dict, mandate: dict, slot: str,
                    if p_.endswith(".py") and ptr.startswith("/")]
         if not code and not cfg_muts and not py_muts:
             empty_streak += 1
-            res.turns.append(Turn(n, "unsupported",
-                                  detail="mut 只支持结构化配置与 .py 的函数替换；其余要用代码块"))
+            res.turns.append(Turn(n, "bad_mut_form",
+                                  detail=f"不认识的 mut 形式（code={len(code)}B）。"
+                                         f"只支持 <path>.py#<func> 或 <path>#<jsonptr> set <json>，"
+                                         f"源码改动必须附 ```python 代码块"))
             if empty_streak >= 3:
                 res.aborted = "E_UNSUPPORTED"
                 res.verify = "FAIL(E_UNSUPPORTED)"
@@ -301,9 +324,37 @@ def drive(*, root: str | Path, task: str, ir: dict, mandate: dict, slot: str,
         for path, pointer, value in py_muts:
             fname = pointer.lstrip("/").split("/")[0]
             src = code or ""
+            # `#stack.__doc__` / `#/stack.__doc__`：只换 docstring，函数体不动。
+            # 先于 no_code 判定处理 —— 这类请求本身就不该带 def。
+            if fname.endswith("__doc__"):
+                base = fname.split(".")[0]
+                doc_src = src or extract_any_code(text)
+                if not doc_src.strip():
+                    res.turns.append(Turn(n, "no_code",
+                                          detail=f"{path}#{fname} 没给 docstring 内容"))
+                    empty_streak += 1
+                    continue
+                try:
+                    act = worker.set_docstring(path, base, doc_src, dry_run=dry_run)
+                    applied_any = applied_any or bool(act.get("applied"))
+                    res.turns.append(Turn(n, "mutate_doc", detail=f"{base} 的 docstring 已换"))
+                    continue
+                except ValueError as exc:
+                    res.turns.append(Turn(n, "no_doc_target", detail=str(exc)[:120]))
+                    continue
             if not src.strip():
-                res.turns.append(Turn(n, "unsupported",
-                                      detail=f"{path}#{fname} 没有代码块，函数源码为空"))
+                # 模型会用 `#stack.__doc__` 表达「改 docstring」。那不是函数名，
+                # 提示语不能说「把 stack.__doc__ 的源码放进代码块」（实测 8 次都这么失败）。
+                if "." in fname:
+                    base = fname.split(".")[0]
+                    res.turns.append(Turn(n, "no_code",
+                                          detail=f"{path}#{fname} 是属性不是函数。改 docstring 也要"
+                                                 f"给整个 def {base} 的完整源码（docstring 写在函数体第一行），"
+                                                 f"不要只给属性值"))
+                else:
+                    res.turns.append(Turn(n, "no_code",
+                                          detail=f"{path}#{fname} 收到了 mut 但没有代码块——"
+                                                 f"请把 def {fname} 的完整源码放进 ```python 块"))
                 empty_streak += 1
                 continue
             try:
@@ -321,7 +372,8 @@ def drive(*, root: str | Path, task: str, ir: dict, mandate: dict, slot: str,
                 res.verify = "FAIL(E_NOT_ALLOWED)"
                 return res
             except KeyError as exc:
-                res.turns.append(Turn(n, "unsupported", detail=str(exc)[:80]))
+                res.turns.append(Turn(n, "no_such_func",
+                                      detail=f"{path} 里没有 {fname}：{str(exc)[:60]}"))
                 continue
             except ValueError as exc:
                 # 文件已被写坏 / 越界改动：回填给模型，让它先修好再改函数。

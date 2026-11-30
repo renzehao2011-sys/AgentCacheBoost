@@ -1569,6 +1569,99 @@ parse 层保留斜杠——因为 `ptr.startswith("/")` 正是「函数替换 vs
 
 **不把这算成回归。** 但也不能算改进。
 
+## 0.46 v1.1 第一轮：E2 分清、E1 生效，但通过率还是 0/3
+
+### E2 —— 三种失败分开了（达成）
+
+原来 `unsupported` 一句话盖住三种完全不同的错。现在：
+
+| kind | 含义 | 提示语 |
+|---|---|---|
+| `bad_mut_form` | DELTA 里有 `mut:` 但一行都解析不出 | 给正确写法 |
+| `no_code` | 收到了 mut 但没有代码块 | 要完整函数源码 |
+| `no_such_func` | 函数不存在 | 指出路径 |
+
+**当场抓到一个语义错**：模型写 `- mut: src/coupon.py#stack.__doc__`，runner 把它当函数名，
+提示语还在说「请把 stack.__doc__ 的完整源码放进代码块」——`stack.__doc__` 根本不是函数。
+已改成：含 `.` 的属性路径 → 「改 docstring 也要给整个 `def stack` 的完整源码」。
+
+真模型 8 次 `no_code`，其中 1 次就是这个属性写法。
+
+### E1 —— 观察从 5 次降到 2 次（达成）
+
+原实现的「观察循环」只是换了个名字，拦完还是执行了 observe。改成硬上限：**同一目标满 2 次就拒绝执行**，
+并把 `refuse=` 回填进 user 段。
+
+实测三次 g16 的 turns：
+
+```
+1 turns=10 [observe,observe,no_code,mutate,no_code,mutate,no_code,mutate,no_code,mutate]
+2 turns=6  [observe,observe,mutate,mutate,observe_refused,empty]
+3 turns=7  [observe,empty,observe,no_code,mutate,mutate,mutate]
+```
+
+**观察次数 5 → 2，`observe_refused` 正常触发。**
+
+### 但 g16 仍是 0/3
+
+目标 ≥1/3，实测 0/3。**未达标。**
+
+失败主因转移到了 `no_code`：模型写 `- mut: src/coupon.py#/stack` 却**不给代码块**。
+这是 E3（内容质量）之前的一道坎——它连源码都没写出来，谈不上写得对不对。
+
+### 判据之外的一句
+
+E1 和 E2 都按清单做到了，但**清单的完成判据是 g16 ≥1/3，这条没达到，所以 E1 不算完成**。
+机制达成 ≠ 目标达成，这条不能混。
+
+## 0.47 E3：支持 docstring 单独替换，g16 从 0/3 到 1/3
+
+### 抓到的真问题
+
+g16 反复 `no_code`，抓原始输出发现：**模型给的是 docstring 字符串，不是整个 def**。
+
+```python
+"""
+Parameters
+----------
+*coupons
+    Coupons to combine, consumed in the order supplied.
+"""
+```
+
+`extract_code` 要求代码块里有 `def`，所以返回空 → 判 `no_code`。**但模型意图是对的**：
+任务就是「补 docstring」，它当然只给 docstring。
+
+### 改法
+
+新增 `executor.Worker.set_docstring()`：
+
+- 用 AST 定位函数，只替换 docstring 那几行
+- 函数体、其它函数、签名**一个字节不动**（改完自检签名）
+- 自动剥掉模型自带的 `"""` 定界
+
+`runner` 里 `#/stack.__doc__` 这类属性路径**先于 no_code 判定**处理，
+用 `extract_any_code()`（不要求 `def`）取内容。
+
+### 实测
+
+g16 三次：
+
+```
+1 turns=8 FAIL  [observe,observe,no_code,mutate,no_code,mutate,bad_mut_form,mutate]
+2 turns=9 FAIL  [observe,observe,no_code,no_code,mutate×3,no_code,mutate]
+3 turns=4 PASS  [observe,mutate,observe,mutate]      ← 4 轮就过了
+```
+
+**0/3 → 1/3。** 目标是 ≥3/5（5 次），现在只有 3 次数据，**未达标**。
+
+### 这条改动的意义
+
+它不是「调参」，是**让协议接受模型真实的表达方式**：
+模型用 `#stack.__doc__` 表达「改 docstring」，这是合理写法，之前被当成格式错误。
+
+`test_end_to_end_docstring_mut` 锁死这条路径：`#/stack.__doc__` + 纯 docstring 代码块 → PASS。
+
 ## 1.1 A / B 层边界（先隔离，后删除）
 
 不靠目录位置，靠**依赖方向**，由 `tests/test_layer_boundary.py` 强制：
