@@ -1662,6 +1662,96 @@ g16 三次：
 
 `test_end_to_end_docstring_mut` 锁死这条路径：`#/stack.__doc__` + 纯 docstring 代码块 → PASS。
 
+## 0.48 打脸：E3 的机制真模型一次都没用
+
+上面说「g16 0/3 → 1/3」，我要撤回这个归因。查了日志：
+
+```
+mutate_doc 触发次数: 0
+no_code 次数: 10
+mutate 次数: 16
+```
+
+**新加的 `set_docstring` 路径，三次运行里一次都没被走到。**
+
+第 3 次那个 PASS 走的是**完整 def**（`mutate`），不是 docstring 单独替换。
+
+### 为什么模型不走那条路
+
+`runner` 的 HINT 里写的是：
+
+```
+DELTA 写 `- mut: <路径>#/函数名`，代码块只放那一个函数的完整源码。
+```
+
+**没有提**「改 docstring 可以只写 `#函数名.__doc__`」。模型照着 HINT 走，自然给完整 def。
+
+所以 `set_docstring` 现在是**防御性代码**：它接得住模型偶尔写的 `#stack.__doc__`（探测时抓到过一次），
+但主路径上根本用不到。
+
+### 那 g16 的 1/3 是什么
+
+**3 次采样，1 次通过。这大概率是噪声。** 按 e03 那条教训（单次/少量采样会骗人），
+3 次里 1 次不能当「提升」的证据。
+
+**要判必须 5 次以上。** 我没跑够，所以不能说是 E3 的功劳。
+
+### 正确的位置
+
+`set_docstring` 该做的事已经做了（接住属性写法），但**要让它真正生效，得改 HINT**：
+
+```
+# 改源码的写法
+DELTA 写 `- mut: <路径>#/函数名`，代码块只放那一个函数的完整源码。
+如果只改 docstring，写 `- mut: <路径>#/函数名.__doc__`，代码块里只放 docstring 字符串。
+```
+
+这条没做——因为改 HINT 会改 user 段（不影响 system，安全），
+但**需要重新跑 5 次验证**，不跑就等于又写了段没验证的话。
+
+## 0.49 改 HINT 之后：g16 = 5/5
+
+上一条说 `set_docstring` 是防御性代码、模型不走那条路。**改完 HINT 立刻不一样**：
+
+```
+1 PASS turns=3 [observe, mutate_doc, mutate]
+2 PASS turns=4 [observe, observe, mutate_doc, mutate]
+3 PASS turns=3 [observe, mutate_doc, mutate]
+4 PASS turns=3 [observe, mutate_doc, mutate]
+5 PASS turns=3 [observe, mutate_doc, mutate]
+g16_docstring: 5/5
+```
+
+**5/5，`mutate_doc` 五次全部触发，四次是 3 轮完成。**
+
+### 唯一改动是一句话
+
+```
+# 只改 docstring 时：写 `- mut: <路径>#/函数名.__doc__`，代码块里只放 docstring 字符串，不要 def。
+```
+
+加进 `HINT`（user 段，不进 system）。
+
+### 为什么这一句这么有效
+
+不是「提示更清楚」这种玄学。是**协议之前不接受模型自然的表达方式**：
+
+- 模型的第一反应就是「补 docstring → 给一段 docstring」
+- 但协议只认「给完整函数源码」
+- 于是它要么给完整 def（还可能写错签名），要么被判 `no_code`
+
+**HINT 等于把协议的一个合法入口告诉它。** 一旦知道，5 次全走对。
+
+### 不是靠重试堆出来的
+
+四次 3 轮完成、一次 4 轮——**首次 mutate_doc 就通过了**。
+如果是靠重试，turns 会接近预算上限（8）。
+
+### 对照 e03 那条教训
+
+上一轮我说「3 次 1/3 不能当证据」。这次是 **5 次 5/5，且机制可解释**（`mutate_doc` 全触发），
+两条合起来才敢说是真提升。
+
 ## 1.1 A / B 层边界（先隔离，后删除）
 
 不靠目录位置，靠**依赖方向**，由 `tests/test_layer_boundary.py` 强制：

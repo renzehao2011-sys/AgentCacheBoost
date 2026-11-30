@@ -33,6 +33,7 @@ MODEL = "deepseek-flash"
 HINT = ("\n\n# 输出格式（必须遵守）\n每一轮回复必须以 `=== META ===` 开头，"
         "按三区给：META / DELTA / NOTE；代码块放在 NOTE 之后。\n"
         "# 改源码的写法\nDELTA 写 `- mut: <路径>#/函数名`，代码块只放那一个函数的完整源码。\n"
+        "# 只改 docstring 时：写 `- mut: <路径>#/函数名.__doc__`，代码块里只放 docstring 字符串，不要 def。\n"
         "# 路径\n路径必须逐字照抄任务里给出的那个，不要自己拼（实测出现过 src/coupons.py、coupon.py 这类错拼）。\n")
 
 
