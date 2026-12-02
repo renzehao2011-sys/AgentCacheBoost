@@ -1889,6 +1889,68 @@ g05/g11 各 3 次，g16 5 次。按 e03 的教训，3 次只能算初步信号�
 
 F1 要改成对这 4 条做上限探测。
 
+## 0.53 一条回填缺失，四条从 0/3 翻到 3/3
+
+你问「金标设计有没有逻辑缺陷」。逐条验了一遍：**金标自洽，缺陷在 runner。**
+
+### 金标是对的
+
+| 条 | base 现状 | 断言 | 手算结果 |
+|---|---|---|---|
+| g01 | 有 `max(0,total)`，无 threshold 分支 | `stack(150,[threshold])=130` | ✅ 对 |
+| g03 | **没有** `max(0,total)` | `stack(100,[amount150])=0` | ✅ 对 |
+| g04 | pct 用 `/100`（float） | `isinstance(...,int)` | ✅ 对 |
+| g17 | `list[int]` 接口直接减 | `stack(100,[30×4])=0` | ✅ 对 |
+
+四条都能改对，`check_base_state` 也确认 0/20 起始即通过。
+
+### 真正的缺陷：拦截原因从不回填
+
+抓 g01 的日志：
+
+```
+bad_source_retry: stack 的参数列表被改了：('price','coupons') → ('total','coupons')
+bad_source_retry: stack 的参数列表被改了：('price','coupons') → ('subtotal','coupons')
+bad_source_retry: ... → ('subtotal','coupons')
+```
+
+**模型连续 5 次把 `price` 改名**，因为查 runner 发现：
+
+```python
+res.turns.append(Turn(n, "bad_source_retry", detail=...))
+continue        # ← 只记进 turns，没有进 ctx_delta
+```
+
+**原因只写进了日志，没有进下一轮的 user 段。** 模型被拦了 5 次，一次都不知道为什么。
+
+### 修法
+
+```python
+obs_ctx["__error__"] = _msg          # 存下来
+...
+ctx_delta["error"] = obs_ctx.pop("__error__")   # 下一轮带出去
+```
+
+`build_user()` 渲染成 `error=<原因>` 一行。
+
+### 效果：4 条全翻
+
+| 条 | 修复前 | 修复后 |
+|---|---|---|
+| g01 | 0/3 | **3/3** |
+| g03 | 0/3 | **3/3** |
+| g04 | 0/3 | **3/3** |
+| g17 | 0/3 | **3/3** |
+
+**12/12。** 而且 `bad_source_retry` 仍然在出现——检查还在拦，但模型看到原因后能一次改对。
+
+### 这条比调任何参数都值
+
+之前想过调 `MAX_BAD_RETRY`（5→20）。**如果调了，会看到通过率上去，然后误以为「加大预算有效」——**
+真相是模型一直在盲猜，给它更多次数只是多猜几次。
+
+**F0 的 178 次 `bad_source_retry` 不是「模型笨」，是「它被拦了但没人告诉它为什么」。**
+
 ## 1.1 A / B 层边界（先隔离，后删除）
 
 不靠目录位置，靠**依赖方向**，由 `tests/test_layer_boundary.py` 强制：

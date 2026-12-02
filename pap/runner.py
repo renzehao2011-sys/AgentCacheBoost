@@ -185,6 +185,8 @@ def drive(*, root: str | Path, task: str, ir: dict, mandate: dict, slot: str,
             ctx_delta["delta"] = list(expand)      # 展开正文放段尾，不占 obs 的位置
         if obs_ctx.get("__refuse__"):
             ctx_delta["refuse"] = obs_ctx.pop("__refuse__")
+        if obs_ctx.get("__error__"):
+            ctx_delta["error"] = obs_ctx.pop("__error__")
         user = bs.build_user({**ir, "task": task}, ctx_delta or None)
         # 超大文件禁止整份重写：模型写不完全部（185 行实测输出被预算截断，函数直接丢）。
         # 这条住 user，不进 system —— system 段字节锁定的红线不动。
@@ -380,8 +382,12 @@ def drive(*, root: str | Path, task: str, ir: dict, mandate: dict, slot: str,
                 # 这次不算有效轮（effective 退回），但 bad_retry 计一次防死循环。
                 effective -= 1
                 bad_retry += 1
+                _msg = str(exc)[:150]
                 res.turns.append(Turn(n, "bad_source_retry",
-                                      detail=f"{str(exc)[:130]}（第 {bad_retry} 次，不占预算轮）"))
+                                      detail=f"{_msg}（第 {bad_retry} 次，不占预算轮）"))
+                # 关键：被拦的原因必须回填给模型。不回填它就只能瞎猜 ——
+                # 实测 g01 连续 5 次把 price 改名成 total/subtotal，因为从没看到「保持原签名」。
+                obs_ctx["__error__"] = _msg
                 if bad_retry > MAX_BAD_RETRY:
                     res.aborted = "E_BAD_SOURCE"
                     res.verify = "FAIL(E_BAD_SOURCE)"

@@ -178,6 +178,13 @@ def build_user(ir: dict, ctx_delta: dict | None = None) -> str:
         lines.append("pinned=" + _sorted_json(sorted(ctx["pinned"])))
     if ctx.get("delta"):
         lines.append("delta=" + _sorted_json(ctx["delta"]))
+    if ctx.get("error"):
+        # 上一轮被拦的具体原因。比只说「失败了」有用得多：签名被改 / 删减过多 / 语法错
+        lines.append("error=" + str(ctx["error"]))
+    if ctx.get("refuse"):
+        # 硬上限的回填：明确告诉它别再观察，而不是只说「已观察 N 次」
+        lines.append(f"refuse=已观察 {ctx['refuse']} 2 次，本轮禁止再写 need: observe；"
+                     f"必须给出 mut（附完整函数源码）或明确说明做不了。")
     return "\n".join(lines) + "\n"
 
 
