@@ -1,0 +1,1436 @@
+{
+ "g01_threshold": {
+  "runs": [
+   {
+    "ok": false,
+    "verify": "FAIL(E_BAD_SOURCE)",
+    "turns": [
+     "observe",
+     "no_code",
+     "mutate",
+     "observe",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "bad_source_retry"
+    ],
+    "n_turns": 14,
+    "kinds": {
+     "observe": 2,
+     "no_code": 1,
+     "mutate": 5,
+     "bad_source_retry": 6
+    },
+    "aborted": "E_BAD_SOURCE"
+   },
+   {
+    "ok": false,
+    "verify": "FAIL(E_BAD_SOURCE)",
+    "turns": [
+     "observe",
+     "observe",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "fmt_error",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry"
+    ],
+    "n_turns": 14,
+    "kinds": {
+     "observe": 2,
+     "bad_source_retry": 6,
+     "mutate": 5,
+     "fmt_error": 1
+    },
+    "aborted": "E_BAD_SOURCE"
+   },
+   {
+    "ok": false,
+    "verify": "FAIL(E_BAD_SOURCE)",
+    "turns": [
+     "observe",
+     "bad_source_retry",
+     "mutate",
+     "observe",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry"
+    ],
+    "n_turns": 12,
+    "kinds": {
+     "observe": 2,
+     "bad_source_retry": 6,
+     "mutate": 4
+    },
+    "aborted": "E_BAD_SOURCE"
+   }
+  ],
+  "level": "L1"
+ },
+ "g02_t1_pct": {
+  "runs": [
+   {
+    "ok": false,
+    "verify": "FAIL(E_BAD_SOURCE)",
+    "turns": [
+     "observe",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "mutate",
+     "observe",
+     "bad_source_retry",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry"
+    ],
+    "n_turns": 14,
+    "kinds": {
+     "observe": 2,
+     "mutate": 6,
+     "bad_source_retry": 6
+    },
+    "aborted": "E_BAD_SOURCE"
+   },
+   {
+    "ok": false,
+    "verify": "FAIL(E_BAD_SOURCE)",
+    "turns": [
+     "observe",
+     "observe",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry"
+    ],
+    "n_turns": 14,
+    "kinds": {
+     "observe": 2,
+     "mutate": 6,
+     "bad_source_retry": 6
+    },
+    "aborted": "E_BAD_SOURCE"
+   },
+   {
+    "ok": true,
+    "verify": "PASS(1.000)",
+    "turns": [
+     "observe",
+     "observe",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate"
+    ],
+    "n_turns": 9,
+    "kinds": {
+     "observe": 2,
+     "mutate": 4,
+     "bad_source_retry": 3
+    },
+    "aborted": ""
+   }
+  ],
+  "level": "L1"
+ },
+ "g03_floor_guard": {
+  "runs": [
+   {
+    "ok": false,
+    "verify": "FAIL(E_BAD_SOURCE)",
+    "turns": [
+     "observe",
+     "observe",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry"
+    ],
+    "n_turns": 14,
+    "kinds": {
+     "observe": 2,
+     "mutate": 6,
+     "bad_source_retry": 6
+    },
+    "aborted": "E_BAD_SOURCE"
+   },
+   {
+    "ok": false,
+    "verify": "FAIL(E_BAD_SOURCE)",
+    "turns": [
+     "observe",
+     "empty",
+     "observe",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "bad_source_retry"
+    ],
+    "n_turns": 14,
+    "kinds": {
+     "observe": 2,
+     "empty": 1,
+     "mutate": 5,
+     "bad_source_retry": 6
+    },
+    "aborted": "E_BAD_SOURCE"
+   },
+   {
+    "ok": false,
+    "verify": "FAIL(E_BAD_SOURCE)",
+    "turns": [
+     "observe",
+     "observe",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry"
+    ],
+    "n_turns": 14,
+    "kinds": {
+     "observe": 2,
+     "mutate": 6,
+     "bad_source_retry": 6
+    },
+    "aborted": "E_BAD_SOURCE"
+   }
+  ],
+  "level": "L1"
+ },
+ "g04_int_return": {
+  "runs": [
+   {
+    "ok": false,
+    "verify": "FAIL(E_BAD_SOURCE)",
+    "turns": [
+     "observe",
+     "observe",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry"
+    ],
+    "n_turns": 13,
+    "kinds": {
+     "observe": 2,
+     "bad_source_retry": 6,
+     "mutate": 5
+    },
+    "aborted": "E_BAD_SOURCE"
+   },
+   {
+    "ok": false,
+    "verify": "FAIL(E_BAD_SOURCE)",
+    "turns": [
+     "observe",
+     "observe",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry"
+    ],
+    "n_turns": 13,
+    "kinds": {
+     "observe": 2,
+     "bad_source_retry": 6,
+     "mutate": 5
+    },
+    "aborted": "E_BAD_SOURCE"
+   },
+   {
+    "ok": false,
+    "verify": "FAIL(E_BAD_SOURCE)",
+    "turns": [
+     "observe",
+     "observe",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry"
+    ],
+    "n_turns": 13,
+    "kinds": {
+     "observe": 2,
+     "bad_source_retry": 6,
+     "mutate": 5
+    },
+    "aborted": "E_BAD_SOURCE"
+   }
+  ],
+  "level": "L1"
+ },
+ "g05_t3_cap": {
+  "runs": [
+   {
+    "ok": true,
+    "verify": "PASS(1.000)",
+    "turns": [
+     "observe",
+     "observe",
+     "observe",
+     "mutate"
+    ],
+    "n_turns": 4,
+    "kinds": {
+     "observe": 3,
+     "mutate": 1
+    },
+    "aborted": ""
+   },
+   {
+    "ok": false,
+    "verify": "FAIL(E1)",
+    "turns": [
+     "observe",
+     "fmt_error",
+     "observe",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "mutate",
+     "mutate",
+     "mutate",
+     "mutate",
+     "mutate"
+    ],
+    "n_turns": 11,
+    "kinds": {
+     "observe": 2,
+     "fmt_error": 1,
+     "mutate": 7,
+     "bad_source_retry": 1
+    },
+    "aborted": "E_MAX_TURNS"
+   },
+   {
+    "ok": true,
+    "verify": "PASS(1.000)",
+    "turns": [
+     "observe",
+     "observe",
+     "mutate",
+     "mutate",
+     "mutate",
+     "mutate"
+    ],
+    "n_turns": 6,
+    "kinds": {
+     "observe": 2,
+     "mutate": 4
+    },
+    "aborted": ""
+   }
+  ],
+  "level": "L2"
+ },
+ "g06_coupon_count": {
+  "runs": [
+   {
+    "ok": true,
+    "verify": "PASS(1.000)",
+    "turns": [
+     "observe",
+     "mutate"
+    ],
+    "n_turns": 2,
+    "kinds": {
+     "observe": 1,
+     "mutate": 1
+    },
+    "aborted": ""
+   },
+   {
+    "ok": true,
+    "verify": "PASS(1.000)",
+    "turns": [
+     "mutate"
+    ],
+    "n_turns": 1,
+    "kinds": {
+     "mutate": 1
+    },
+    "aborted": ""
+   },
+   {
+    "ok": true,
+    "verify": "PASS(1.000)",
+    "turns": [
+     "observe",
+     "mutate"
+    ],
+    "n_turns": 2,
+    "kinds": {
+     "observe": 1,
+     "mutate": 1
+    },
+    "aborted": ""
+   }
+  ],
+  "level": "L1"
+ },
+ "g07_threshold_40": {
+  "runs": [
+   {
+    "ok": true,
+    "verify": "PASS(1.000)",
+    "turns": [
+     "observe",
+     "mutate",
+     "observe",
+     "fmt_error",
+     "observe",
+     "mutate"
+    ],
+    "n_turns": 6,
+    "kinds": {
+     "observe": 3,
+     "mutate": 2,
+     "fmt_error": 1
+    },
+    "aborted": ""
+   },
+   {
+    "ok": false,
+    "verify": "FAIL(E_BAD_SOURCE)",
+    "turns": [
+     "observe",
+     "observe",
+     "observe",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "bad_source_retry",
+     "mutate",
+     "fmt_error",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry"
+    ],
+    "n_turns": 14,
+    "kinds": {
+     "observe": 3,
+     "bad_source_retry": 6,
+     "mutate": 4,
+     "fmt_error": 1
+    },
+    "aborted": "E_BAD_SOURCE"
+   },
+   {
+    "ok": false,
+    "verify": "FAIL(E_BAD_SOURCE)",
+    "turns": [
+     "observe",
+     "observe",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "bad_source_retry"
+    ],
+    "n_turns": 12,
+    "kinds": {
+     "observe": 2,
+     "bad_source_retry": 6,
+     "mutate": 4
+    },
+    "aborted": "E_BAD_SOURCE"
+   }
+  ],
+  "level": "L2"
+ },
+ "g08_cap_40": {
+  "runs": [
+   {
+    "ok": true,
+    "verify": "PASS(1.000)",
+    "turns": [
+     "observe",
+     "observe",
+     "mutate",
+     "mutate"
+    ],
+    "n_turns": 4,
+    "kinds": {
+     "observe": 2,
+     "mutate": 2
+    },
+    "aborted": ""
+   },
+   {
+    "ok": true,
+    "verify": "PASS(1.000)",
+    "turns": [
+     "observe",
+     "observe",
+     "mutate",
+     "bad_source_retry",
+     "bad_source_retry",
+     "mutate",
+     "mutate"
+    ],
+    "n_turns": 7,
+    "kinds": {
+     "observe": 2,
+     "mutate": 3,
+     "bad_source_retry": 2
+    },
+    "aborted": ""
+   },
+   {
+    "ok": true,
+    "verify": "PASS(1.000)",
+    "turns": [
+     "observe",
+     "observe",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "mutate"
+    ],
+    "n_turns": 6,
+    "kinds": {
+     "observe": 2,
+     "mutate": 3,
+     "bad_source_retry": 1
+    },
+    "aborted": ""
+   }
+  ],
+  "level": "L2"
+ },
+ "g09_preview_fix": {
+  "runs": [
+   {
+    "ok": true,
+    "verify": "PASS(1.000)",
+    "turns": [
+     "observe",
+     "mutate"
+    ],
+    "n_turns": 2,
+    "kinds": {
+     "observe": 1,
+     "mutate": 1
+    },
+    "aborted": ""
+   },
+   {
+    "ok": false,
+    "verify": "FAIL(E_BAD_SOURCE)",
+    "turns": [
+     "observe",
+     "observe",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "bad_source_retry"
+    ],
+    "n_turns": 12,
+    "kinds": {
+     "observe": 2,
+     "bad_source_retry": 6,
+     "mutate": 4
+    },
+    "aborted": "E_BAD_SOURCE"
+   },
+   {
+    "ok": true,
+    "verify": "PASS(1.000)",
+    "turns": [
+     "observe",
+     "mutate"
+    ],
+    "n_turns": 2,
+    "kinds": {
+     "observe": 1,
+     "mutate": 1
+    },
+    "aborted": ""
+   }
+  ],
+  "level": "L2"
+ },
+ "g10_discount_floor": {
+  "runs": [
+   {
+    "ok": true,
+    "verify": "PASS(1.000)",
+    "turns": [
+     "observe",
+     "observe",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "mutate",
+     "mutate"
+    ],
+    "n_turns": 8,
+    "kinds": {
+     "observe": 2,
+     "bad_source_retry": 2,
+     "mutate": 4
+    },
+    "aborted": ""
+   },
+   {
+    "ok": true,
+    "verify": "PASS(1.000)",
+    "turns": [
+     "observe",
+     "observe",
+     "bad_source_retry",
+     "mutate",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "mutate"
+    ],
+    "n_turns": 12,
+    "kinds": {
+     "observe": 2,
+     "bad_source_retry": 4,
+     "mutate": 6
+    },
+    "aborted": ""
+   },
+   {
+    "ok": false,
+    "verify": "FAIL(E1)",
+    "turns": [
+     "observe",
+     "observe",
+     "bad_source_retry",
+     "mutate",
+     "mutate",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "mutate",
+     "mutate",
+     "mutate"
+    ],
+    "n_turns": 18,
+    "kinds": {
+     "observe": 2,
+     "bad_source_retry": 5,
+     "mutate": 11
+    },
+    "aborted": "E_MAX_TURNS"
+   }
+  ],
+  "level": "L2"
+ },
+ "g11_strict_order": {
+  "runs": [
+   {
+    "ok": false,
+    "verify": "FAIL(E1)",
+    "turns": [
+     "observe",
+     "observe",
+     "mutate",
+     "mutate",
+     "mutate",
+     "fmt_error",
+     "mutate"
+    ],
+    "n_turns": 7,
+    "kinds": {
+     "observe": 2,
+     "mutate": 4,
+     "fmt_error": 1
+    },
+    "aborted": "E_MAX_TURNS"
+   },
+   {
+    "ok": false,
+    "verify": "FAIL(E1)",
+    "turns": [
+     "observe",
+     "observe",
+     "mutate",
+     "mutate",
+     "mutate",
+     "bad_source_retry",
+     "bad_source_retry",
+     "mutate",
+     "mutate",
+     "mutate"
+    ],
+    "n_turns": 10,
+    "kinds": {
+     "observe": 2,
+     "mutate": 6,
+     "bad_source_retry": 2
+    },
+    "aborted": "E_MAX_TURNS"
+   },
+   {
+    "ok": false,
+    "verify": "FAIL(E1)",
+    "turns": [
+     "observe",
+     "observe",
+     "mutate",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "mutate",
+     "mutate"
+    ],
+    "n_turns": 12,
+    "kinds": {
+     "observe": 2,
+     "mutate": 7,
+     "bad_source_retry": 3
+    },
+    "aborted": "E_MAX_TURNS"
+   }
+  ],
+  "level": "L2"
+ },
+ "g12_round_half_up": {
+  "runs": [
+   {
+    "ok": false,
+    "verify": "FAIL(E1)",
+    "turns": [
+     "observe",
+     "observe",
+     "no_code",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "no_code",
+     "mutate",
+     "mutate",
+     "mutate"
+    ],
+    "n_turns": 10,
+    "kinds": {
+     "observe": 2,
+     "no_code": 2,
+     "mutate": 5,
+     "bad_source_retry": 1
+    },
+    "aborted": "E_MAX_TURNS"
+   },
+   {
+    "ok": false,
+    "verify": "FAIL(E1)",
+    "turns": [
+     "observe",
+     "observe",
+     "mutate",
+     "no_code",
+     "no_code",
+     "mutate",
+     "no_code",
+     "mutate",
+     "no_code",
+     "mutate"
+    ],
+    "n_turns": 10,
+    "kinds": {
+     "observe": 2,
+     "mutate": 4,
+     "no_code": 4
+    },
+    "aborted": "E_MAX_TURNS"
+   },
+   {
+    "ok": false,
+    "verify": "FAIL(E_UNPARSABLE)",
+    "turns": [
+     "observe",
+     "observe",
+     "fmt_error",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "no_code",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "no_code",
+     "mutate",
+     "bad_source_retry",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate"
+    ],
+    "n_turns": 17,
+    "kinds": {
+     "observe": 2,
+     "fmt_error": 1,
+     "mutate": 7,
+     "bad_source_retry": 5,
+     "no_code": 2
+    },
+    "aborted": "E_UNPARSABLE"
+   }
+  ],
+  "level": "L3"
+ },
+ "g13_validate_more": {
+  "runs": [
+   {
+    "ok": true,
+    "verify": "PASS(1.000)",
+    "turns": [
+     "observe",
+     "observe",
+     "observe",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "no_code",
+     "mutate",
+     "mutate"
+    ],
+    "n_turns": 10,
+    "kinds": {
+     "observe": 3,
+     "bad_source_retry": 2,
+     "mutate": 4,
+     "no_code": 1
+    },
+    "aborted": ""
+   },
+   {
+    "ok": true,
+    "verify": "PASS(1.000)",
+    "turns": [
+     "observe",
+     "observe",
+     "observe",
+     "bad_source_retry",
+     "mutate",
+     "mutate"
+    ],
+    "n_turns": 6,
+    "kinds": {
+     "observe": 3,
+     "bad_source_retry": 1,
+     "mutate": 2
+    },
+    "aborted": ""
+   },
+   {
+    "ok": true,
+    "verify": "PASS(1.000)",
+    "turns": [
+     "observe",
+     "observe",
+     "observe",
+     "mutate"
+    ],
+    "n_turns": 4,
+    "kinds": {
+     "observe": 3,
+     "mutate": 1
+    },
+    "aborted": ""
+   }
+  ],
+  "level": "L3"
+ },
+ "g14_discount_of_fix": {
+  "runs": [
+   {
+    "ok": false,
+    "verify": "FAIL(E_BAD_SOURCE)",
+    "turns": [
+     "observe",
+     "observe",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry"
+    ],
+    "n_turns": 13,
+    "kinds": {
+     "observe": 2,
+     "bad_source_retry": 6,
+     "mutate": 5
+    },
+    "aborted": "E_BAD_SOURCE"
+   },
+   {
+    "ok": false,
+    "verify": "FAIL(E_BAD_SOURCE)",
+    "turns": [
+     "observe",
+     "observe",
+     "observe",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry"
+    ],
+    "n_turns": 13,
+    "kinds": {
+     "observe": 3,
+     "bad_source_retry": 6,
+     "mutate": 4
+    },
+    "aborted": "E_BAD_SOURCE"
+   },
+   {
+    "ok": true,
+    "verify": "PASS(1.000)",
+    "turns": [
+     "observe",
+     "observe",
+     "mutate"
+    ],
+    "n_turns": 3,
+    "kinds": {
+     "observe": 2,
+     "mutate": 1
+    },
+    "aborted": ""
+   }
+  ],
+  "level": "L3"
+ },
+ "g15_add_type": {
+  "runs": [
+   {
+    "ok": false,
+    "verify": "FAIL(E_BAD_SOURCE)",
+    "turns": [
+     "observe",
+     "observe",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry"
+    ],
+    "n_turns": 13,
+    "kinds": {
+     "observe": 2,
+     "mutate": 5,
+     "bad_source_retry": 6
+    },
+    "aborted": "E_BAD_SOURCE"
+   },
+   {
+    "ok": true,
+    "verify": "PASS(1.000)",
+    "turns": [
+     "observe",
+     "observe",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "mutate"
+    ],
+    "n_turns": 8,
+    "kinds": {
+     "observe": 2,
+     "mutate": 4,
+     "bad_source_retry": 2
+    },
+    "aborted": ""
+   },
+   {
+    "ok": false,
+    "verify": "FAIL(E_BAD_SOURCE)",
+    "turns": [
+     "observe",
+     "observe",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "bad_source_retry"
+    ],
+    "n_turns": 13,
+    "kinds": {
+     "observe": 2,
+     "mutate": 5,
+     "bad_source_retry": 6
+    },
+    "aborted": "E_BAD_SOURCE"
+   }
+  ],
+  "level": "L3"
+ },
+ "g16_docstring": {
+  "runs": [
+   {
+    "ok": true,
+    "verify": "PASS(1.000)",
+    "turns": [
+     "observe",
+     "mutate_doc",
+     "mutate"
+    ],
+    "n_turns": 3,
+    "kinds": {
+     "observe": 1,
+     "mutate_doc": 1,
+     "mutate": 1
+    },
+    "aborted": ""
+   },
+   {
+    "ok": true,
+    "verify": "PASS(1.000)",
+    "turns": [
+     "observe",
+     "mutate_doc",
+     "mutate"
+    ],
+    "n_turns": 3,
+    "kinds": {
+     "observe": 1,
+     "mutate_doc": 1,
+     "mutate": 1
+    },
+    "aborted": ""
+   },
+   {
+    "ok": true,
+    "verify": "PASS(1.000)",
+    "turns": [
+     "observe",
+     "mutate_doc",
+     "mutate"
+    ],
+    "n_turns": 3,
+    "kinds": {
+     "observe": 1,
+     "mutate_doc": 1,
+     "mutate": 1
+    },
+    "aborted": ""
+   }
+  ],
+  "level": "L3"
+ },
+ "g17_demo_floor": {
+  "runs": [
+   {
+    "ok": false,
+    "verify": "FAIL(E_BAD_SOURCE)",
+    "turns": [
+     "observe",
+     "observe",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "fmt_error",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry"
+    ],
+    "n_turns": 15,
+    "kinds": {
+     "observe": 2,
+     "mutate": 6,
+     "bad_source_retry": 6,
+     "fmt_error": 1
+    },
+    "aborted": "E_BAD_SOURCE"
+   },
+   {
+    "ok": false,
+    "verify": "FAIL(E_BAD_SOURCE)",
+    "turns": [
+     "observe",
+     "observe",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry"
+    ],
+    "n_turns": 13,
+    "kinds": {
+     "observe": 2,
+     "mutate": 5,
+     "bad_source_retry": 6
+    },
+    "aborted": "E_BAD_SOURCE"
+   },
+   {
+    "ok": false,
+    "verify": "FAIL(E_BAD_SOURCE)",
+    "turns": [
+     "observe",
+     "observe",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry"
+    ],
+    "n_turns": 14,
+    "kinds": {
+     "observe": 2,
+     "mutate": 6,
+     "bad_source_retry": 6
+    },
+    "aborted": "E_BAD_SOURCE"
+   }
+  ],
+  "level": "L1"
+ },
+ "g18_t5_sort": {
+  "runs": [
+   {
+    "ok": true,
+    "verify": "PASS(1.000)",
+    "turns": [
+     "observe",
+     "observe",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "mutate"
+    ],
+    "n_turns": 12,
+    "kinds": {
+     "observe": 2,
+     "mutate": 6,
+     "bad_source_retry": 4
+    },
+    "aborted": ""
+   },
+   {
+    "ok": true,
+    "verify": "PASS(1.000)",
+    "turns": [
+     "observe",
+     "mutate"
+    ],
+    "n_turns": 2,
+    "kinds": {
+     "observe": 1,
+     "mutate": 1
+    },
+    "aborted": ""
+   },
+   {
+    "ok": false,
+    "verify": "FAIL(E_BAD_SOURCE)",
+    "turns": [
+     "observe",
+     "observe",
+     "mutate",
+     "bad_source_retry",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry"
+    ],
+    "n_turns": 12,
+    "kinds": {
+     "observe": 2,
+     "mutate": 4,
+     "bad_source_retry": 6
+    },
+    "aborted": "E_BAD_SOURCE"
+   }
+  ],
+  "level": "L3"
+ },
+ "g19_t4_limit3": {
+  "runs": [
+   {
+    "ok": true,
+    "verify": "PASS(1.000)",
+    "turns": [
+     "observe",
+     "observe",
+     "mutate",
+     "mutate",
+     "mutate"
+    ],
+    "n_turns": 5,
+    "kinds": {
+     "observe": 2,
+     "mutate": 3
+    },
+    "aborted": ""
+   },
+   {
+    "ok": false,
+    "verify": "FAIL(E1)",
+    "turns": [
+     "observe",
+     "observe",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "mutate",
+     "empty",
+     "mutate",
+     "mutate"
+    ],
+    "n_turns": 18,
+    "kinds": {
+     "observe": 2,
+     "mutate": 10,
+     "bad_source_retry": 5,
+     "empty": 1
+    },
+    "aborted": "E_MAX_TURNS"
+   },
+   {
+    "ok": true,
+    "verify": "PASS(1.000)",
+    "turns": [
+     "observe",
+     "observe",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "mutate",
+     "bad_source_retry",
+     "mutate",
+     "mutate"
+    ],
+    "n_turns": 11,
+    "kinds": {
+     "observe": 2,
+     "mutate": 6,
+     "bad_source_retry": 3
+    },
+    "aborted": ""
+   }
+  ],
+  "level": "L2"
+ },
+ "g20_t6_tuple": {
+  "runs": [
+   {
+    "ok": true,
+    "verify": "PASS(1.000)",
+    "turns": [
+     "observe",
+     "observe",
+     "mutate",
+     "mutate"
+    ],
+    "n_turns": 4,
+    "kinds": {
+     "observe": 2,
+     "mutate": 2
+    },
+    "aborted": ""
+   },
+   {
+    "ok": true,
+    "verify": "PASS(1.000)",
+    "turns": [
+     "observe",
+     "observe",
+     "mutate",
+     "mutate"
+    ],
+    "n_turns": 4,
+    "kinds": {
+     "observe": 2,
+     "mutate": 2
+    },
+    "aborted": ""
+   },
+   {
+    "ok": true,
+    "verify": "PASS(1.000)",
+    "turns": [
+     "observe",
+     "observe",
+     "mutate",
+     "mutate"
+    ],
+    "n_turns": 4,
+    "kinds": {
+     "observe": 2,
+     "mutate": 2
+    },
+    "aborted": ""
+   }
+  ],
+  "level": "L3"
+ }
+}
