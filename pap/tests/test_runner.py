@@ -170,8 +170,11 @@ def test_observe_loop_is_broken_up(tmp_path):
                        call=_script(obs), test_path="tests/test_a.py", max_turns=8)
     assert res.aborted == "E_OBSERVE_LOOP"
     kinds = [t.kind for t in res.turns]
-    assert "observe_loop" in kinds
-    assert obs.obs_rounds if False else True
+    # 第 3 次请求同一文件起改为 observe_refused（不再执行 observe），
+    # 超过 2×observe_repeat 才 abort —— 这是 E1 的硬上限
+    assert "observe_refused" in kinds, kinds
+    # 关键判据：同一目标最多只观察 2 次
+    assert sum(1 for t in res.turns if t.kind == "observe") <= 2, kinds
 
 
 def test_watchdog_flags_observe_loop():

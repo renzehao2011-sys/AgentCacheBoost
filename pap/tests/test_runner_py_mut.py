@@ -52,7 +52,9 @@ def test_py_mut_unknown_function_adds_it(tmp_path):
     text = _env("- mut: src/a.py#/nope", "def nope():\n    return 0\n")
     res = runner.drive(root=root, task="改", ir=IR, mandate=MANDATE, slot="v_lean",
                        call=lambda s, u, m: {"text": text}, test_path="tests/test_a.py", max_turns=2)
-    assert not any(t.kind == "unsupported" for t in res.turns)
+    # 函数不存在是「新增」不是错误：不许出现三种失败 kind 中的任何一种
+    bad = {"bad_mut_form", "no_code", "no_such_func", "unsupported"}
+    assert not any(t.kind in bad for t in res.turns), [t.kind for t in res.turns]
     assert "def nope" in (root / "src/a.py").read_text()
 
 
