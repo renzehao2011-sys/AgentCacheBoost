@@ -183,7 +183,11 @@ def drive(*, root: str | Path, task: str, ir: dict, mandate: dict, slot: str,
         if last_verify:
             ctx_delta["verify"] = last_verify      # 上一轮测挂了什么，比「你错了」有用
         if expand:
-            ctx_delta["delta"] = list(expand)      # 展开正文放段尾，不占 obs 的位置
+            # 展开正文放段尾，不占 obs 的位置。
+            # 注意：必须取 expand 的**值**。原写法 list(expand) 只给出键（路径名），
+            # 模型永远收不到正文 —— 实测 g12 第 7 轮自述「obs 只有 exists/lines/sha」，
+            # 于是它只能猜分支名，把 amount/threshold 写成 flat/ship。
+            ctx_delta["delta"] = [expand[k] for k in expand]
         if obs_ctx.get("__refuse__"):
             ctx_delta["refuse"] = obs_ctx.pop("__refuse__")
         if obs_ctx.get("__error__"):
