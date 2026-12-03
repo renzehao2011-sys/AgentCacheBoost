@@ -116,7 +116,13 @@ UI dump XML ──▶ ui_prune.py ◀── android_ui_automation/SKILL.md
 
 ---
 
-## Sub-distribution: `pap/` — full-flow lab
+## Sub-distribution: `pap/` — moved out
+
+> **`pap/` now lives in its own repository: [agent-pap](https://github.com/renzehao2011-sys/agent-pap).**
+>
+> The `pap/` directory here is kept **frozen as a historical snapshot** (as of v1.2.4) and is
+> no longer updated. For the current code, issues and releases, go to **agent-pap**.
+> Its error archive moved to [error-dataset](https://github.com/renzehao2011-sys/error-dataset).
 
 This repo does **one** thing: cache hit rate. `pap/` does **the whole chain**:
 compile → route → execute → evidence → audit. Cache is just one segment of it

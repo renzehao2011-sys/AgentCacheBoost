@@ -76,7 +76,7 @@ dsh/                          # ── DSH / dsh-go 版（v0.2.0）
         ├── cordis.patch.yml
         ├── lib/index.js
         └── README.md
-pap/                          # ── PAP 子发行版：全流程实验台
+pap/                          # ── PAP 子发行版（已迁出，见下方说明）
 ├── docs/ARCHITECTURE.md              # L0–L5 分层 + 模块清单
 ├── docs/DEPENDENCY.md                # 扫真实 import 生成的依赖图
 ├── errors/                           # 六个实测教训 e01–e06
@@ -92,7 +92,15 @@ pap/                          # ── PAP 子发行版：全流程实验台
 
 ---
 
-## 子发行版：`pap/` —— 全流程实验台
+## 子发行版：`pap/` —— 已独立成仓
+
+> **`pap/` 已迁至独立仓库：[agent-pap](https://github.com/renzehao2011-sys/agent-pap)。**
+>
+> 本仓的 `pap/` 目录**冻结为历史快照**（停在 v1.2.4），不再更新。
+> 最新代码、issue 与 release 一律去 **agent-pap**。
+> 它的错误档案已迁至 [error-dataset](https://github.com/renzehao2011-sys/error-dataset)。
+
+（以下是迁移前的原始说明，留作历史记录。）
 
 本仓只做**一件事**：缓存命中率。`pap/` 做的是**整条链路**：
 编译 → 路由 → 执行 → 证据 → 审计。缓存只是其中一段（见 `pap/README.md` §0.2）。
