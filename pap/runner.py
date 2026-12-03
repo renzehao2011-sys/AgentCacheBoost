@@ -176,7 +176,10 @@ def drive(*, root: str | Path, task: str, ir: dict, mandate: dict, slot: str,
     while effective < max_turns:
         n += 1
         effective += 1
-        ctx = {k: v for k, v in obs_ctx.items() if k != "__same__"}
+        # 只把真正的观测目标放进 obs；以 __ 开头的都是 runner 内部状态
+        # （__same__ 计数、__error__ 回填、__refuse__ 标记）。
+        # 原写法只排除 __same__，其余内部键会被当成 target 一起发给模型。
+        ctx = {k: v for k, v in obs_ctx.items() if not k.startswith("__")}
         ctx_delta: dict = {}
         if ctx:
             ctx_delta["obs"] = ctx
