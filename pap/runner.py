@@ -14,6 +14,7 @@
 """
 from __future__ import annotations
 
+import ast
 import json
 import re
 from dataclasses import dataclass, field
@@ -359,6 +360,26 @@ def drive(*, root: str | Path, task: str, ir: dict, mandate: dict, slot: str,
                                                  f"请把 def {fname} 的完整源码放进 ```python 块"))
                 empty_streak += 1
                 continue
+            # 代码块里的 def 名字必须与 DELTA 指定的一致。
+            # 不加这条时：模型写 `- mut: src/coupon.py#/stack` 却给 `def apply_coupon`，
+            # replace_function 会当「新增函数」追加到文件末尾、静默成功，
+            # 而测试仍然调 stack —— 看起来像「改了但没改对」，实际是根本没改到目标。
+            # 实测 g12：模型连续写了 apply_coupon / apply_discount / pct 三个虚构函数名。
+            try:
+                _tree = ast.parse(src)
+            except SyntaxError:
+                _tree = None
+            if _tree is not None:
+                _defs = [n.name for n in _tree.body
+                         if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]
+                if _defs and fname not in _defs:
+                    _m = (f"代码块里写的是 def {_defs[0]}，但 DELTA 指定的目标是 {fname}。"
+                          f"函数名不许改，请写 def {fname} 的完整源码。")
+                    res.turns.append(Turn(n, "wrong_func_name", detail=_m))
+                    obs_ctx["__error__"] = _m
+                    empty_streak += 1
+                    continue
+
             try:
                 # 任务文本里出现「参数」「签名」= 它本来就要求改签名（如 g11「增加 sorted 参数」）。
                 # 不加这个判断，检查会把合法改动一起拦住 —— 实测 g11 因此从 2/3 掉到 0/3。

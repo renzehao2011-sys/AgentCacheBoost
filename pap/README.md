@@ -1991,6 +1991,66 @@ ctx_delta["error"] = obs_ctx.pop("__error__")   # 下一轮带出去
 g10/g11/g12 的 `mutate` 次数都是 13–21——**它们不缺轮次，是写不对**。
 这四条属于「能力」还是「还缺一条回填」，要看具体日志才知道，不能猜。
 
+## 0.55 又一处静默漏洞：写错函数名被当成「新增函数」
+
+### 怎么发现的
+
+g12 在基线里 1/3，逐轮抓代码块：
+
+```
+第3轮 [mutate] def apply_coupon(price: float, coupon: dict)   ← 虚构名字
+第6轮 [mutate] def apply_discount(amount, coupon)             ← 又一个
+第7轮 [mutate] def pct(amount, rate)                          ← 又一个
+```
+
+**模型从不写 `stack`**，但这些轮次全被记成 `mutate`，**没被拦住**。
+
+### 根因
+
+v0.9 为了修 g06（任务要求新增函数），把 `replace_function` 改成「函数不存在就追加到文件末尾」：
+
+```python
+# executor.py
+if fn is None:
+    text = old.rstrip("\n") + "\n\n\n" + body     # 直接追加
+    return {"applied": True, "added": name}
+```
+
+**它不检查代码块里的 def 名字是否与 DELTA 指定的一致。**
+
+于是：模型写 `- mut: src/coupon.py#/stack` 却给 `def apply_coupon`
+→ 被当成「新增 apply_coupon」→ 静默成功
+→ 测试仍调 `stack` → 失败
+→ 日志里看起来像「改了但没改对」，**实际是根本没改到目标**
+
+### 修法
+
+在 runner 里、替换之前，校验代码块的 def 名：
+
+```python
+_defs = [n.name for n in ast.parse(src).body if isinstance(n, ast.FunctionDef)]
+if _defs and fname not in _defs:
+    # wrong_func_name：写的是 def X，但 DELTA 要的是 Y
+```
+
+并且把原因回填（沿用上一轮那条修复）。
+
+### 这是同一类问题的第二次
+
+| 次数 | 漏洞 | 表现 |
+|---|---|---|
+| 第一次 | `bad_source_retry` 原因不回填 | 模型盲猜 5 次，0/3 |
+| **第二次** | 写错函数名被当「新增」 | 模型改写虚构函数，静默成功 |
+
+**共同点：检查拦不住、日志看不出的「假成功」。**
+
+### g12 仍是 0/3
+
+加完检查重跑 3 次仍是 0/3（基线 1/3）——这次没有触发 `wrong_func_name`，
+说明模型这次没写错名字，而是卡在「整数取整怎么改」。
+
+3 次采样下 0/3 与 1/3 无法区分，**不判定为退步**。
+
 ## 1.1 A / B 层边界（先隔离，后删除）
 
 不靠目录位置，靠**依赖方向**，由 `tests/test_layer_boundary.py` 强制：
